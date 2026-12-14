@@ -1,4 +1,4 @@
-# Rheinbyte website
+# xcode website
 
 Static, bilingual site: German at `/`, English at `/en/`. No frameworks, no cookies,
 no external fonts or scripts (fast, GDPR-friendly, easy to host anywhere).
@@ -21,7 +21,7 @@ Colours are roles in `style.css` (`--bg`, `--fg`, `--surface`, ...); the dark va
 (manual choice and system setting) and must be kept identical.
 
 ## Before going live (checklist)
-1. **Domain and email**: set `BASE` and `EMAIL` in `content.py` (currently `https://rheinbyte.li` and `info@rheinbyte.li`), rebuild.
+1. **Domain and email**: set `BASE` and `EMAIL` in `content.py` (currently `https://xcode.li` and `info@xcode.li`), rebuild.
 2. **Legal pages**: address, phone and legal form are filled in (sole proprietorship, no UID/VAT/licence). They are drafts, not legal advice: have a lawyer or the Liechtenstein authorities confirm what you must show, and update them if you register for VAT, add analytics or change hosting.
 3. **Have a native German speaker proofread** the German text. It is written to sound natural, but it is your business card.
 4. **Confirm the claims are true for you**: "reply next working day", "code belongs to you", "Festpreis", your languages and study/work description in "Über mich".

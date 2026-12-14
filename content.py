@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""All copy for the Rheinbyte site (German primary, English second).
+"""All copy for the xcode site (German primary, English second).
 Text in [[double square brackets]] is rendered as a highlighted placeholder."""
 
-BASE = "https://rheinbyte.li"
-EMAIL = "info@rheinbyte.li"
+BASE = "https://xcode.li"
+EMAIL = "info@xcode.li"
 LASTMOD = "2026-12-14"
 
 PATHS = {
@@ -21,7 +21,7 @@ UI = {
         "cta": "Erstgespräch", "cta_long": "Kostenloses Erstgespräch", "see_services": "Leistungen ansehen",
         "more": "Mehr erfahren", "home_crumb": "Start", "services_crumb": "Leistungen",
         "foot_tag": "IT, Websites und Software aus dem Rheintal. Persönlich, verständlich, zum Festpreis.",
-        "foot_services": "Leistungen", "foot_company": "Rheinbyte", "foot_contact": "Kontakt",
+        "foot_services": "Leistungen", "foot_company": "xcode", "foot_contact": "Kontakt",
         "imprint": "Impressum", "privacy": "Datenschutz", "rights": "Alle Rechte vorbehalten.",
         "made": "Entwickelt in Liechtenstein",
         "other_services": "Weitere Leistungen", "includes": "Das ist enthalten", "usecases": "Typische Anlässe",
@@ -36,7 +36,7 @@ UI = {
         "cta": "Free intro call", "cta_long": "Book a free intro call", "see_services": "See services",
         "more": "Learn more", "home_crumb": "Home", "services_crumb": "Services",
         "foot_tag": "IT, websites and software from the Rhine valley. Personal, clear, fixed price.",
-        "foot_services": "Services", "foot_company": "Rheinbyte", "foot_contact": "Contact",
+        "foot_services": "Services", "foot_company": "xcode", "foot_contact": "Contact",
         "imprint": "Legal notice", "privacy": "Privacy policy", "rights": "All rights reserved.",
         "made": "Built in Liechtenstein",
         "other_services": "More services", "includes": "What is included", "usecases": "Typical situations",
@@ -53,7 +53,7 @@ SERVICES = {
             "name": "IT-Support & Betreuung",
             "card": "Laufender Support für Ihre Büro-IT: Microsoft 365, Geräte, Backups und Sicherheit, zum planbaren Monatspreis.",
             "tags": "Helpdesk · Microsoft 365 · Backup",
-            "title": "IT-Support Liechtenstein für KMU | Rheinbyte",
+            "title": "IT-Support Liechtenstein für KMU | xcode",
             "desc": "IT-Support für Unternehmen in Liechtenstein: Helpdesk, Microsoft 365, Geräte, Backups und Sicherheit zum planbaren Monatspreis. Jetzt Erstgespräch vereinbaren.",
             "h1": "IT-Support für Unternehmen im Rheintal",
             "lead": "Eine Ansprechperson für alles, was in Ihrem Büro mit Computern, Konten und Daten zu tun hat. Verständlich erklärt, schnell erreichbar und mit klar geregeltem Monatsbetrag.",
@@ -77,7 +77,7 @@ SERVICES = {
             "name": "IT support & care",
             "card": "Ongoing support for your office IT: Microsoft 365, devices, backups and security, at a predictable monthly price.",
             "tags": "Helpdesk · Microsoft 365 · Backup",
-            "title": "IT Support Liechtenstein for Small Business | Rheinbyte",
+            "title": "IT Support Liechtenstein for Small Business | xcode",
             "desc": "IT support for businesses in Liechtenstein: helpdesk, Microsoft 365, devices, backups and security at a predictable monthly price. Book a free intro call.",
             "h1": "IT support for businesses in the Rhine valley",
             "lead": "One point of contact for everything in your office that involves computers, accounts and data. Explained clearly, quick to reach and with a transparent monthly fee.",
@@ -104,7 +104,7 @@ SERVICES = {
             "name": "Webentwicklung",
             "card": "Mehrsprachige Websites, die schnell laden, bei Google gefunden werden und sich einfach pflegen lassen.",
             "tags": "Design · Deutsch/Englisch · SEO",
-            "title": "Website erstellen lassen in Liechtenstein | Rheinbyte",
+            "title": "Website erstellen lassen in Liechtenstein | xcode",
             "desc": "Webentwicklung in Liechtenstein: individuelle, schnelle Websites auf Deutsch und Englisch mit SEO von Anfang an. Festpreis nach kostenlosem Erstgespräch.",
             "h1": "Websites, die gefunden werden und Anfragen bringen",
             "lead": "Ich entwickle Auftritte ohne Baukasten-Look: schnell, mobil optimiert, auf Deutsch und Englisch, mit sauberer Suchmaschinen-Basis. Sie bekommen eine Website, die zu Ihrem Unternehmen passt und nicht nach Vorlage aussieht.",
@@ -128,7 +128,7 @@ SERVICES = {
             "name": "Web development",
             "card": "Multilingual websites that load fast, get found on Google and are easy to maintain.",
             "tags": "Design · German/English · SEO",
-            "title": "Website Development in Liechtenstein | Rheinbyte",
+            "title": "Website Development in Liechtenstein | xcode",
             "desc": "Web development in Liechtenstein: custom, fast websites in German and English with SEO built in. Fixed price after a free intro call.",
             "h1": "Websites that get found and bring enquiries",
             "lead": "I build sites without the template look: fast, mobile-first, in German and English, with a clean search-engine foundation. You get a website that fits your business instead of looking like a stock theme.",
@@ -155,7 +155,7 @@ SERVICES = {
             "name": "Apps & Software",
             "card": "Kundenportale, interne Tools und mobile Apps, dort wo Standardsoftware nicht passt.",
             "tags": "Web-Apps · Mobile · Schnittstellen",
-            "title": "App- und Softwareentwicklung Liechtenstein | Rheinbyte",
+            "title": "App- und Softwareentwicklung Liechtenstein | xcode",
             "desc": "Individuelle Software und Apps aus Liechtenstein: Kundenportale, interne Tools, mobile Apps und Schnittstellen. Ehrliche Beratung, Festpreis, klare Etappen.",
             "h1": "Software, die zu Ihren Abläufen passt",
             "lead": "Wenn Excel an seine Grenzen kommt oder keine Standardlösung zu Ihrem Betrieb passt, entwickle ich Software nach Mass: in kleinen Etappen, mit Vorschau und fixem Budget.",
@@ -179,7 +179,7 @@ SERVICES = {
             "name": "Apps & software",
             "card": "Client portals, internal tools and mobile apps, where off-the-shelf software does not fit.",
             "tags": "Web apps · Mobile · Integrations",
-            "title": "App & Software Development Liechtenstein | Rheinbyte",
+            "title": "App & Software Development Liechtenstein | xcode",
             "desc": "Custom software and apps from Liechtenstein: client portals, internal tools, mobile apps and integrations. Honest advice, fixed price, clear milestones.",
             "h1": "Software that fits the way you work",
             "lead": "When spreadsheets hit their limits or no standard product fits your business, I build custom software: in small milestones, with previews and a fixed budget.",
@@ -206,7 +206,7 @@ SERVICES = {
             "name": "Automatisierung",
             "card": "Wiederkehrende Abläufe zwischen Ihren Programmen automatisieren: Anfragen, Rechnungen, Berichte.",
             "tags": "Workflows · Integration · KI-Helfer",
-            "title": "Prozessautomatisierung Liechtenstein | Rheinbyte",
+            "title": "Prozessautomatisierung Liechtenstein | xcode",
             "desc": "Automatisierung für Unternehmen in Liechtenstein: Anfragen, Rechnungen und Berichte laufen von selbst. Digital-Check, Workflows, KI-Helfer mit Freigabe.",
             "h1": "Weniger Handarbeit, mehr Zeit fürs Geschäft",
             "lead": "Viele Büroabläufe bestehen aus Kopieren, Einfügen und Nachfragen. Ich verbinde Ihre Programme so, dass Routinearbeit von selbst läuft und Sie nur noch entscheiden.",
@@ -230,7 +230,7 @@ SERVICES = {
             "name": "Automation",
             "card": "Automate recurring tasks between your tools: enquiries, invoices, reports.",
             "tags": "Workflows · Integration · AI helpers",
-            "title": "Business Process Automation Liechtenstein | Rheinbyte",
+            "title": "Business Process Automation Liechtenstein | xcode",
             "desc": "Automation for businesses in Liechtenstein: enquiries, invoices and reports run by themselves. Digital check, workflows and AI helpers with human approval.",
             "h1": "Less manual work, more time for your business",
             "lead": "Many office routines are copy, paste and chasing answers. I connect your tools so routine work runs on its own and you only make the decisions.",
@@ -256,11 +256,11 @@ SERVICE_ORDER = ["it", "web", "app", "auto"]
 
 HOME = {
     "de": {
-        "title": "Rheinbyte | IT-Support, Websites & Software in Liechtenstein",
+        "title": "xcode | IT-Support, Websites & Software in Liechtenstein",
         "desc": "Freelance IT aus Eschen, Liechtenstein: IT-Support, Webentwicklung, Apps und Automatisierung für Unternehmen im Rheintal. Festpreis, Deutsch und Englisch.",
         "eyebrow": "Freelance IT · Eschen, Liechtenstein",
         "h1": "IT, Websites und Software <em>aus dem Rheintal.</em>",
-        "lead": "Rheinbyte ist Ihr persönlicher IT-Partner in Liechtenstein: von der Büro-IT über die neue Website bis zur Software nach Mass. Ein Ansprechpartner, klare Preise, Website und Dokumentation in Deutsch und Englisch.",
+        "lead": "xcode ist Ihr persönlicher IT-Partner in Liechtenstein: von der Büro-IT über die neue Website bis zur Software nach Mass. Ein Ansprechpartner, klare Preise, Website und Dokumentation in Deutsch und Englisch.",
         "chips": ["Festpreis statt Stundenzähler", "Ein Ansprechpartner", "Datenschutz von Anfang an"],
         "art_alt": "Illustration des Rheintals mit Bergen, dem Rhein und kleinen orangen Datenpaketen, die flussabwärts treiben",
         "sv_eyebrow": "Leistungen", "sv_h2": "Vier Leistungen. Ein Ansprechpartner.",
@@ -290,7 +290,7 @@ HOME = {
                                      ("Offerte als Entwurf erstellt", "09:15"), ("Wartet auf Ihre Freigabe", "")],
                            "btn": "Freigeben"}},
         },
-        "why_eyebrow": "Warum Rheinbyte", "why_h2": "Technik, die Sie verstehen.",
+        "why_eyebrow": "Warum xcode", "why_h2": "Technik, die Sie verstehen.",
         "why": [
             ("Persönlich statt anonym", "Sie sprechen direkt mit der Person, die Ihr Projekt umsetzt, ohne Ticket-Warteschleife."),
             ("Klare Preise", "Projekte zum Festpreis nach einem kostenlosen Erstgespräch, Betreuung zum planbaren Monatsbetrag."),
@@ -309,7 +309,7 @@ HOME = {
         "ab_eyebrow": "Über mich", "ab_h2": "Hallo, ich bin Haider.",
         "ab_p": [
             "Ich bin Informatiker mit einem Bachelor in Computer Science und studiere aktuell Information Systems an der Universität Liechtenstein. Im Berufsalltag arbeite ich in der Kundenbetreuung und weiss, wie wichtig verständliche Antworten und verlässliche Technik sind.",
-            "Mit Rheinbyte baue ich genau das für Unternehmen in der Region auf: IT, die einfach funktioniert, und digitale Lösungen, die zum Betrieb passen.",
+            "Mit xcode baue ich genau das für Unternehmen in der Region auf: IT, die einfach funktioniert, und digitale Lösungen, die zum Betrieb passen.",
         ],
         "facts": [("Standort", "Eschen, Liechtenstein"), ("Region", "FL · Ostschweiz · Vorarlberg"), ("Sprachen", "Englisch, Deutsch, Urdu, Punjabi"), ("Fokus", "IT-Support, Web, Software")],
         "faq_eyebrow": "FAQ", "faq_h2": "Häufige Fragen",
@@ -327,14 +327,14 @@ HOME = {
         "f_topics": ["IT-Support", "Website", "App / Software", "Automatisierung", "Etwas anderes"],
         "f_msg": "Ihre Nachricht", "f_send": "Nachricht vorbereiten",
         "f_note": "Beim Absenden öffnet sich Ihr E-Mail-Programm mit der vorbereiteten Nachricht. Es werden keine Daten auf dieser Website gespeichert.",
-        "biz_desc": "Rheinbyte ist ein Freelance-IT-Unternehmen in Eschen, Liechtenstein: IT-Support, Webentwicklung, App- und Softwareentwicklung sowie Automatisierung für Unternehmen im Rheintal.",
+        "biz_desc": "xcode ist ein Freelance-IT-Unternehmen in Eschen, Liechtenstein: IT-Support, Webentwicklung, App- und Softwareentwicklung sowie Automatisierung für Unternehmen im Rheintal.",
     },
     "en": {
-        "title": "Rheinbyte | IT Support, Websites & Software in Liechtenstein",
+        "title": "xcode | IT Support, Websites & Software in Liechtenstein",
         "desc": "Freelance IT from Eschen, Liechtenstein: IT support, web development, apps and automation for Rhine valley businesses. Fixed price, German and English.",
         "eyebrow": "Freelance IT · Eschen, Liechtenstein",
         "h1": "IT, websites and software <em>from the Rhine valley.</em>",
-        "lead": "Rheinbyte is your personal IT partner in Liechtenstein: from office IT and a new website to custom software. One point of contact, clear prices, website and documentation in German and English.",
+        "lead": "xcode is your personal IT partner in Liechtenstein: from office IT and a new website to custom software. One point of contact, clear prices, website and documentation in German and English.",
         "chips": ["Fixed price, no ticking clock", "One point of contact", "Privacy by design"],
         "art_alt": "Illustration of the Rhine valley with mountains, the river and small orange data packets drifting downstream",
         "sv_eyebrow": "Services", "sv_h2": "Four services. One point of contact.",
@@ -364,7 +364,7 @@ HOME = {
                                      ("Quote drafted", "09:15"), ("Waiting for your approval", "")],
                            "btn": "Approve"}},
         },
-        "why_eyebrow": "Why Rheinbyte", "why_h2": "Technology you can understand.",
+        "why_eyebrow": "Why xcode", "why_h2": "Technology you can understand.",
         "why": [
             ("Personal, not anonymous", "You talk directly to the person doing your project, with no ticket queue in between."),
             ("Clear prices", "Projects at a fixed price after a free intro call, ongoing care at a predictable monthly fee."),
@@ -383,7 +383,7 @@ HOME = {
         "ab_eyebrow": "About", "ab_h2": "Hi, I'm Haider.",
         "ab_p": [
             "I'm a computer scientist with a Bachelor's degree in Computer Science, currently studying Information Systems at the University of Liechtenstein. In my day job I work in customer support, so I know how much clear answers and reliable technology matter.",
-            "With Rheinbyte I build exactly that for businesses in the region: IT that simply works, and digital solutions that fit the way you operate.",
+            "With xcode I build exactly that for businesses in the region: IT that simply works, and digital solutions that fit the way you operate.",
         ],
         "facts": [("Based in", "Eschen, Liechtenstein"), ("Region", "FL · Eastern Switzerland · Vorarlberg"), ("Languages", "English, German, Urdu, Punjabi"), ("Focus", "IT support, web, software")],
         "faq_eyebrow": "FAQ", "faq_h2": "Frequently asked questions",
@@ -401,17 +401,17 @@ HOME = {
         "f_topics": ["IT support", "Website", "App / software", "Automation", "Something else"],
         "f_msg": "Your message", "f_send": "Prepare message",
         "f_note": "On sending, your email program opens with the prepared message. No data is stored on this website.",
-        "biz_desc": "Rheinbyte is a freelance IT business in Eschen, Liechtenstein, offering IT support, web development, app and software development and automation for businesses in the Rhine valley.",
+        "biz_desc": "xcode is a freelance IT business in Eschen, Liechtenstein, offering IT support, web development, app and software development and automation for businesses in the Rhine valley.",
     },
 }
 
 LEGAL = {
     "de": {
         "imprint": {
-            "title": "Impressum | Rheinbyte", "desc": "Impressum und Anbieterkennzeichnung von Rheinbyte, Eschen, Liechtenstein.", "h1": "Impressum",
+            "title": "Impressum | xcode", "desc": "Impressum und Anbieterkennzeichnung von xcode, Eschen, Liechtenstein.", "h1": "Impressum",
             "html": """
 <h2>Anbieter</h2>
-<p>Rheinbyte<br>Inhaber: Haider Anjum<br>Haldengasse 41<br>9492 Eschen<br>Fürstentum Liechtenstein</p>
+<p>xcode<br>Inhaber: Haider Anjum<br>Haldengasse 41<br>9492 Eschen<br>Fürstentum Liechtenstein</p>
 <h2>Kontakt</h2>
 <p>E-Mail: <a href="mailto:{email}">{email}</a><br>Telefon: +41 77 259 71 40</p>
 <h2>Unternehmensangaben</h2>
@@ -425,10 +425,10 @@ LEGAL = {
 """,
         },
         "privacy": {
-            "title": "Datenschutzerklärung | Rheinbyte", "desc": "Datenschutzerklärung von Rheinbyte: welche Daten bei Besuch und Kontaktaufnahme verarbeitet werden und welche Rechte Sie haben.", "h1": "Datenschutzerklärung",
+            "title": "Datenschutzerklärung | xcode", "desc": "Datenschutzerklärung von xcode: welche Daten bei Besuch und Kontaktaufnahme verarbeitet werden und welche Rechte Sie haben.", "h1": "Datenschutzerklärung",
             "html": """
 <h2>1. Verantwortlicher</h2>
-<p>Rheinbyte, Haider Anjum, 9492 Eschen, Liechtenstein. E-Mail: <a href="mailto:{email}">{email}</a></p>
+<p>xcode, Haider Anjum, 9492 Eschen, Liechtenstein. E-Mail: <a href="mailto:{email}">{email}</a></p>
 <h2>2. Besuch dieser Website</h2>
 <p>Diese Website verwendet keine Cookies, keine Analyse- oder Tracking-Dienste und keine extern geladenen Schriften oder Skripte. Beim Aufruf verarbeitet der Hosting-Anbieter technisch notwendige Daten (z. B. IP-Adresse, Datum und Uhrzeit, aufgerufene Seite) in Server-Logfiles, um die Seite auszuliefern und den Betrieb zu sichern.</p>
 <p>Wenn Sie das helle oder dunkle Design selbst wählen, wird diese Einstellung nur lokal in Ihrem Browser gespeichert (Local Storage) und nicht an mich oder Dritte übertragen. Sie können sie jederzeit über die Browser-Einstellungen löschen.</p>
@@ -443,10 +443,10 @@ LEGAL = {
     },
     "en": {
         "imprint": {
-            "title": "Legal Notice | Rheinbyte", "desc": "Legal notice and provider details of Rheinbyte, Eschen, Liechtenstein.", "h1": "Legal notice",
+            "title": "Legal Notice | xcode", "desc": "Legal notice and provider details of xcode, Eschen, Liechtenstein.", "h1": "Legal notice",
             "html": """
 <h2>Provider</h2>
-<p>Rheinbyte<br>Owner: Haider Anjum<br>Haldengasse 41<br>9492 Eschen<br>Principality of Liechtenstein</p>
+<p>xcode<br>Owner: Haider Anjum<br>Haldengasse 41<br>9492 Eschen<br>Principality of Liechtenstein</p>
 <h2>Contact</h2>
 <p>Email: <a href="mailto:{email}">{email}</a><br>Phone: +41 77 259 71 40</p>
 <h2>Business details</h2>
@@ -460,10 +460,10 @@ LEGAL = {
 """,
         },
         "privacy": {
-            "title": "Privacy Policy | Rheinbyte", "desc": "Privacy policy of Rheinbyte: which data is processed when you visit or contact us, and which rights you have.", "h1": "Privacy policy",
+            "title": "Privacy Policy | xcode", "desc": "Privacy policy of xcode: which data is processed when you visit or contact us, and which rights you have.", "h1": "Privacy policy",
             "html": """
 <h2>1. Controller</h2>
-<p>Rheinbyte, Haider Anjum, 9492 Eschen, Liechtenstein. Email: <a href="mailto:{email}">{email}</a></p>
+<p>xcode, Haider Anjum, 9492 Eschen, Liechtenstein. Email: <a href="mailto:{email}">{email}</a></p>
 <h2>2. Visiting this website</h2>
 <p>This website uses no cookies, no analytics or tracking services and no externally loaded fonts or scripts. When you visit, the hosting provider processes technically necessary data (e.g. IP address, date and time, requested page) in server log files to deliver the page and keep it secure.</p>
 <p>If you choose the light or dark design yourself, that setting is stored only locally in your browser (local storage) and is never sent to me or anyone else. You can delete it at any time in your browser settings.</p>

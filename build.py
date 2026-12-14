@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Static site generator for rheinbyte (German primary at /, English at /en/).
+"""Static site generator for xcode (German primary at /, English at /en/).
 Run:  python3 build.py  (Windows: py build.py)  ->  writes ./dist
 Change BASE / EMAIL in content.py before going live."""
 import hashlib, html, json, os, re, shutil, sys
@@ -137,13 +137,13 @@ def business(lang):
     h = HOME[lang]
     names = [SERVICES[k][lang]["name"] for k in SERVICE_ORDER]
     return {
-        "@type": "ProfessionalService", "@id": BASE + "/#business", "name": "Rheinbyte", "url": BASE + "/",
+        "@type": "ProfessionalService", "@id": BASE + "/#business", "name": "xcode", "url": BASE + "/",
         "description": h["biz_desc"], "email": EMAIL, "image": BASE + "/assets/og-image.png",
         "address": {"@type": "PostalAddress", "addressLocality": "Eschen", "postalCode": "9492", "addressCountry": "LI"},
         "areaServed": [{"@type": "Country", "name": n} for n in ("Liechtenstein", "Switzerland", "Austria", "Germany")],
         "founder": {"@type": "Person", "name": "Haider Anjum"},
         "knowsLanguage": ["de", "en"],
-        "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Rheinbyte", "itemListElement": [
+        "hasOfferCatalog": {"@type": "OfferCatalog", "name": "xcode", "itemListElement": [
             {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in names]},
     }
 
@@ -166,7 +166,7 @@ def head(lang, key, title, desc, schema, noindex=False):
 {alts}
 <meta name="theme-color" content="{THEME_LIGHT}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Rheinbyte">
+<meta property="og:site_name" content="xcode">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{canon}">
@@ -195,7 +195,7 @@ def header(lang, key):
     return f'''<a class="skip" href="#main">{u["skip"]}</a>
 <header class="site-header" id="top">
 <div class="wrap bar">
-<a class="brand" href="{home}" aria-label="Rheinbyte">{LOGO}<span>Rhein<b>byte</b></span></a>
+<a class="brand" href="{home}" aria-label="xcode">{LOGO}<span>x<b>code</b></span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="{u["menu"]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <nav class="nav" id="nav" aria-label="{u["nav_label"]}">
 {nav}
@@ -216,11 +216,11 @@ def footer(lang):
 <footer class="site-footer">
 <div class="wrap">
 <div class="foot">
-<div><a class="brand" href="{p["home"]}">{LOGO}<span>Rhein<b>byte</b></span></a><p style="margin-top:16px;max-width:36ch">{u["foot_tag"]}</p></div>
+<div><a class="brand" href="{p["home"]}">{LOGO}<span>x<b>code</b></span></a><p style="margin-top:16px;max-width:36ch">{u["foot_tag"]}</p></div>
 <div><h4>{u["foot_services"]}</h4><ul>{links}</ul></div>
 <div><h4>{u["foot_contact"]}</h4><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Eschen, Liechtenstein</li><li><a href="{PATHS[u["other"]]["home"]}" hreflang="{u["other"]}">{ "English" if lang == "de" else "Deutsch" }</a></li></ul></div>
 </div>
-<div class="legalbar"><span>© <span id="year">2026</span> Rheinbyte. {u["rights"]}</span><span><a href="{p["imprint"]}">{u["imprint"]}</a> · <a href="{p["privacy"]}">{u["privacy"]}</a> · {u["made"]}</span></div>
+<div class="legalbar"><span>© <span id="year">2026</span> xcode. {u["rights"]}</span><span><a href="{p["imprint"]}">{u["imprint"]}</a> · <a href="{p["privacy"]}">{u["privacy"]}</a> · {u["made"]}</span></div>
 </div>
 </footer>
 <script src="/assets/main.js?v={VER["main.js"]}" defer></script>
@@ -248,7 +248,7 @@ def page_home(lang):
     h, u, p = HOME[lang], UI[lang], PATHS[lang]
     faq_schema = {"@type": "FAQPage", "@id": url(lang, "home") + "#faq", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in h["faq"]]}
-    website = {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": "Rheinbyte",
+    website = {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": "xcode",
                "inLanguage": ["de", "en"], "publisher": {"@id": BASE + "/#business"}}
     schema = {"@context": "https://schema.org", "@graph": [website, business(lang), faq_schema]}
     out = head(lang, "home", h["title"], h["desc"], schema) + header(lang, "home")
@@ -406,7 +406,7 @@ def page_404():
     lang = "de"
     u = UI[lang]
     t = f'{UI["de"]["nf_title"]} / {UI["en"]["nf_title"]}'
-    out = head("de", "home", t + " | Rheinbyte", UI["de"]["nf_text"], {"@context": "https://schema.org"}, noindex=True)
+    out = head("de", "home", t + " | xcode", UI["de"]["nf_text"], {"@context": "https://schema.org"}, noindex=True)
     out = out.replace(f'<link rel="canonical" href="{url("de", "home")}">', "")
     out = re.sub(r'<link rel="alternate" hreflang="[^"]+" href="[^"]+">', "", out)
     out += header("de", "home")
@@ -481,12 +481,12 @@ def images():
     serif = font("serif", 112 * S)
     sans = font("sans", 34 * S)
     mono = font("mono", 24 * S)
-    d.text((72 * S, 120 * S), "Rhein", font=serif, fill="#f3efe6")
-    wd = d.textlength("Rhein", font=serif)
-    d.text((72 * S + wd, 120 * S), "byte", font=serif, fill="#19a7b2")
+    d.text((72 * S, 120 * S), "x", font=serif, fill="#f3efe6")
+    wd = d.textlength("x", font=serif)
+    d.text((72 * S + wd, 120 * S), "code", font=serif, fill="#19a7b2")
     d.text((76 * S, 270 * S), "IT-Support · Websites · Software", font=sans, fill="#f3efe6")
     d.text((76 * S, 320 * S), "Freelance IT aus dem Rheintal / Liechtenstein", font=sans, fill="#9cc3c3")
-    d.text((76 * S, 62 * S), "RHEINBYTE.LI", font=mono, fill="#ff6b35")
+    d.text((76 * S, 62 * S), "XCODE.LI", font=mono, fill="#ff6b35")
     im = im.resize((1200, 630), Image.LANCZOS)
     im.save(os.path.join(DIST, "assets", "og-image.png"), optimize=True)
     # icons

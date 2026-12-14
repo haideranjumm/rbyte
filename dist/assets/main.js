@@ -140,7 +140,7 @@
       ev.preventDefault();
       var f = new FormData(form);
       var to = form.getAttribute('data-to');
-      var subject = '[Rheinbyte] ' + (f.get('topic') || '') + ' - ' + (f.get('name') || '');
+      var subject = '[xcode] ' + (f.get('topic') || '') + ' - ' + (f.get('name') || '');
       var body = (f.get('message') || '') + '\n\n--\n' + (f.get('name') || '') +
         (f.get('company') ? ', ' + f.get('company') : '') + '\n' + (f.get('email') || '');
       window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) +
