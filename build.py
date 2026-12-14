@@ -77,6 +77,47 @@ ART = '''<svg class="hero-art" viewBox="0 0 640 560" role="img" aria-label="__AL
 </svg>'''
 
 
+E = html.escape
+
+
+def mockup(k, m):
+    """Decorative, made-up example screens for the 'In practice' section (aria-hidden)."""
+    if k == "it":
+        rows = "".join(f'<li class="m-anim" style="--i:{i + 1}"><span class="m-tick"></span><span>{E(t)}</span><span class="m-time">{E(tm)}</span></li>'
+                       for i, (t, tm) in enumerate(m["rows"]))
+        return (f'<div class="mock mock-ticket"><div class="m-top"><span class="mono">{E(m["ticket"])}</span>'
+                f'<span class="m-badge m-anim" style="--i:5">{E(m["badge"])}</span></div>'
+                f'<div class="m-title">{E(m["title"])}</div><ul class="m-checks">{rows}</ul>'
+                f'<div class="m-backup m-anim" style="--i:6"><div class="m-bar"><span></span></div><small>{E(m["backup"])}</small></div></div>')
+    if k == "web":
+        chips = "".join(f'<span class="m-anim" style="--i:{i + 3}">{E(c)}</span>' for i, c in enumerate(m["chips"]))
+        return (f'<div class="mock mock-web"><div class="m-browser"><div class="m-chrome"><i></i><i></i><i></i><span>{E(m["url"])}</span></div>'
+                f'<div class="m-page"><div class="m-nav"><b></b><span>DE · EN</span></div>'
+                f'<div class="m-line w70 m-anim" style="--i:1"></div><div class="m-line w50 m-anim" style="--i:1"></div>'
+                f'<div class="m-line thin w80 m-anim" style="--i:2"></div><div class="m-line thin w60 m-anim" style="--i:2"></div>'
+                f'<div class="m-cta m-anim" style="--i:2"></div><div class="m-tiles m-anim" style="--i:3"><i></i><i></i><i></i></div></div></div>'
+                f'<div class="m-snippet m-anim" style="--i:4"><small>{E(m["url"])}</small><b>{E(m["snip_title"])}</b><p>{E(m["snip_desc"])}</p></div>'
+                f'<div class="m-chips">{chips}</div></div>')
+    if k == "app":
+        n = len(m["steps"])
+        steps = "".join(f'<li class="{"done" if i < 1 else ("now" if i == 1 else "")}"><span></span>{E(s)}</li>' for i, s in enumerate(m["steps"]))
+        docs = "".join(f'<li class="m-anim" style="--i:{i + 3}"><span class="m-file"></span>{E(dname)}</li>' for i, dname in enumerate(m["docs"]))
+        return (f'<div class="mock mock-app"><div class="m-phone"><div class="m-notch"></div>'
+                f'<div class="m-apphead">{E(m["head"])}</div>'
+                f'<div class="m-job m-anim" style="--i:1"><small class="mono">{E(m["job"])}</small><b>{E(m["jobdesc"])}</b>'
+                f'<div class="m-prog" style="--n:{n}"><span></span></div><ol class="m-steps">{steps}</ol></div>'
+                f'<div class="m-docs"><small class="mono m-anim" style="--i:2">{E(m["docs_h"])}</small><ul>{docs}</ul></div></div>'
+                f'<div class="m-toast m-anim" style="--i:6"><span class="m-file"></span>{E(m["toast"])}</div></div>')
+    if k == "auto":
+        last = len(m["nodes"]) - 1
+        nodes = "".join(
+            f'<li class="m-anim{" wait" if i == last else ""}" style="--i:{i + 1}"><span class="m-node"></span><span>{E(t)}</span>'
+            + (f'<span class="m-time">{E(tm)}</span>' if tm else f'<span class="m-approve">{E(m["btn"])}</span>') + '</li>'
+            for i, (t, tm) in enumerate(m["nodes"]))
+        return f'<div class="mock mock-auto"><div class="m-flow-wrap"><span class="m-pulse"></span><ol class="m-flow">{nodes}</ol></div></div>'
+    raise KeyError(k)
+
+
 def todo(s):
     return re.sub(r"\[\[(.+?)\]\]", r'<span class="todo">\1</span>', s)
 
@@ -215,14 +256,14 @@ def page_home(lang):
     chips = "".join(f"<li>{html.escape(c)}</li>" for c in h["chips"])
     out += f'''
 <section class="hero"><div class="wrap hero-grid">
-<div>
+<div class="hero-copy">
 <span class="eyebrow">{h["eyebrow"]}</span>
 <h1>{h["h1"]}</h1>
 <p class="lead">{h["lead"]}</p>
 <div class="cta-row"><a class="btn" href="#contact">{u["cta_long"]} {ARROW}</a><a class="btn ghost" href="#services">{u["see_services"]}</a></div>
 <ul class="chips">{chips}</ul>
 </div>
-<div>{ART.replace("__ALT__", html.escape(h["art_alt"]))}</div>
+<div class="hero-visual">{ART.replace("__ALT__", html.escape(h["art_alt"]))}</div>
 </div></section>
 '''
     cards = ""
@@ -233,6 +274,24 @@ def page_home(lang):
 <section id="services"><div class="wrap">
 <div class="sec-head reveal"><span class="eyebrow">{h["sv_eyebrow"]}</span><h2>{h["sv_h2"]}</h2><p class="lead">{h["sv_lead"]}</p></div>
 <div class="grid-4">{cards}</div>
+</div></section>
+'''
+    # "In practice": text steps on the left, a sticky stage with one example screen per service on the right.
+    # Each step also carries its own copy of the screen, shown on small screens and without JavaScript.
+    items, figs = "", ""
+    for i, k in enumerate(SERVICE_ORDER):
+        sh, name = h["show"][k], SERVICES[k][lang]["name"]
+        cap = f'<figcaption class="m-cap">{E(h["show_tag"])} · {E(name)}</figcaption>'
+        fig = mockup(k, sh["m"])
+        items += (f'<li class="show-item" data-i="{i}"><span class="num">0{i + 1} · {E(name)}</span>'
+                  f'<h3>{E(sh["t"])}</h3><p>{E(sh["p"])}</p><a class="more" href="{p[k]}">{u["more"]} {ARROW.replace("<svg", chr(60) + "svg width=16 height=16")}</a>'
+                  f'<figure class="show-fig" aria-hidden="true">{fig}{cap}</figure></li>')
+        figs += f'<figure class="show-fig{" is-active" if i == 0 else ""}" aria-hidden="true">{fig}{cap}</figure>'
+    out += f'''
+<section id="practice" class="show"><div class="wrap">
+<div class="sec-head reveal"><span class="eyebrow">{h["show_eyebrow"]}</span><h2>{h["show_h2"]}</h2><p class="lead">{h["show_lead"]}</p><p class="show-note">{h["show_note"]}</p></div>
+<div class="show-grid"><ol class="show-list">{items}</ol>
+<div class="show-stage-col"><div class="show-stage"><div class="show-count mono" aria-hidden="true"><b>01</b> / 0{len(SERVICE_ORDER)}</div>{figs}</div></div></div>
 </div></section>
 '''
     why = "".join(f'<div class="why-item reveal" style="--d:{i*0.07:.2f}s"><span class="k">{i+1}</span><div><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p></div></div>' for i, (t, d) in enumerate(h["why"]))

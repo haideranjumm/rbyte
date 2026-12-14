@@ -87,6 +87,52 @@
     items.forEach(function (el) { el.classList.add('in'); });
   }
 
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Hero: as you scroll away, the illustration sinks, shrinks, blurs and fades (CSS reads --hp, 0..1).
+  var hero = d.querySelector('.hero');
+  if (hero && !reduceMotion) {
+    var heroTick = false;
+    var heroUpdate = function () {
+      heroTick = false;
+      var p = Math.min(1, Math.max(0, window.scrollY / (hero.offsetHeight * 0.85)));
+      hero.style.setProperty('--hp', p.toFixed(3));
+    };
+    window.addEventListener('scroll', function () {
+      if (!heroTick) { heroTick = true; window.requestAnimationFrame(heroUpdate); }
+    }, { passive: true });
+    heroUpdate();
+  }
+
+  // "In practice": the step crossing the middle of the screen picks the example shown on the sticky stage.
+  var show = d.querySelector('.show');
+  if (show) {
+    var steps = show.querySelectorAll('.show-item');
+    var stageFigs = show.querySelectorAll('.show-stage .show-fig');
+    var counter = show.querySelector('.show-count b');
+    var current = -1;
+    var activate = function (i) {
+      if (i === current) return;
+      current = i;
+      steps.forEach(function (el, j) {
+        el.classList.toggle('is-active', j === i);
+        var inline = el.querySelector('.show-fig');
+        if (inline) inline.classList.toggle('is-active', j === i);
+      });
+      stageFigs.forEach(function (f, j) { f.classList.toggle('is-active', j === i); });
+      if (counter) counter.textContent = (i < 9 ? '0' : '') + (i + 1);
+    };
+    activate(0);
+    if ('IntersectionObserver' in window) {
+      var sio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) activate(+e.target.getAttribute('data-i'));
+        });
+      }, { rootMargin: '-45% 0px -45% 0px' });
+      steps.forEach(function (el) { sio.observe(el); });
+    }
+  }
+
   // Contact form: opens the visitor's mail program (no server, no tracking)
   var form = d.getElementById('contact-form');
   if (form) {
