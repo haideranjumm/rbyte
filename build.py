@@ -1,0 +1,415 @@
+# -*- coding: utf-8 -*-
+"""Static site generator for rheinbyte (German primary at /, English at /en/).
+Run:  python3 build.py        ->  writes ./dist
+Change BASE / EMAIL in content.py before going live."""
+import html, json, os, re, shutil, sys
+from content import *
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+DIST = os.path.join(ROOT, "dist")
+SRC = os.path.join(ROOT, "src")
+
+ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+
+ICONS = {
+    "support": '<path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1.4-2 2-5 2"/>',
+    "web": '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/><path d="M8 14h8M8 17h5"/>',
+    "app": '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/><path d="M10 7h4M10 10h4"/>',
+    "auto": '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+}
+
+def icon(name, cls):
+    return f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>'
+
+LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0c1b24"/><path d="M8 40c8-8 14-8 22 0s14 8 26 0" fill="none" stroke="#19a7b2" stroke-width="6" stroke-linecap="round"/><path d="M8 28c8-8 14-8 22 0s14 8 26 0" fill="none" stroke="#f3efe6" stroke-width="3" stroke-linecap="round" opacity=".5"/><rect x="40" y="12" width="12" height="12" rx="3" fill="#ff6b35"/></svg>'
+
+ART = '''<svg class="hero-art" viewBox="0 0 640 560" role="img" aria-label="__ALT__" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#19a7b2"/><stop offset="1" stop-color="#0b6670"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#faf8f3"/><stop offset="1" stop-color="#dfe9e7"/></linearGradient>
+<clipPath id="card"><rect width="640" height="560" rx="34"/></clipPath>
+</defs>
+<g clip-path="url(#card)">
+<rect width="640" height="560" fill="url(#sky)"/>
+<circle class="sun-ring" cx="470" cy="130" r="58" fill="#ff6b35"/>
+<circle cx="470" cy="130" r="50" fill="#ff6b35"/>
+<g class="cloud" fill="#fff" opacity=".85"><rect x="0" y="80" width="90" height="16" rx="8"/><rect x="26" y="66" width="52" height="16" rx="8"/></g>
+<g class="cloud c2" fill="#fff" opacity=".7"><rect x="0" y="170" width="70" height="12" rx="6"/><rect x="18" y="160" width="40" height="12" rx="6"/></g>
+<path d="M0 330 L90 220 L150 270 L240 150 L300 230 L380 120 L470 250 L540 200 L640 300 V560 H0Z" fill="#c5d8d4"/>
+<path d="M240 150 L262 182 L246 176 L232 196 Z M380 120 L404 156 L388 150 L372 172 Z" fill="#faf8f3" opacity=".9"/>
+<path d="M0 400 L70 330 L140 380 L230 290 L320 370 L420 300 L520 380 L640 340 V560 H0Z" fill="#8fb8b5"/>
+<path d="M0 470 Q120 410 260 452 T520 440 T640 436 V560 H0Z" fill="#0b6670"/>
+<g transform="translate(78 394)" fill="#0c1b24"><rect x="0" y="22" width="54" height="30" rx="2"/><rect x="6" y="6" width="16" height="18" rx="1"/><rect x="2" y="2" width="4" height="6"/><rect x="10" y="2" width="4" height="6"/><rect x="18" y="2" width="4" height="6"/><rect x="30" y="14" width="18" height="10" rx="1"/><rect x="12" y="34" width="5" height="8" fill="#ff6b35"/><rect x="30" y="34" width="5" height="8" fill="#ff6b35"/></g>
+<path id="rv" d="M-30 506 C 110 452, 210 556, 340 510 S 540 450, 680 492" fill="none" stroke="url(#rg)" stroke-width="40" stroke-linecap="round"/>
+<path d="M-30 506 C 110 452, 210 556, 340 510 S 540 450, 680 492" class="flow" fill="none" stroke="#faf8f3" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+<g class="byte" fill="#ff6b35"><rect x="-6" y="-6" width="12" height="12" rx="3"><animateMotion dur="9s" begin="0s" repeatCount="indefinite" rotate="0"><mpath href="#rv"/></animateMotion></rect>
+<rect x="-5" y="-5" width="10" height="10" rx="2.5" fill="#faf8f3"><animateMotion dur="9s" begin="-3s" repeatCount="indefinite" rotate="0"><mpath href="#rv"/></animateMotion></rect>
+<rect x="-4" y="-4" width="8" height="8" rx="2" fill="#ff6b35"><animateMotion dur="9s" begin="-6s" repeatCount="indefinite" rotate="0"><mpath href="#rv"/></animateMotion></rect></g>
+</g>
+</svg>'''
+
+
+def todo(s):
+    return re.sub(r"\[\[(.+?)\]\]", r'<span class="todo">\1</span>', s)
+
+
+TODO_COUNT = 0
+
+
+def jsonld(data):
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "</script>"
+
+
+def url(lang, key):
+    return BASE + PATHS[lang][key]
+
+
+def business(lang):
+    h = HOME[lang]
+    names = [SERVICES[k][lang]["name"] for k in SERVICE_ORDER]
+    return {
+        "@type": "ProfessionalService", "@id": BASE + "/#business", "name": "Rheinbyte", "url": BASE + "/",
+        "description": h["biz_desc"], "email": EMAIL, "image": BASE + "/assets/og-image.png",
+        "address": {"@type": "PostalAddress", "addressLocality": "Eschen", "postalCode": "9492", "addressCountry": "LI"},
+        "areaServed": [{"@type": "Country", "name": n} for n in ("Liechtenstein", "Switzerland", "Austria", "Germany")],
+        "founder": {"@type": "Person", "name": "Haider Anjum"},
+        "knowsLanguage": ["de", "en"],
+        "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Rheinbyte", "itemListElement": [
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in names]},
+    }
+
+
+def head(lang, key, title, desc, schema, noindex=False):
+    u = UI[lang]
+    canon = url(lang, key)
+    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{url(l, key)}">' for l in ("de", "en"))
+    alts += f'<link rel="alternate" hreflang="x-default" href="{url("de", key)}">'
+    robots = "noindex,follow" if noindex else "index,follow,max-image-preview:large"
+    return f'''<!doctype html>
+<html lang="{u["lang_attr"]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+<meta name="robots" content="{robots}">
+<link rel="canonical" href="{canon}">
+{alts}
+<meta name="theme-color" content="#f3efe6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rheinbyte">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="{BASE}/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="{u["locale"]}">
+<meta property="og:locale:alternate" content="{UI[u["other"]]["locale"]}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script>document.documentElement.className="js"</script>
+<link rel="stylesheet" href="/assets/style.css">
+{jsonld(schema)}
+</head>
+<body>'''
+
+
+def header(lang, key):
+    u = UI[lang]
+    home = PATHS[lang]["home"]
+    ids = {"services": "services", "process": "process", "about": "about", "faq": "faq"}
+    nav = "".join(f'<a href="{home}#{ids[i]}">{html.escape(t)}</a>' for i, t in u["nav"])
+    other = PATHS[u["other"]][key]
+    return f'''<a class="skip" href="#main">{u["skip"]}</a>
+<header class="site-header" id="top">
+<div class="wrap bar">
+<a class="brand" href="{home}" aria-label="Rheinbyte">{LOGO}<span>Rhein<b>byte</b></span></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="{u["menu"]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<nav class="nav" id="nav" aria-label="Hauptmenü">
+{nav}
+<a class="lang" href="{other}" hreflang="{u["other"]}" lang="{u["other"]}" title="{u["switch_title"]}">{u["switch"]}</a>
+<a class="btn" href="{home}#contact">{u["cta"]}</a>
+</nav>
+</div>
+</header>
+<main id="main">'''
+
+
+def footer(lang):
+    u = UI[lang]
+    p = PATHS[lang]
+    links = "".join(f'<li><a href="{p[k]}">{html.escape(SERVICES[k][lang]["name"])}</a></li>' for k in SERVICE_ORDER)
+    return f'''</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="foot">
+<div><a class="brand" href="{p["home"]}">{LOGO}<span>Rhein<b>byte</b></span></a><p style="margin-top:16px;max-width:36ch">{u["foot_tag"]}</p></div>
+<div><h4>{u["foot_services"]}</h4><ul>{links}</ul></div>
+<div><h4>{u["foot_contact"]}</h4><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Eschen, Liechtenstein</li><li><a href="{PATHS[u["other"]]["home"]}" hreflang="{u["other"]}">{ "English" if lang == "de" else "Deutsch" }</a></li></ul></div>
+</div>
+<div class="legalbar"><span>© <span id="year">2026</span> Rheinbyte. {u["rights"]}</span><span><a href="{p["imprint"]}">{u["imprint"]}</a> · <a href="{p["privacy"]}">{u["privacy"]}</a> · {u["made"]}</span></div>
+</div>
+</footer>
+<script src="/assets/main.js" defer></script>
+</body>
+</html>
+'''
+
+
+def write(path, content):
+    full = os.path.join(DIST, path.lstrip("/"))
+    if full.endswith("/"):
+        full += "index.html"
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8") as f:
+        f.write(content)
+
+
+def crumb_schema(lang, items):
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + p} for i, (n, p) in enumerate(items)]}
+
+
+def page_home(lang):
+    global TODO_COUNT
+    h, u, p = HOME[lang], UI[lang], PATHS[lang]
+    faq_schema = {"@type": "FAQPage", "@id": url(lang, "home") + "#faq", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in h["faq"]]}
+    website = {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": "Rheinbyte",
+               "inLanguage": ["de", "en"], "publisher": {"@id": BASE + "/#business"}}
+    schema = {"@context": "https://schema.org", "@graph": [website, business(lang), faq_schema]}
+    out = head(lang, "home", h["title"], h["desc"], schema) + header(lang, "home")
+
+    chips = "".join(f"<li>{html.escape(c)}</li>" for c in h["chips"])
+    out += f'''
+<section class="hero"><div class="wrap hero-grid">
+<div>
+<span class="eyebrow">{h["eyebrow"]}</span>
+<h1>{h["h1"]}</h1>
+<p class="lead">{h["lead"]}</p>
+<div class="cta-row"><a class="btn" href="#contact">{u["cta_long"]} {ARROW}</a><a class="btn ghost" href="#services">{u["see_services"]}</a></div>
+<ul class="chips">{chips}</ul>
+</div>
+<div>{ART.replace("__ALT__", html.escape(h["art_alt"]))}</div>
+</div></section>
+'''
+    cards = ""
+    for i, k in enumerate(SERVICE_ORDER):
+        s = SERVICES[k][lang]
+        cards += f'''<a class="card reveal" style="--d:{i*0.08:.2f}s" href="{p[k]}"><span class="num">0{i+1}</span>{icon(SERVICES[k]["icon"], "ico")}<h3>{html.escape(s["name"])}</h3><p>{html.escape(s["card"])}</p><span class="mono muted" style="font-size:.68rem;margin-bottom:14px">{html.escape(s["tags"])}</span><span class="more">{u["more"]} {ARROW.replace("<svg", '<svg width="16" height="16"')}</span></a>'''
+    out += f'''
+<section id="services"><div class="wrap">
+<div class="sec-head reveal"><span class="eyebrow">{h["sv_eyebrow"]}</span><h2>{h["sv_h2"]}</h2><p class="lead">{h["sv_lead"]}</p></div>
+<div class="grid-4">{cards}</div>
+</div></section>
+'''
+    why = "".join(f'<div class="why-item reveal" style="--d:{i*0.07:.2f}s"><span class="k">{i+1}</span><div><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p></div></div>' for i, (t, d) in enumerate(h["why"]))
+    out += f'''
+<section class="why"><div class="wrap">
+<div class="sec-head reveal"><span class="eyebrow">{h["why_eyebrow"]}</span><h2>{h["why_h2"]}</h2></div>
+<div class="why-grid">{why}</div>
+</div></section>
+'''
+    steps = "".join(f'<li class="step reveal" style="--d:{i*0.1:.2f}s"><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p><div class="res"><b>{h["res"]}</b>{html.escape(r)}</div></li>' for i, (t, d, r) in enumerate(h["steps"]))
+    out += f'''
+<section id="process" class="dark"><div class="wrap">
+<div class="sec-head reveal"><span class="eyebrow">{h["pr_eyebrow"]}</span><h2>{h["pr_h2"]}</h2><p class="lead">{h["pr_lead"]}</p></div>
+<ol class="steps">{steps}</ol>
+</div></section>
+'''
+    abp = "".join(f"<p>{html.escape(t)}</p>" for t in h["ab_p"])
+    facts = "".join(f"<li><span>{html.escape(a)}</span><span>{html.escape(b)}</span></li>" for a, b in h["facts"])
+    out += f'''
+<section id="about"><div class="wrap about-grid">
+<div class="reveal"><span class="eyebrow">{h["ab_eyebrow"]}</span><h2>{h["ab_h2"]}</h2>{abp}</div>
+<ul class="facts reveal" style="--d:.12s">{facts}</ul>
+</div></section>
+'''
+    faq = "".join(f"<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>" for q, a in h["faq"])
+    out += f'''
+<section id="faq" style="padding-top:0"><div class="wrap">
+<div class="sec-head reveal"><span class="eyebrow">{h["faq_eyebrow"]}</span><h2>{h["faq_h2"]}</h2></div>
+<div class="faq reveal">{faq}</div>
+</div></section>
+'''
+    rows = ""
+    for a, b in h["ct_rows"]:
+        val = f'<a href="mailto:{EMAIL}">{EMAIL}</a>' if b == "mail" else html.escape(b)
+        rows += f"<li><span>{a}</span><span>{val}</span></li>"
+    opts = "".join(f'<option>{html.escape(t)}</option>' for t in h["f_topics"])
+    out += f'''
+<section id="contact" class="dark"><div class="wrap contact-grid">
+<div class="reveal"><span class="eyebrow">{h["ct_eyebrow"]}</span><h2>{h["ct_h2"]}</h2><p class="lead">{h["ct_lead"]}</p><ul class="contact-list">{rows}</ul></div>
+<form class="contact reveal" id="contact-form" data-to="{EMAIL}" style="--d:.12s" action="mailto:{EMAIL}" method="post" enctype="text/plain">
+<div class="row2"><label>{h["f_name"]}<input name="name" required autocomplete="name"></label><label>{h["f_company"]}<input name="company" autocomplete="organization"></label></div>
+<label>{h["f_email"]}<input type="email" name="email" required autocomplete="email"></label>
+<label>{h["f_topic"]}<select name="topic">{opts}</select></label>
+<label>{h["f_msg"]}<textarea name="message" required></textarea></label>
+<button class="btn" type="submit">{h["f_send"]} {ARROW}</button>
+<p class="form-note">{h["f_note"]}</p>
+</form>
+</div></section>
+'''
+    out += footer(lang)
+    write(p["home"], out)
+
+
+def page_service(lang, k):
+    s, u, p = SERVICES[k][lang], UI[lang], PATHS[lang]
+    crumbs = [(u["home_crumb"], p["home"]), (s["name"], p[k])]
+    svc = {"@type": "Service", "@id": url(lang, k) + "#service", "name": s["name"], "serviceType": s["svc_type"],
+           "description": s["desc"], "url": url(lang, k), "inLanguage": lang,
+           "provider": {"@id": BASE + "/#business"},
+           "areaServed": [{"@type": "Country", "name": n} for n in ("Liechtenstein", "Switzerland", "Austria")]}
+    schema = {"@context": "https://schema.org", "@graph": [business(lang), svc, crumb_schema(lang, crumbs)]}
+    out = head(lang, k, s["title"], s["desc"], schema) + header(lang, k)
+    inc = "".join(f"<li>{html.escape(t)}</li>" for t in s["includes"])
+    use = "".join(f"<li>{html.escape(t)}</li>" for t in s["usecases"])
+    others = ""
+    for kk in SERVICE_ORDER:
+        if kk == k:
+            continue
+        o = SERVICES[kk][lang]
+        others += f'<a class="card" href="{p[kk]}">{icon(SERVICES[kk]["icon"], "ico")}<h3>{html.escape(o["name"])}</h3><p>{html.escape(o["card"])}</p><span class="more">{u["more"]} {ARROW.replace("<svg", chr(60)+"svg width=16 height=16")}</span></a>'
+    out += f'''
+<div class="page-hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{p["home"]}">{u["home_crumb"]}</a><span>/</span><a href="{p["home"]}#services">{u["services_crumb"]}</a><span>/</span>{html.escape(s["name"])}</nav>
+{icon(SERVICES[k]["icon"], "ico-big")}
+<h1>{html.escape(s["h1"])}</h1>
+<p class="lead">{html.escape(s["lead"])}</p>
+<div class="cta-row" style="margin-top:28px"><a class="btn" href="{p["home"]}#contact">{u["cta_long"]} {ARROW}</a></div>
+</div></div>
+<section style="padding-top:20px"><div class="wrap two-col">
+<div><h2 style="font-size:1.8rem">{u["includes"]}</h2><ul class="checks">{inc}</ul></div>
+<div class="panel"><h3>{u["usecases"]}</h3><ul>{use}</ul></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+<div class="cta-band"><h2>{u["cta_band"]}</h2><a class="btn" href="{p["home"]}#contact">{u["cta_long"]} {ARROW}</a></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+<h2 style="font-size:1.8rem;margin-bottom:24px">{u["other_services"]}</h2>
+<div class="grid-3">{others}</div>
+</div></section>
+'''
+    out += footer(lang)
+    write(p[k], out)
+
+
+def page_legal(lang, key):
+    global TODO_COUNT
+    L, u, p = LEGAL[lang][key], UI[lang], PATHS[lang]
+    body = L["html"].replace("{email}", EMAIL)
+    TODO_COUNT += len(re.findall(r"\[\[", body))
+    crumbs = [(u["home_crumb"], p["home"]), (L["h1"], p[key])]
+    schema = {"@context": "https://schema.org", "@graph": [crumb_schema(lang, crumbs)]}
+    out = head(lang, key, L["title"], L["desc"], schema) + header(lang, key)
+    out += f'''
+<div class="page-hero"><div class="wrap"><h1 style="max-width:none">{L["h1"]}</h1></div></div>
+<section style="padding-top:0"><div class="wrap legal">{todo(body)}</div></section>
+'''
+    out += footer(lang)
+    write(p[key], out)
+
+
+def page_404():
+    lang = "de"
+    u = UI[lang]
+    t = f'{UI["de"]["nf_title"]} / {UI["en"]["nf_title"]}'
+    out = head("de", "home", t + " | Rheinbyte", UI["de"]["nf_text"], {"@context": "https://schema.org"}, noindex=True)
+    out = out.replace(f'<link rel="canonical" href="{url("de", "home")}">', "")
+    out = re.sub(r'<link rel="alternate" hreflang="[^"]+" href="[^"]+">', "", out)
+    out += header("de", "home")
+    out += f'''
+<div class="page-hero"><div class="wrap"><span class="eyebrow">404</span><h1>{UI["de"]["nf_title"]}</h1><p class="lead">{UI["de"]["nf_text"]}</p>
+<p class="lead" style="margin-top:-6px">{UI["en"]["nf_text"]}</p>
+<div class="cta-row" style="margin-top:20px"><a class="btn" href="/">{UI["de"]["nf_btn"]} {ARROW}</a><a class="btn ghost" href="/en/">{UI["en"]["nf_btn"]}</a></div></div></div>
+'''
+    out += footer("de")
+    write("/404.html", out)
+
+
+def sitemap():
+    keys = ["home"] + SERVICE_ORDER + ["imprint", "privacy"]
+    rows = []
+    for key in keys:
+        for lang in ("de", "en"):
+            alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{url(l, key)}"/>' for l in ("de", "en"))
+            alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{url("de", key)}"/>'
+            prio = "1.0" if key == "home" and lang == "de" else ("0.9" if key == "home" else ("0.8" if key in SERVICE_ORDER else "0.3"))
+            rows.append(f"<url><loc>{url(lang, key)}</loc><lastmod>{LASTMOD}</lastmod><priority>{prio}</priority>{alts}</url>")
+    xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n"
+    write("/sitemap.xml", xml)
+    write("/robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
+
+
+def images():
+    from PIL import Image, ImageDraw, ImageFont
+    S = 2
+    W, H = 1200 * S, 630 * S
+    im = Image.new("RGB", (W, H), "#0c1b24")
+    d = ImageDraw.Draw(im)
+    # mountains
+    d.polygon([(0, 470 * S), (160 * S, 300 * S), (260 * S, 380 * S), (430 * S, 190 * S), (540 * S, 330 * S), (700 * S, 150 * S), (860 * S, 360 * S), (960 * S, 270 * S), (1200 * S, 440 * S), (1200 * S, H), (0, H)], fill="#12303d")
+    d.polygon([(0, 540 * S), (200 * S, 420 * S), (380 * S, 500 * S), (600 * S, 380 * S), (820 * S, 500 * S), (1000 * S, 410 * S), (1200 * S, 520 * S), (1200 * S, H), (0, H)], fill="#1c4252")
+    # river
+    pts = []
+    import math
+    for i in range(0, 1201, 8):
+        y = 585 + 22 * math.sin(i / 120.0)
+        pts.append((i * S, y * S))
+    d.line(pts, fill="#19a7b2", width=26 * S, joint="curve")
+    for x in (180, 470, 760, 1040):
+        y = 585 + 22 * math.sin(x / 120.0)
+        d.rounded_rectangle([(x - 8) * S, (y - 8) * S, (x + 8) * S, (y + 8) * S], radius=3 * S, fill="#ff6b35")
+    d.ellipse([(930) * S, 90 * S, 1050 * S, 210 * S], fill="#ff6b35")
+    serif = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", 112 * S)
+    sans = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 34 * S)
+    mono = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", 24 * S)
+    d.text((72 * S, 120 * S), "Rhein", font=serif, fill="#f3efe6")
+    wd = d.textlength("Rhein", font=serif)
+    d.text((72 * S + wd, 120 * S), "byte", font=serif, fill="#19a7b2")
+    d.text((76 * S, 270 * S), "IT-Support · Websites · Software", font=sans, fill="#f3efe6")
+    d.text((76 * S, 320 * S), "Freelance IT aus dem Rheintal / Liechtenstein", font=sans, fill="#9cc3c3")
+    d.text((76 * S, 62 * S), "RHEINBYTE.LI", font=mono, fill="#ff6b35")
+    im = im.resize((1200, 630), Image.LANCZOS)
+    im.save(os.path.join(DIST, "assets", "og-image.png"), optimize=True)
+    # icons
+    ic = Image.new("RGB", (180 * 4, 180 * 4), "#0c1b24")
+    g = ImageDraw.Draw(ic)
+    k = 4
+
+    def wave(y, col, w):
+        pts = [(x * k, (y + 14 * math.sin((x - 10) / 22.0)) * k) for x in range(10, 171, 3)]
+        g.line(pts, fill=col, width=w * k, joint="curve")
+    wave(112, "#19a7b2", 18)
+    wave(78, "#6b8791", 8)
+    g.rounded_rectangle([108 * k, 30 * k, 148 * k, 70 * k], radius=9 * k, fill="#ff6b35")
+    ic = ic.resize((180, 180), Image.LANCZOS)
+    ic.save(os.path.join(DIST, "assets", "apple-touch-icon.png"), optimize=True)
+    ic.resize((32, 32), Image.LANCZOS).save(os.path.join(DIST, "favicon.ico"), format="ICO", sizes=[(32, 32)])
+
+
+def main():
+    if os.path.exists(DIST):
+        shutil.rmtree(DIST)
+    os.makedirs(os.path.join(DIST, "assets"))
+    for f in os.listdir(os.path.join(SRC, "assets")):
+        shutil.copy(os.path.join(SRC, "assets", f), os.path.join(DIST, "assets", f))
+    for lang in ("de", "en"):
+        page_home(lang)
+        for k in SERVICE_ORDER:
+            page_service(lang, k)
+        page_legal(lang, "imprint")
+        page_legal(lang, "privacy")
+    page_404()
+    sitemap()
+    images()
+    n = sum(len(fs) for _, _, fs in os.walk(DIST))
+    print(f"built {n} files into {DIST}; placeholders to fill: {TODO_COUNT}")
+
+
+if __name__ == "__main__":
+    main()

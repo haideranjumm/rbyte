@@ -1,0 +1,429 @@
+# -*- coding: utf-8 -*-
+"""All copy for the Rheinbyte site (German primary, English second).
+Text in [[double square brackets]] is rendered as a highlighted placeholder."""
+
+BASE = "https://rheinbyte.li"
+EMAIL = "info@rheinbyte.li"
+LASTMOD = "2026-12-14"
+
+PATHS = {
+    "de": {"home": "/", "it": "/it-support/", "web": "/webentwicklung/", "app": "/app-entwicklung/",
+           "auto": "/automatisierung/", "imprint": "/impressum/", "privacy": "/datenschutz/"},
+    "en": {"home": "/en/", "it": "/en/it-support/", "web": "/en/web-development/", "app": "/en/app-development/",
+           "auto": "/en/automation/", "imprint": "/en/legal-notice/", "privacy": "/en/privacy/"},
+}
+
+UI = {
+    "de": {
+        "lang_attr": "de", "locale": "de_LI", "other": "en", "switch": "EN", "switch_title": "Switch to English",
+        "skip": "Zum Inhalt springen", "menu": "Menü",
+        "nav": [("services", "Leistungen"), ("process", "Arbeitsweise"), ("about", "Über mich"), ("faq", "FAQ")],
+        "cta": "Erstgespräch", "cta_long": "Kostenloses Erstgespräch", "see_services": "Leistungen ansehen",
+        "more": "Mehr erfahren", "home_crumb": "Start", "services_crumb": "Leistungen",
+        "foot_tag": "IT, Websites und Software aus dem Rheintal. Persönlich, verständlich, zum Festpreis.",
+        "foot_services": "Leistungen", "foot_company": "Rheinbyte", "foot_contact": "Kontakt",
+        "imprint": "Impressum", "privacy": "Datenschutz", "rights": "Alle Rechte vorbehalten.",
+        "made": "Entwickelt in Liechtenstein",
+        "other_services": "Weitere Leistungen", "includes": "Das ist enthalten", "usecases": "Typische Anlässe",
+        "cta_band": "Lassen Sie uns über Ihr Projekt sprechen.",
+        "nf_title": "Seite nicht gefunden", "nf_text": "Diese Seite gibt es nicht (mehr). Hier geht es zurück zur Startseite.",
+        "nf_btn": "Zur Startseite",
+    },
+    "en": {
+        "lang_attr": "en", "locale": "en_GB", "other": "de", "switch": "DE", "switch_title": "Auf Deutsch wechseln",
+        "skip": "Skip to content", "menu": "Menu",
+        "nav": [("services", "Services"), ("process", "How I work"), ("about", "About"), ("faq", "FAQ")],
+        "cta": "Free intro call", "cta_long": "Book a free intro call", "see_services": "See services",
+        "more": "Learn more", "home_crumb": "Home", "services_crumb": "Services",
+        "foot_tag": "IT, websites and software from the Rhine valley. Personal, clear, fixed price.",
+        "foot_services": "Services", "foot_company": "Rheinbyte", "foot_contact": "Contact",
+        "imprint": "Legal notice", "privacy": "Privacy policy", "rights": "All rights reserved.",
+        "made": "Built in Liechtenstein",
+        "other_services": "More services", "includes": "What is included", "usecases": "Typical situations",
+        "cta_band": "Let's talk about your project.",
+        "nf_title": "Page not found", "nf_text": "This page does not exist (any more). Head back to the home page.",
+        "nf_btn": "Back to home",
+    },
+}
+
+SERVICES = {
+    "it": {
+        "icon": "support",
+        "de": {
+            "name": "IT-Support & Betreuung",
+            "card": "Laufender Support für Ihre Büro-IT: Microsoft 365, Geräte, Backups und Sicherheit, zum planbaren Monatspreis.",
+            "tags": "Helpdesk · Microsoft 365 · Backup",
+            "title": "IT-Support Liechtenstein für KMU | Rheinbyte",
+            "desc": "IT-Support für Unternehmen in Liechtenstein: Helpdesk, Microsoft 365, Geräte, Backups und Sicherheit zum planbaren Monatspreis. Jetzt Erstgespräch vereinbaren.",
+            "h1": "IT-Support für Unternehmen im Rheintal",
+            "lead": "Eine Ansprechperson für alles, was in Ihrem Büro mit Computern, Konten und Daten zu tun hat. Verständlich erklärt, schnell erreichbar und mit klar geregeltem Monatsbetrag.",
+            "includes": [
+                "Helpdesk per Telefon, E-Mail und Fernwartung",
+                "Einrichtung und Verwaltung von Microsoft 365 oder Google Workspace",
+                "Geräte-Setup für neue Mitarbeitende, damit am ersten Tag alles läuft",
+                "Backups mit getesteter Wiederherstellung",
+                "Updates, Virenschutz und ein sinnvoller Sicherheits-Grundschutz",
+                "Dokumentation Ihrer IT-Landschaft, damit Sie nie abhängig sind",
+            ],
+            "usecases": [
+                "Neues Büro oder neue Mitarbeitende: alles soll von Anfang an funktionieren",
+                "Ihre bisherige IT-Betreuung fällt weg oder ist schwer erreichbar",
+                "Sie möchten wissen, ob Ihre Daten wirklich gesichert sind",
+                "Sie brauchen eine verlässliche Lösung ohne eigene IT-Abteilung",
+            ],
+            "svc_type": "IT-Support",
+        },
+        "en": {
+            "name": "IT support & care",
+            "card": "Ongoing support for your office IT: Microsoft 365, devices, backups and security, at a predictable monthly price.",
+            "tags": "Helpdesk · Microsoft 365 · Backup",
+            "title": "IT Support Liechtenstein for Small Business | Rheinbyte",
+            "desc": "IT support for businesses in Liechtenstein: helpdesk, Microsoft 365, devices, backups and security at a predictable monthly price. Book a free intro call.",
+            "h1": "IT support for businesses in the Rhine valley",
+            "lead": "One point of contact for everything in your office that involves computers, accounts and data. Explained clearly, quick to reach and with a transparent monthly fee.",
+            "includes": [
+                "Helpdesk by phone, email and remote access",
+                "Setup and administration of Microsoft 365 or Google Workspace",
+                "Device setup for new staff so everything works on day one",
+                "Backups with tested recovery",
+                "Updates, antivirus and sensible baseline security",
+                "Documentation of your IT setup so you are never locked in",
+            ],
+            "usecases": [
+                "A new office or new employees: everything should work from the start",
+                "Your current IT provider is leaving or hard to reach",
+                "You want to know whether your data is really backed up",
+                "You need something reliable without an in-house IT department",
+            ],
+            "svc_type": "IT support",
+        },
+    },
+    "web": {
+        "icon": "web",
+        "de": {
+            "name": "Webentwicklung",
+            "card": "Mehrsprachige Websites, die schnell laden, bei Google gefunden werden und sich einfach pflegen lassen.",
+            "tags": "Design · Deutsch/Englisch · SEO",
+            "title": "Website erstellen lassen in Liechtenstein | Rheinbyte",
+            "desc": "Webentwicklung in Liechtenstein: individuelle, schnelle Websites auf Deutsch und Englisch mit SEO von Anfang an. Festpreis nach kostenlosem Erstgespräch.",
+            "h1": "Websites, die gefunden werden und Anfragen bringen",
+            "lead": "Ich entwickle Auftritte ohne Baukasten-Look: schnell, mobil optimiert, auf Deutsch und Englisch, mit sauberer Suchmaschinen-Basis. Sie bekommen eine Website, die zu Ihrem Unternehmen passt und nicht nach Vorlage aussieht.",
+            "includes": [
+                "Individuelles Design nach Ihrer Marke, kein Standard-Theme",
+                "Zweisprachig (Deutsch und Englisch), inklusive korrekter Sprachversionen für Google",
+                "SEO von Anfang an: Seitenstruktur, Ladezeit, Meta-Daten, strukturierte Daten",
+                "Kontaktformulare, Reservierung, Buchung oder Online-Shop auf Wunsch",
+                "Datenschutzfreundlich: ohne unnötige Tracker und externe Schriften",
+                "Hosting, Wartung und Updates als optionales Monatspaket",
+            ],
+            "usecases": [
+                "Sie haben noch keine Website oder sie ist veraltet",
+                "Sie möchten auch international gefunden werden",
+                "Kundinnen und Kunden sollen online anfragen, reservieren oder buchen",
+                "Ihre bestehende Seite ist langsam oder auf dem Handy unbrauchbar",
+            ],
+            "svc_type": "Webentwicklung",
+        },
+        "en": {
+            "name": "Web development",
+            "card": "Multilingual websites that load fast, get found on Google and are easy to maintain.",
+            "tags": "Design · German/English · SEO",
+            "title": "Website Development in Liechtenstein | Rheinbyte",
+            "desc": "Web development in Liechtenstein: custom, fast websites in German and English with SEO built in. Fixed price after a free intro call.",
+            "h1": "Websites that get found and bring enquiries",
+            "lead": "I build sites without the template look: fast, mobile-first, in German and English, with a clean search-engine foundation. You get a website that fits your business instead of looking like a stock theme.",
+            "includes": [
+                "Custom design based on your brand, no stock theme",
+                "Bilingual (German and English) with correct language versions for Google",
+                "SEO from day one: structure, speed, metadata, structured data",
+                "Contact forms, reservations, booking or an online shop if needed",
+                "Privacy-friendly: no needless trackers or external fonts",
+                "Hosting, maintenance and updates as an optional monthly plan",
+            ],
+            "usecases": [
+                "You have no website yet, or it is outdated",
+                "You want to be found internationally too",
+                "Customers should be able to enquire, reserve or book online",
+                "Your current site is slow or unusable on a phone",
+            ],
+            "svc_type": "Web development",
+        },
+    },
+    "app": {
+        "icon": "app",
+        "de": {
+            "name": "Apps & Software",
+            "card": "Kundenportale, interne Tools und mobile Apps, dort wo Standardsoftware nicht passt.",
+            "tags": "Web-Apps · Mobile · Schnittstellen",
+            "title": "App- und Softwareentwicklung Liechtenstein | Rheinbyte",
+            "desc": "Individuelle Software und Apps aus Liechtenstein: Kundenportale, interne Tools, mobile Apps und Schnittstellen. Ehrliche Beratung, Festpreis, klare Etappen.",
+            "h1": "Software, die zu Ihren Abläufen passt",
+            "lead": "Wenn Excel an seine Grenzen kommt oder keine Standardlösung zu Ihrem Betrieb passt, entwickle ich Software nach Mass: in kleinen Etappen, mit Vorschau und fixem Budget.",
+            "includes": [
+                "Web-Apps und Kundenportale mit Login und Dokumentenaustausch",
+                "Interne Tools statt Excel-Chaos: Aufträge, Stunden, Rechnungen, Lager",
+                "Mobile Apps für iOS und Android aus einer Code-Basis",
+                "Schnittstellen zu Ihrer bestehenden Software (Buchhaltung, CRM, Kalender)",
+                "Ehrliche Beratung: reicht eine Web-App, oder braucht es wirklich eine native App?",
+                "Lieferung in Etappen, damit Sie früh sehen, was entsteht",
+            ],
+            "usecases": [
+                "Sie verwalten Kunden oder Aufträge noch in Tabellen und E-Mails",
+                "Ihre Kundschaft soll Dokumente und Status selbst einsehen können",
+                "Sie haben eine App-Idee und möchten wissen, was sie realistisch kostet",
+                "Ihre Programme sollen endlich miteinander sprechen",
+            ],
+            "svc_type": "Software- und App-Entwicklung",
+        },
+        "en": {
+            "name": "Apps & software",
+            "card": "Client portals, internal tools and mobile apps, where off-the-shelf software does not fit.",
+            "tags": "Web apps · Mobile · Integrations",
+            "title": "App & Software Development Liechtenstein | Rheinbyte",
+            "desc": "Custom software and apps from Liechtenstein: client portals, internal tools, mobile apps and integrations. Honest advice, fixed price, clear milestones.",
+            "h1": "Software that fits the way you work",
+            "lead": "When spreadsheets hit their limits or no standard product fits your business, I build custom software: in small milestones, with previews and a fixed budget.",
+            "includes": [
+                "Web apps and client portals with login and document exchange",
+                "Internal tools instead of spreadsheet chaos: jobs, hours, invoices, stock",
+                "Mobile apps for iOS and Android from one codebase",
+                "Integrations with your existing software (accounting, CRM, calendar)",
+                "Honest advice: is a web app enough, or do you really need a native app?",
+                "Delivery in milestones so you see progress early",
+            ],
+            "usecases": [
+                "You still manage customers or jobs in spreadsheets and email",
+                "Your customers should see documents and status themselves",
+                "You have an app idea and want to know what it realistically costs",
+                "Your tools should finally talk to each other",
+            ],
+            "svc_type": "Software and app development",
+        },
+    },
+    "auto": {
+        "icon": "auto",
+        "de": {
+            "name": "Automatisierung",
+            "card": "Wiederkehrende Abläufe zwischen Ihren Programmen automatisieren: Anfragen, Rechnungen, Berichte.",
+            "tags": "Workflows · Integration · KI-Helfer",
+            "title": "Prozessautomatisierung Liechtenstein | Rheinbyte",
+            "desc": "Automatisierung für Unternehmen in Liechtenstein: Anfragen, Rechnungen und Berichte laufen von selbst. Digital-Check, Workflows, KI-Helfer mit Freigabe.",
+            "h1": "Weniger Handarbeit, mehr Zeit fürs Geschäft",
+            "lead": "Viele Büroabläufe bestehen aus Kopieren, Einfügen und Nachfragen. Ich verbinde Ihre Programme so, dass Routinearbeit von selbst läuft und Sie nur noch entscheiden.",
+            "includes": [
+                "Anfragen, Rechnungen und Berichte automatisch weiterverarbeiten",
+                "Verbindung von CRM, Buchhaltung, Kalender und E-Mail",
+                "Erinnerungen, Benachrichtigungen und Dokumentenabläufe",
+                "Digital-Check: Wo verlieren Sie heute am meisten Zeit?",
+                "KI-gestützte Helfer, wo sinnvoll, immer mit menschlicher Freigabe",
+                "Überwachung, damit Automationen zuverlässig weiterlaufen",
+            ],
+            "usecases": [
+                "Anfragen von der Website sollen direkt im richtigen System landen",
+                "Rechnungen und Offerten werden noch von Hand erstellt",
+                "Mitarbeitende übertragen Daten zwischen Programmen",
+                "Sie möchten KI nutzen, aber kontrolliert und datenschutzkonform",
+            ],
+            "svc_type": "Prozessautomatisierung",
+        },
+        "en": {
+            "name": "Automation",
+            "card": "Automate recurring tasks between your tools: enquiries, invoices, reports.",
+            "tags": "Workflows · Integration · AI helpers",
+            "title": "Business Process Automation Liechtenstein | Rheinbyte",
+            "desc": "Automation for businesses in Liechtenstein: enquiries, invoices and reports run by themselves. Digital check, workflows and AI helpers with human approval.",
+            "h1": "Less manual work, more time for your business",
+            "lead": "Many office routines are copy, paste and chasing answers. I connect your tools so routine work runs on its own and you only make the decisions.",
+            "includes": [
+                "Automatically process enquiries, invoices and reports",
+                "Connect CRM, accounting, calendar and email",
+                "Reminders, notifications and document workflows",
+                "Digital check: where do you lose the most time today?",
+                "AI helpers where they make sense, always with human approval",
+                "Monitoring so automations keep running reliably",
+            ],
+            "usecases": [
+                "Website enquiries should land in the right system straight away",
+                "Invoices and quotes are still created by hand",
+                "Staff copy data between programs",
+                "You want to use AI, but in a controlled, privacy-conscious way",
+            ],
+            "svc_type": "Business process automation",
+        },
+    },
+}
+SERVICE_ORDER = ["it", "web", "app", "auto"]
+
+HOME = {
+    "de": {
+        "title": "Rheinbyte | IT-Support, Websites & Software in Liechtenstein",
+        "desc": "Freelance IT aus Eschen, Liechtenstein: IT-Support, Webentwicklung, Apps und Automatisierung für Unternehmen im Rheintal. Festpreis, Deutsch und Englisch.",
+        "eyebrow": "Freelance IT · Eschen, Liechtenstein",
+        "h1": "IT, Websites und Software <em>aus dem Rheintal.</em>",
+        "lead": "Rheinbyte ist Ihr persönlicher IT-Partner in Liechtenstein: von der Büro-IT über die neue Website bis zur Software nach Mass. Ein Ansprechpartner, klare Preise, Website und Dokumentation in Deutsch und Englisch.",
+        "chips": ["Festpreis statt Stundenzähler", "Ein Ansprechpartner", "Datenschutz von Anfang an"],
+        "art_alt": "Illustration des Rheintals mit Bergen, dem Rhein und kleinen orangen Datenpaketen, die flussabwärts treiben",
+        "sv_eyebrow": "Leistungen", "sv_h2": "Vier Leistungen. Ein Ansprechpartner.",
+        "sv_lead": "Sie müssen nicht vier Dienstleister koordinieren. Ich übernehme IT-Betreuung, Website, Software und Automatisierung aus einer Hand.",
+        "why_eyebrow": "Warum Rheinbyte", "why_h2": "Technik, die Sie verstehen.",
+        "why": [
+            ("Persönlich statt anonym", "Sie sprechen direkt mit der Person, die Ihr Projekt umsetzt, ohne Ticket-Warteschleife."),
+            ("Klare Preise", "Projekte zum Festpreis nach einem kostenlosen Erstgespräch, Betreuung zum planbaren Monatsbetrag."),
+            ("Sauber gebaut", "Moderne, schnelle Technik, dokumentiert und so aufgesetzt, dass Sie nicht von mir abhängig bleiben."),
+            ("Datenschutz inklusive", "Sparsame Datenerhebung, DSGVO-taugliche Setups und Hosting-Empfehlungen für die Schweiz und die EU."),
+        ],
+        "pr_eyebrow": "Arbeitsweise", "pr_h2": "Vom ersten Gespräch bis zum laufenden Betrieb.",
+        "pr_lead": "Vier Schritte, damit Sie jederzeit wissen, wo Ihr Projekt steht und was es kostet.",
+        "res": "Sie bekommen",
+        "steps": [
+            ("Kennenlernen", "Ein kurzes Gespräch: Sie erzählen, was Sie vorhaben, ich sage ehrlich, was sinnvoll ist.", "Eine ehrliche Einschätzung"),
+            ("Konzept", "Wir klären Ziele, Abläufe, Daten und Datenschutz, bevor gebaut wird.", "Angebot zum Festpreis"),
+            ("Umsetzung", "Ich baue in Etappen. Sie sehen laufend eine Vorschau und geben frei.", "Ein fertiges, getestetes System"),
+            ("Betrieb", "Auf Wunsch betreue ich alles weiter: Updates, Sicherheit, Änderungen.", "Planbare Monatskosten"),
+        ],
+        "ab_eyebrow": "Über mich", "ab_h2": "Hallo, ich bin Haider.",
+        "ab_p": [
+            "Ich bin Informatiker mit einem Bachelor in Computer Science und studiere aktuell Information Systems an der Universität Liechtenstein. Im Berufsalltag arbeite ich in der Kundenbetreuung und weiss, wie wichtig verständliche Antworten und verlässliche Technik sind.",
+            "Mit Rheinbyte baue ich genau das für Unternehmen in der Region auf: IT, die einfach funktioniert, und digitale Lösungen, die zum Betrieb passen.",
+        ],
+        "facts": [("Standort", "Eschen, Liechtenstein"), ("Region", "FL · Ostschweiz · Vorarlberg"), ("Sprachen", "Englisch, Deutsch, Urdu, Punjabi"), ("Fokus", "IT-Support, Web, Software")],
+        "faq_eyebrow": "FAQ", "faq_h2": "Häufige Fragen",
+        "faq": [
+            ("Was kostet eine Website oder IT-Betreuung?", "Das hängt vom Umfang ab. Nach einem kostenlosen Erstgespräch erhalten Sie ein Angebot zum Festpreis. IT-Support gibt es als planbaren Monatsbetrag oder nach Aufwand."),
+            ("Arbeiten Sie nur in Liechtenstein?", "Mein Schwerpunkt sind Unternehmen in Liechtenstein, der Ostschweiz und Vorarlberg. Viele Projekte lassen sich aber problemlos aus der Ferne umsetzen, auch für Kundinnen und Kunden im Ausland."),
+            ("Wie lange dauert ein Projekt?", "Eine typische Unternehmenswebsite ist in wenigen Wochen online. Grössere Software-Projekte liefere ich in Etappen. Den Zeitplan erhalten Sie mit dem Angebot."),
+            ("Wem gehören Website und Code am Ende?", "Ihnen. Inhalte, Zugänge und der für Sie erstellte Code gehören Ihnen. Die Details halten wir im Vertrag fest."),
+            ("Ist eine zweisprachige Website möglich?", "Ja. Websites auf Deutsch und Englisch sind der Normalfall, inklusive sauberer Suchmaschinen-Einstellungen für beide Sprachen."),
+        ],
+        "ct_eyebrow": "Kontakt", "ct_h2": "Erzählen Sie mir, was Sie vorhaben.",
+        "ct_lead": "Kostenloses Erstgespräch, unverbindlich, vor Ort im Rheintal oder per Video. Ich melde mich in der Regel am nächsten Werktag.",
+        "ct_rows": [("E-Mail", "mail"), ("Standort", "Eschen, Liechtenstein"), ("Sprachen", "Deutsch · English")],
+        "f_name": "Name", "f_company": "Unternehmen (optional)", "f_email": "E-Mail", "f_topic": "Worum geht es?",
+        "f_topics": ["IT-Support", "Website", "App / Software", "Automatisierung", "Etwas anderes"],
+        "f_msg": "Ihre Nachricht", "f_send": "Nachricht vorbereiten",
+        "f_note": "Beim Absenden öffnet sich Ihr E-Mail-Programm mit der vorbereiteten Nachricht. Es werden keine Daten auf dieser Website gespeichert.",
+        "biz_desc": "Rheinbyte ist ein Freelance-IT-Unternehmen in Eschen, Liechtenstein: IT-Support, Webentwicklung, App- und Softwareentwicklung sowie Automatisierung für Unternehmen im Rheintal.",
+    },
+    "en": {
+        "title": "Rheinbyte | IT Support, Websites & Software in Liechtenstein",
+        "desc": "Freelance IT from Eschen, Liechtenstein: IT support, web development, apps and automation for Rhine valley businesses. Fixed price, German and English.",
+        "eyebrow": "Freelance IT · Eschen, Liechtenstein",
+        "h1": "IT, websites and software <em>from the Rhine valley.</em>",
+        "lead": "Rheinbyte is your personal IT partner in Liechtenstein: from office IT and a new website to custom software. One point of contact, clear prices, website and documentation in German and English.",
+        "chips": ["Fixed price, no ticking clock", "One point of contact", "Privacy by design"],
+        "art_alt": "Illustration of the Rhine valley with mountains, the river and small orange data packets drifting downstream",
+        "sv_eyebrow": "Services", "sv_h2": "Four services. One point of contact.",
+        "sv_lead": "You do not have to coordinate four providers. I take care of IT support, your website, software and automation in one place.",
+        "why_eyebrow": "Why Rheinbyte", "why_h2": "Technology you can understand.",
+        "why": [
+            ("Personal, not anonymous", "You talk directly to the person doing your project, with no ticket queue in between."),
+            ("Clear prices", "Projects at a fixed price after a free intro call, ongoing care at a predictable monthly fee."),
+            ("Built properly", "Modern, fast technology, documented and set up so you do not stay dependent on me."),
+            ("Privacy included", "Minimal data collection, GDPR-ready setups and hosting recommendations for Switzerland and the EU."),
+        ],
+        "pr_eyebrow": "How I work", "pr_h2": "From the first chat to everyday operation.",
+        "pr_lead": "Four steps so you always know where your project stands and what it costs.",
+        "res": "You get",
+        "steps": [
+            ("Get to know", "A short conversation: you tell me what you have in mind, I tell you honestly what makes sense.", "An honest assessment"),
+            ("Concept", "We clarify goals, workflows, data and privacy before anything gets built.", "A fixed-price quote"),
+            ("Build", "I build in milestones. You see a live preview and approve each stage.", "A finished, tested system"),
+            ("Operate", "If you like, I keep looking after everything: updates, security, changes.", "Predictable monthly costs"),
+        ],
+        "ab_eyebrow": "About", "ab_h2": "Hi, I'm Haider.",
+        "ab_p": [
+            "I'm a computer scientist with a Bachelor's degree in Computer Science, currently studying Information Systems at the University of Liechtenstein. In my day job I work in customer support, so I know how much clear answers and reliable technology matter.",
+            "With Rheinbyte I build exactly that for businesses in the region: IT that simply works, and digital solutions that fit the way you operate.",
+        ],
+        "facts": [("Based in", "Eschen, Liechtenstein"), ("Region", "FL · Eastern Switzerland · Vorarlberg"), ("Languages", "English, German, Urdu, Punjabi"), ("Focus", "IT support, web, software")],
+        "faq_eyebrow": "FAQ", "faq_h2": "Frequently asked questions",
+        "faq": [
+            ("What does a website or IT support cost?", "It depends on the scope. After a free intro call you receive a fixed-price quote. IT support is available as a predictable monthly fee or by time spent."),
+            ("Do you only work in Liechtenstein?", "My focus is businesses in Liechtenstein, Eastern Switzerland and Vorarlberg. Many projects work well remotely, including for clients abroad."),
+            ("How long does a project take?", "A typical company website is online within a few weeks. Larger software projects are delivered in milestones. You get the schedule with the quote."),
+            ("Who owns the website and code in the end?", "You do. Content, access and the code created for you belong to you. We put the details in the contract."),
+            ("Can the website be bilingual?", "Yes. Websites in German and English are the norm, including correct search-engine settings for both languages."),
+        ],
+        "ct_eyebrow": "Contact", "ct_h2": "Tell me what you have in mind.",
+        "ct_lead": "Free intro call, no obligation, on site in the Rhine valley or by video. I usually reply on the next working day.",
+        "ct_rows": [("Email", "mail"), ("Location", "Eschen, Liechtenstein"), ("Languages", "English · Deutsch")],
+        "f_name": "Name", "f_company": "Company (optional)", "f_email": "Email", "f_topic": "What is it about?",
+        "f_topics": ["IT support", "Website", "App / software", "Automation", "Something else"],
+        "f_msg": "Your message", "f_send": "Prepare message",
+        "f_note": "On sending, your email program opens with the prepared message. No data is stored on this website.",
+        "biz_desc": "Rheinbyte is a freelance IT business in Eschen, Liechtenstein, offering IT support, web development, app and software development and automation for businesses in the Rhine valley.",
+    },
+}
+
+LEGAL = {
+    "de": {
+        "imprint": {
+            "title": "Impressum | Rheinbyte", "desc": "Impressum und Anbieterkennzeichnung von Rheinbyte, Eschen, Liechtenstein.", "h1": "Impressum",
+            "html": """
+<h2>Anbieter</h2>
+<p>Rheinbyte<br>Inhaber: Haider Anjum<br>[[Strasse und Hausnummer]]<br>9492 Eschen<br>Fürstentum Liechtenstein</p>
+<h2>Kontakt</h2>
+<p>E-Mail: <a href="mailto:{email}">{email}</a><br>Telefon: [[Telefonnummer]]</p>
+<h2>Unternehmensangaben</h2>
+<p>Rechtsform: [[z. B. Einzelunternehmen]]<br>Unternehmens-Identifikationsnummer (UID): [[falls vorhanden]]<br>MWST-Nr.: [[falls vorhanden]]<br>Gewerbebewilligung / zuständige Behörde: [[Angabe ergänzen]]</p>
+<h2>Haftung für Inhalte</h2>
+<p>Die Inhalte dieser Website wurden mit grösster Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte kann jedoch keine Gewähr übernommen werden.</p>
+<h2>Haftung für Links</h2>
+<p>Diese Website kann Links zu externen Websites Dritter enthalten, auf deren Inhalte kein Einfluss besteht. Für diese Inhalte ist stets der jeweilige Anbieter verantwortlich.</p>
+<h2>Urheberrecht</h2>
+<p>Texte, Grafiken und Gestaltung dieser Website unterliegen dem Urheberrecht. Eine Verwendung ausserhalb der gesetzlichen Schranken bedarf der vorherigen Zustimmung.</p>
+""",
+        },
+        "privacy": {
+            "title": "Datenschutzerklärung | Rheinbyte", "desc": "Datenschutzerklärung von Rheinbyte: welche Daten bei Besuch und Kontaktaufnahme verarbeitet werden und welche Rechte Sie haben.", "h1": "Datenschutzerklärung",
+            "html": """
+<p>Stand: [[Datum]]</p>
+<h2>1. Verantwortlicher</h2>
+<p>Rheinbyte, Haider Anjum, [[Strasse und Hausnummer]], 9492 Eschen, Liechtenstein. E-Mail: <a href="mailto:{email}">{email}</a></p>
+<h2>2. Besuch dieser Website</h2>
+<p>Diese Website verwendet keine Cookies, keine Analyse- oder Tracking-Dienste und keine extern geladenen Schriften oder Skripte. Beim Aufruf verarbeitet der Hosting-Anbieter technisch notwendige Daten (z. B. IP-Adresse, Datum und Uhrzeit, aufgerufene Seite) in Server-Logfiles, um die Seite auszuliefern und den Betrieb zu sichern. Hosting-Anbieter: [[Name und Sitz des Hosting-Anbieters]].</p>
+<h2>3. Kontaktaufnahme</h2>
+<p>Wenn Sie per E-Mail oder über das Kontaktformular Kontakt aufnehmen, öffnet sich Ihr E-Mail-Programm. Ihre Angaben (z. B. Name, E-Mail-Adresse, Nachricht) werden nur zur Bearbeitung Ihrer Anfrage verwendet und nicht an Dritte weitergegeben. Rechtsgrundlage ist Ihre Anfrage bzw. die Anbahnung eines Vertrags.</p>
+<h2>4. Speicherdauer</h2>
+<p>Anfragen werden gelöscht, sobald sie erledigt sind und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+<h2>5. Ihre Rechte</h2>
+<p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Wenden Sie sich dazu an die oben genannte Adresse. Zudem können Sie sich bei der zuständigen Aufsichtsbehörde beschweren, in Liechtenstein bei der Datenschutzstelle des Fürstentums Liechtenstein.</p>
+""",
+        },
+    },
+    "en": {
+        "imprint": {
+            "title": "Legal Notice | Rheinbyte", "desc": "Legal notice and provider details of Rheinbyte, Eschen, Liechtenstein.", "h1": "Legal notice",
+            "html": """
+<h2>Provider</h2>
+<p>Rheinbyte<br>Owner: Haider Anjum<br>[[Street and number]]<br>9492 Eschen<br>Principality of Liechtenstein</p>
+<h2>Contact</h2>
+<p>Email: <a href="mailto:{email}">{email}</a><br>Phone: [[Phone number]]</p>
+<h2>Business details</h2>
+<p>Legal form: [[e.g. sole proprietorship]]<br>Business identification number (UID): [[if applicable]]<br>VAT no.: [[if applicable]]<br>Trade licence / competent authority: [[add details]]</p>
+<h2>Liability for content</h2>
+<p>The content of this website has been prepared with great care. However, no guarantee can be given for its accuracy, completeness or timeliness.</p>
+<h2>Liability for links</h2>
+<p>This website may contain links to third-party websites over whose content I have no influence. The respective provider is always responsible for that content.</p>
+<h2>Copyright</h2>
+<p>Texts, graphics and design of this website are protected by copyright. Any use beyond the limits of the law requires prior consent.</p>
+""",
+        },
+        "privacy": {
+            "title": "Privacy Policy | Rheinbyte", "desc": "Privacy policy of Rheinbyte: which data is processed when you visit or contact us, and which rights you have.", "h1": "Privacy policy",
+            "html": """
+<p>Last updated: [[date]]</p>
+<h2>1. Controller</h2>
+<p>Rheinbyte, Haider Anjum, [[street and number]], 9492 Eschen, Liechtenstein. Email: <a href="mailto:{email}">{email}</a></p>
+<h2>2. Visiting this website</h2>
+<p>This website uses no cookies, no analytics or tracking services and no externally loaded fonts or scripts. When you visit, the hosting provider processes technically necessary data (e.g. IP address, date and time, requested page) in server log files to deliver the page and keep it secure. Hosting provider: [[name and location of hosting provider]].</p>
+<h2>3. Contacting me</h2>
+<p>When you contact me by email or via the contact form, your email program opens. Your details (e.g. name, email address, message) are used only to handle your enquiry and are not passed on to third parties. The legal basis is your enquiry or the preparation of a contract.</p>
+<h2>4. Retention</h2>
+<p>Enquiries are deleted once they are resolved and no statutory retention duties apply.</p>
+<h2>5. Your rights</h2>
+<p>You have the right of access, rectification, erasure, restriction of processing, data portability and objection. Please contact the address above. You may also lodge a complaint with the competent supervisory authority; in Liechtenstein this is the Data Protection Authority (Datenschutzstelle) of the Principality of Liechtenstein.</p>
+""",
+        },
+    },
+}
