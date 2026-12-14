@@ -460,7 +460,11 @@ def main():
     for f in os.listdir(os.path.join(SRC, "assets")):
         shutil.copy(os.path.join(SRC, "assets", f), os.path.join(DIST, "assets", f))
     # Hosting config (headers, caching) must ship inside dist, which is what gets deployed.
-    shutil.copy(os.path.join(ROOT, "vercel.json"), os.path.join(DIST, "vercel.json"))
+    # Without outputDirectory, so deploying the dist folder on its own still works.
+    with open(os.path.join(ROOT, "vercel.json"), encoding="utf-8") as f:
+        vercel = json.load(f)
+    vercel.pop("outputDirectory", None)
+    write("/vercel.json", json.dumps(vercel, indent=2) + "\n")
     for lang in ("de", "en"):
         page_home(lang)
         for k in SERVICE_ORDER:

@@ -9,7 +9,9 @@ no external fonts or scripts (fast, GDPR-friendly, easy to host anywhere).
 - `build.py` : regenerates `dist/` (`python3 build.py`, on Windows `py build.py`; needs Python 3 + Pillow).
   Works on Linux, Windows and macOS. Without Pillow it keeps the previous images and warns.
 - `src/assets/` : CSS, JS, favicon. Asset links get a `?v=` content hash, so the 1-year cache never serves stale files.
-- `vercel.json` : hosting headers. The build copies it into `dist/`, so edit the root one, not `dist/vercel.json`.
+- `vercel.json` : hosting headers, and `outputDirectory: dist` so a Vercel project linked to this repo publishes
+  only `dist/` (never `content.py`, `build.py` ...). The build copies it into `dist/` (without `outputDirectory`),
+  so edit the root one, not `dist/vercel.json`. Commit `dist/` after every build: Vercel serves it as is.
 
 ## Light and dark theme
 The site follows the visitor's system setting. The sun/moon button in the header switches it; the choice is
