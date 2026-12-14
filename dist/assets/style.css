@@ -62,12 +62,18 @@ em.hl{font-style:italic;color:var(--link)}
 .site-header{position:sticky;top:0;z-index:50;background:var(--header-bg);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s,background-color .3s}
 .site-header.scrolled{border-color:var(--line);box-shadow:0 10px 30px -22px rgba(12,27,36,.5)}
 .bar{display:flex;align-items:center;gap:10px;height:72px}
-.brand{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--fg);font-family:var(--sans);font-weight:600;font-size:1.5rem;line-height:1;letter-spacing:-.035em}
+/* Logo (from the xcode logo project): ink tile, cream ">" and blue "<" forming the X, "xcode" wordmark */
+.brand{--lg-tile:#15171c;--lg-line:transparent;--lg-a:#f3efe6;--lg-b:#4a78ff;--lg-x:#2a56d6;
+  display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--fg);font-family:"Space Grotesk",var(--sans);font-weight:700;font-size:1.6rem;line-height:1;letter-spacing:-.05em}
+:root[data-theme="dark"] .brand,.site-footer .brand{--lg-tile:transparent;--lg-line:#33363f;--lg-b:#5b86ff;--lg-x:#7b9cff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand{--lg-tile:transparent;--lg-line:#33363f;--lg-b:#5b86ff;--lg-x:#7b9cff}}
 .bar>.brand{margin-right:auto}
-.brand span{padding-bottom:.08em}
-.brand svg{width:28px;height:28px;flex:none}
-.brand .lx-a{stroke:var(--link)}
-.brand .lx-b{stroke:var(--signal)}
+.brand .wm{padding-bottom:.1em}
+.brand .wm b{color:var(--lg-x);font-weight:inherit}
+.brand svg{width:34px;height:34px;flex:none}
+.brand .lg-t{fill:var(--lg-tile);stroke:var(--lg-line);stroke-width:3}
+.brand .lg-a{stroke:var(--lg-a)}
+.brand .lg-b{stroke:var(--lg-b)}
 .nav{display:flex;align-items:center;gap:6px}
 .nav a{color:var(--fg);text-decoration:none;padding:8px 12px;border-radius:999px;font-size:.96rem;font-weight:500;transition:background .2s}
 .nav a:hover{background:var(--hover-bg);color:var(--fg)}
@@ -319,7 +325,6 @@ form.contact .form-note{font-size:.84rem;color:var(--muted);margin:0}
 .site-footer{background:var(--night);color:rgba(243,239,230,.78);padding:56px 0 34px;border-top:1px solid var(--line-dark)}
 .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
 .site-footer .brand{color:var(--paper)}
-.site-footer .brand .lx-a{stroke:var(--river-bright)}
 .site-footer h4{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--river-bright);margin:0 0 14px;font-weight:500}
 .site-footer ul{list-style:none;padding:0;margin:0}
 .site-footer li{margin-bottom:8px}

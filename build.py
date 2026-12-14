@@ -49,11 +49,13 @@ ICONS = {
 def icon(name, cls):
     return f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>'
 
-# Bracket X: a ">" and a "<" meet to form the x; the wordmark next to it reads "code".
-LOGO = ('<svg viewBox="0 0 64 64" aria-hidden="true">'
-        '<path class="lx-a" d="M12 12 30 32 12 52" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'
-        '<path class="lx-b" d="M52 12 34 32 52 52" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-BRAND = '<a class="brand" href="{href}" aria-label="xcode">' + LOGO + '<span>code</span></a>'
+# xcode mark (from the logo project): two code chevrons, ">" and "<", meet to form the X.
+# Colours come from CSS (.lg-t/.lg-a/.lg-b) so the mark follows the light and dark theme.
+LOGO = ('<svg viewBox="0 0 100 100" aria-hidden="true">'
+        '<rect class="lg-t" x="1.5" y="1.5" width="97" height="97" rx="22"/>'
+        '<polyline class="lg-a" points="25,28 47,50 25,72" fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<polyline class="lg-b" points="75,28 53,50 75,72" fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+BRAND = '<a class="brand" href="{href}" aria-label="xcode">' + LOGO + '<span class="wm"><b>x</b>code</span></a>'
 
 ART = '''<svg class="hero-art" viewBox="0 0 640 560" role="img" aria-label="__ALT__" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -442,6 +444,8 @@ FONTS = {
               "/System/Library/Fonts/Supplemental/Georgia Bold.ttf", "DejaVuSerif-Bold.ttf"],
     "sans": ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", r"C:\Windows\Fonts\segoeui.ttf",
              "/System/Library/Fonts/Supplemental/Arial.ttf", "DejaVuSans.ttf"],
+    "sansbold": ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", r"C:\Windows\Fonts\segoeuib.ttf",
+                 "/System/Library/Fonts/Supplemental/Arial Bold.ttf", "DejaVuSans-Bold.ttf"],
     "mono": ["/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", r"C:\Windows\Fonts\consola.ttf",
              "/System/Library/Fonts/Menlo.ttc", "DejaVuSansMono.ttf"],
 }
@@ -462,11 +466,11 @@ def font(kind, size):
         return ImageFont.load_default()
 
 
-def bracket_x(d, x0, y0, size):
-    """Draw the logo mark (a teal ">" and an orange "<" forming an X) in a size x size box."""
-    u = size / 64.0
-    w = 9 * u
-    for pts, col in (([(12, 12), (30, 32), (12, 52)], "#19a7b2"), ([(52, 12), (34, 32), (52, 52)], "#ff6b35")):
+def xmark(d, x0, y0, size, blue="#4a78ff", stroke=11):
+    """Draw the xcode mark's two chevrons (cream ">" and blue "<", on the logo's 100-unit grid) in a size x size box."""
+    u = size / 100.0
+    w = stroke * u
+    for pts, col in (([(25, 28), (47, 50), (25, 72)], "#f3efe6"), ([(75, 28), (53, 50), (75, 72)], blue)):
         p = [(x0 + x * u, y0 + y * u) for x, y in pts]
         d.line(p, fill=col, width=round(w), joint="curve")
         for cx, cy in (p[0], p[2]):  # round caps
@@ -493,22 +497,27 @@ def images():
         y = 585 + 22 * math.sin(x / 120.0)
         d.rounded_rectangle([(x - 8) * S, (y - 8) * S, (x + 8) * S, (y + 8) * S], radius=3 * S, fill="#ff6b35")
     d.ellipse([(930) * S, 90 * S, 1050 * S, 210 * S], fill="#ff6b35")
-    serif = font("serif", 112 * S)
     sans = font("sans", 34 * S)
     mono = font("mono", 24 * S)
-    bracket_x(d, 72 * S, 118 * S, 104 * S)
-    word = font("sans", 112 * S)
-    top, bottom = d.textbbox((0, 0), "code", font=word)[1::2]
-    d.text((72 * S + 116 * S, 118 * S + 52 * S - (top + bottom) / 2), "code", font=word, fill="#f3efe6")
+    # logo: outlined tile (the logo's "on dark" version) + "xcode" wordmark with a blue x
+    m = 112
+    d.rounded_rectangle([72 * S, 112 * S, (72 + m) * S, (112 + m) * S], radius=round(m * .22 * S), outline="#33363f", width=3 * S)
+    xmark(d, 72 * S, 112 * S, m * S, blue="#5b86ff")
+    word = font("sansbold", 116 * S)
+    top, bottom = d.textbbox((0, 0), "xcode", font=word)[1::2]
+    ty = (112 + m / 2) * S - (top + bottom) / 2
+    tx = (72 + m + 30) * S
+    d.text((tx, ty), "x", font=word, fill="#7b9cff")
+    d.text((tx + d.textlength("x", font=word) - 4 * S, ty), "code", font=word, fill="#f3efe6")
     d.text((76 * S, 270 * S), "IT-Support · Websites · Software", font=sans, fill="#f3efe6")
     d.text((76 * S, 320 * S), "Freelance IT aus dem Rheintal / Liechtenstein", font=sans, fill="#9cc3c3")
     d.text((76 * S, 62 * S), "XCODE.LI", font=mono, fill="#ff6b35")
     im = im.resize((1200, 630), Image.LANCZOS)
     im.save(os.path.join(DIST, "assets", "og-image.png"), optimize=True)
     # icons
-    ic = Image.new("RGB", (180 * 4, 180 * 4), "#0f1c23")
+    ic = Image.new("RGB", (180 * 4, 180 * 4), "#15171c")  # iOS rounds the corners itself
     g = ImageDraw.Draw(ic)
-    bracket_x(g, 38 * 4, 38 * 4, 104 * 4)
+    xmark(g, 0, 0, 180 * 4)
     ic = ic.resize((180, 180), Image.LANCZOS)
     ic.save(os.path.join(DIST, "assets", "apple-touch-icon.png"), optimize=True)
     ic.resize((32, 32), Image.LANCZOS).save(os.path.join(DIST, "favicon.ico"), format="ICO", sizes=[(32, 32)])
