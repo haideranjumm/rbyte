@@ -49,7 +49,11 @@ ICONS = {
 def icon(name, cls):
     return f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>'
 
-LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0c1b24"/><path d="M8 40c8-8 14-8 22 0s14 8 26 0" fill="none" stroke="#19a7b2" stroke-width="6" stroke-linecap="round"/><path d="M8 28c8-8 14-8 22 0s14 8 26 0" fill="none" stroke="#f3efe6" stroke-width="3" stroke-linecap="round" opacity=".5"/><rect x="40" y="12" width="12" height="12" rx="3" fill="#ff6b35"/></svg>'
+# Bracket X: a ">" and a "<" meet to form the x; the wordmark next to it reads "code".
+LOGO = ('<svg viewBox="0 0 64 64" aria-hidden="true">'
+        '<path class="lx-a" d="M12 12 30 32 12 52" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<path class="lx-b" d="M52 12 34 32 52 52" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+BRAND = '<a class="brand" href="{href}" aria-label="xcode">' + LOGO + '<span>code</span></a>'
 
 ART = '''<svg class="hero-art" viewBox="0 0 640 560" role="img" aria-label="__ALT__" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -195,7 +199,7 @@ def header(lang, key):
     return f'''<a class="skip" href="#main">{u["skip"]}</a>
 <header class="site-header" id="top">
 <div class="wrap bar">
-<a class="brand" href="{home}" aria-label="xcode">{LOGO}<span>x<b>code</b></span></a>
+{BRAND.format(href=home)}
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="{u["menu"]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <nav class="nav" id="nav" aria-label="{u["nav_label"]}">
 {nav}
@@ -216,7 +220,7 @@ def footer(lang):
 <footer class="site-footer">
 <div class="wrap">
 <div class="foot">
-<div><a class="brand" href="{p["home"]}">{LOGO}<span>x<b>code</b></span></a><p style="margin-top:16px;max-width:36ch">{u["foot_tag"]}</p></div>
+<div>{BRAND.format(href=p["home"])}<p style="margin-top:16px;max-width:36ch">{u["foot_tag"]}</p></div>
 <div><h4>{u["foot_services"]}</h4><ul>{links}</ul></div>
 <div><h4>{u["foot_contact"]}</h4><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Eschen, Liechtenstein</li><li><a href="{PATHS[u["other"]]["home"]}" hreflang="{u["other"]}">{ "English" if lang == "de" else "Deutsch" }</a></li></ul></div>
 </div>
@@ -458,6 +462,17 @@ def font(kind, size):
         return ImageFont.load_default()
 
 
+def bracket_x(d, x0, y0, size):
+    """Draw the logo mark (a teal ">" and an orange "<" forming an X) in a size x size box."""
+    u = size / 64.0
+    w = 9 * u
+    for pts, col in (([(12, 12), (30, 32), (12, 52)], "#19a7b2"), ([(52, 12), (34, 32), (52, 52)], "#ff6b35")):
+        p = [(x0 + x * u, y0 + y * u) for x, y in pts]
+        d.line(p, fill=col, width=round(w), joint="curve")
+        for cx, cy in (p[0], p[2]):  # round caps
+            d.ellipse([cx - w / 2, cy - w / 2, cx + w / 2, cy + w / 2], fill=col)
+
+
 def images():
     from PIL import Image, ImageDraw
     S = 2
@@ -481,25 +496,19 @@ def images():
     serif = font("serif", 112 * S)
     sans = font("sans", 34 * S)
     mono = font("mono", 24 * S)
-    d.text((72 * S, 120 * S), "x", font=serif, fill="#f3efe6")
-    wd = d.textlength("x", font=serif)
-    d.text((72 * S + wd, 120 * S), "code", font=serif, fill="#19a7b2")
+    bracket_x(d, 72 * S, 118 * S, 104 * S)
+    word = font("sans", 112 * S)
+    top, bottom = d.textbbox((0, 0), "code", font=word)[1::2]
+    d.text((72 * S + 116 * S, 118 * S + 52 * S - (top + bottom) / 2), "code", font=word, fill="#f3efe6")
     d.text((76 * S, 270 * S), "IT-Support · Websites · Software", font=sans, fill="#f3efe6")
     d.text((76 * S, 320 * S), "Freelance IT aus dem Rheintal / Liechtenstein", font=sans, fill="#9cc3c3")
     d.text((76 * S, 62 * S), "XCODE.LI", font=mono, fill="#ff6b35")
     im = im.resize((1200, 630), Image.LANCZOS)
     im.save(os.path.join(DIST, "assets", "og-image.png"), optimize=True)
     # icons
-    ic = Image.new("RGB", (180 * 4, 180 * 4), "#0c1b24")
+    ic = Image.new("RGB", (180 * 4, 180 * 4), "#0f1c23")
     g = ImageDraw.Draw(ic)
-    k = 4
-
-    def wave(y, col, w):
-        pts = [(x * k, (y + 14 * math.sin((x - 10) / 22.0)) * k) for x in range(10, 171, 3)]
-        g.line(pts, fill=col, width=w * k, joint="curve")
-    wave(112, "#19a7b2", 18)
-    wave(78, "#6b8791", 8)
-    g.rounded_rectangle([108 * k, 30 * k, 148 * k, 70 * k], radius=9 * k, fill="#ff6b35")
+    bracket_x(g, 38 * 4, 38 * 4, 104 * 4)
     ic = ic.resize((180, 180), Image.LANCZOS)
     ic.save(os.path.join(DIST, "assets", "apple-touch-icon.png"), optimize=True)
     ic.resize((32, 32), Image.LANCZOS).save(os.path.join(DIST, "favicon.ico"), format="ICO", sizes=[(32, 32)])
