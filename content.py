@@ -361,11 +361,11 @@ LEGAL = {
             "title": "Impressum | Rheinbyte", "desc": "Impressum und Anbieterkennzeichnung von Rheinbyte, Eschen, Liechtenstein.", "h1": "Impressum",
             "html": """
 <h2>Anbieter</h2>
-<p>Rheinbyte<br>Inhaber: Haider Anjum<br>[[Strasse und Hausnummer]]<br>9492 Eschen<br>Fürstentum Liechtenstein</p>
+<p>Rheinbyte<br>Inhaber: Haider Anjum<br>Haldengasse 41<br>9492 Eschen<br>Fürstentum Liechtenstein</p>
 <h2>Kontakt</h2>
-<p>E-Mail: <a href="mailto:{email}">{email}</a><br>Telefon: [[Telefonnummer]]</p>
+<p>E-Mail: <a href="mailto:{email}">{email}</a><br>Telefon: +41 77 259 71 40</p>
 <h2>Unternehmensangaben</h2>
-<p>Rechtsform: [[z. B. Einzelunternehmen]]<br>Unternehmens-Identifikationsnummer (UID): [[falls vorhanden]]<br>MWST-Nr.: [[falls vorhanden]]<br>Gewerbebewilligung / zuständige Behörde: [[Angabe ergänzen]]</p>
+<p>Rechtsform: Einzelunternehmen</p>
 <h2>Haftung für Inhalte</h2>
 <p>Die Inhalte dieser Website wurden mit grösster Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte kann jedoch keine Gewähr übernommen werden.</p>
 <h2>Haftung für Links</h2>
@@ -377,11 +377,10 @@ LEGAL = {
         "privacy": {
             "title": "Datenschutzerklärung | Rheinbyte", "desc": "Datenschutzerklärung von Rheinbyte: welche Daten bei Besuch und Kontaktaufnahme verarbeitet werden und welche Rechte Sie haben.", "h1": "Datenschutzerklärung",
             "html": """
-<p>Stand: [[Datum]]</p>
 <h2>1. Verantwortlicher</h2>
-<p>Rheinbyte, Haider Anjum, [[Strasse und Hausnummer]], 9492 Eschen, Liechtenstein. E-Mail: <a href="mailto:{email}">{email}</a></p>
+<p>Rheinbyte, Haider Anjum, 9492 Eschen, Liechtenstein. E-Mail: <a href="mailto:{email}">{email}</a></p>
 <h2>2. Besuch dieser Website</h2>
-<p>Diese Website verwendet keine Cookies, keine Analyse- oder Tracking-Dienste und keine extern geladenen Schriften oder Skripte. Beim Aufruf verarbeitet der Hosting-Anbieter technisch notwendige Daten (z. B. IP-Adresse, Datum und Uhrzeit, aufgerufene Seite) in Server-Logfiles, um die Seite auszuliefern und den Betrieb zu sichern. Hosting-Anbieter: [[Name und Sitz des Hosting-Anbieters]].</p>
+<p>Diese Website verwendet keine Cookies, keine Analyse- oder Tracking-Dienste und keine extern geladenen Schriften oder Skripte. Beim Aufruf verarbeitet der Hosting-Anbieter technisch notwendige Daten (z. B. IP-Adresse, Datum und Uhrzeit, aufgerufene Seite) in Server-Logfiles, um die Seite auszuliefern und den Betrieb zu sichern.</p>
 <h2>3. Kontaktaufnahme</h2>
 <p>Wenn Sie per E-Mail oder über das Kontaktformular Kontakt aufnehmen, öffnet sich Ihr E-Mail-Programm. Ihre Angaben (z. B. Name, E-Mail-Adresse, Nachricht) werden nur zur Bearbeitung Ihrer Anfrage verwendet und nicht an Dritte weitergegeben. Rechtsgrundlage ist Ihre Anfrage bzw. die Anbahnung eines Vertrags.</p>
 <h2>4. Speicherdauer</h2>
@@ -396,11 +395,11 @@ LEGAL = {
             "title": "Legal Notice | Rheinbyte", "desc": "Legal notice and provider details of Rheinbyte, Eschen, Liechtenstein.", "h1": "Legal notice",
             "html": """
 <h2>Provider</h2>
-<p>Rheinbyte<br>Owner: Haider Anjum<br>[[Street and number]]<br>9492 Eschen<br>Principality of Liechtenstein</p>
+<p>Rheinbyte<br>Owner: Haider Anjum<br>Haldengasse 41<br>9492 Eschen<br>Principality of Liechtenstein</p>
 <h2>Contact</h2>
-<p>Email: <a href="mailto:{email}">{email}</a><br>Phone: [[Phone number]]</p>
+<p>Email: <a href="mailto:{email}">{email}</a><br>Phone: +41 77 259 71 40</p>
 <h2>Business details</h2>
-<p>Legal form: [[e.g. sole proprietorship]]<br>Business identification number (UID): [[if applicable]]<br>VAT no.: [[if applicable]]<br>Trade licence / competent authority: [[add details]]</p>
+<p>Legal form: Sole proprietorship</p>
 <h2>Liability for content</h2>
 <p>The content of this website has been prepared with great care. However, no guarantee can be given for its accuracy, completeness or timeliness.</p>
 <h2>Liability for links</h2>
@@ -412,11 +411,10 @@ LEGAL = {
         "privacy": {
             "title": "Privacy Policy | Rheinbyte", "desc": "Privacy policy of Rheinbyte: which data is processed when you visit or contact us, and which rights you have.", "h1": "Privacy policy",
             "html": """
-<p>Last updated: [[date]]</p>
 <h2>1. Controller</h2>
-<p>Rheinbyte, Haider Anjum, [[street and number]], 9492 Eschen, Liechtenstein. Email: <a href="mailto:{email}">{email}</a></p>
+<p>Rheinbyte, Haider Anjum, 9492 Eschen, Liechtenstein. Email: <a href="mailto:{email}">{email}</a></p>
 <h2>2. Visiting this website</h2>
-<p>This website uses no cookies, no analytics or tracking services and no externally loaded fonts or scripts. When you visit, the hosting provider processes technically necessary data (e.g. IP address, date and time, requested page) in server log files to deliver the page and keep it secure. Hosting provider: [[name and location of hosting provider]].</p>
+<p>This website uses no cookies, no analytics or tracking services and no externally loaded fonts or scripts. When you visit, the hosting provider processes technically necessary data (e.g. IP address, date and time, requested page) in server log files to deliver the page and keep it secure.</p>
 <h2>3. Contacting me</h2>
 <p>When you contact me by email or via the contact form, your email program opens. Your details (e.g. name, email address, message) are used only to handle your enquiry and are not passed on to third parties. The legal basis is your enquiry or the preparation of a contract.</p>
 <h2>4. Retention</h2>

@@ -11,7 +11,7 @@ no external fonts or scripts (fast, GDPR-friendly, easy to host anywhere).
 
 ## Before going live (checklist)
 1. **Domain and email**: set `BASE` and `EMAIL` in `content.py` (currently `https://rheinbyte.li` and `info@rheinbyte.li`), rebuild.
-2. **Fill the highlighted placeholders** in the Impressum and Datenschutz pages (address, phone, legal form, UID/VAT, trade licence, hosting provider, date). Search `[[` in `content.py`. Have a lawyer or the Liechtenstein authorities confirm what you must show; the legal pages are drafts, not legal advice.
+2. **Legal pages**: address, phone and legal form are filled in (sole proprietorship, no UID/VAT/licence). They are drafts, not legal advice: have a lawyer or the Liechtenstein authorities confirm what you must show, and update them if you register for VAT, add analytics or change hosting.
 3. **Have a native German speaker proofread** the German text. It is written to sound natural, but it is your business card.
 4. **Confirm the claims are true for you**: "reply next working day", "code belongs to you", "Festpreis", your languages and study/work description in "Über mich".
 5. **Contact form** opens the visitor's mail program (no server needed). For a real form, connect a form service or small backend later.
