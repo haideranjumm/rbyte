@@ -21,7 +21,7 @@ def asset_version(name):
 
 VER = {n: asset_version(n) for n in ("style.css", "main.js", "favicon.svg")}
 
-THEME_LIGHT, THEME_DARK = "#f3efe6", "#0f1c23"
+THEME_LIGHT, THEME_DARK = "#f3efe6", "#15171c"
 
 # Runs before first paint: applies a saved theme choice (no flash), and un-hides
 # .reveal content if main.js never starts (blocked, failed to load).
@@ -59,26 +59,26 @@ BRAND = '<a class="brand" href="{href}" aria-label="xcode">' + LOGO + '<span cla
 
 ART = '''<svg class="hero-art" viewBox="0 0 640 560" role="img" aria-label="__ALT__" xmlns="http://www.w3.org/2000/svg">
 <defs>
-<linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#19a7b2"/><stop offset="1" stop-color="#0b6670"/></linearGradient>
-<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#faf8f3"/><stop offset="1" stop-color="#dfe9e7"/></linearGradient>
+<linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#4a78ff"/><stop offset="1" stop-color="#2a56d6"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#faf8f3"/><stop offset="1" stop-color="#e3e8f5"/></linearGradient>
 <clipPath id="card"><rect width="640" height="560" rx="34"/></clipPath>
 </defs>
 <g clip-path="url(#card)">
 <rect width="640" height="560" fill="url(#sky)"/>
-<circle class="sun-ring" cx="470" cy="130" r="58" fill="#ff6b35"/>
-<circle cx="470" cy="130" r="50" fill="#ff6b35"/>
+<circle class="sun-ring" cx="470" cy="130" r="58" fill="#4a78ff"/>
+<circle cx="470" cy="130" r="50" fill="#4a78ff"/>
 <g class="cloud" fill="#fff" opacity=".85"><rect x="0" y="80" width="90" height="16" rx="8"/><rect x="26" y="66" width="52" height="16" rx="8"/></g>
 <g class="cloud c2" fill="#fff" opacity=".7"><rect x="0" y="170" width="70" height="12" rx="6"/><rect x="18" y="160" width="40" height="12" rx="6"/></g>
-<path d="M0 330 L90 220 L150 270 L240 150 L300 230 L380 120 L470 250 L540 200 L640 300 V560 H0Z" fill="#c5d8d4"/>
+<path d="M0 330 L90 220 L150 270 L240 150 L300 230 L380 120 L470 250 L540 200 L640 300 V560 H0Z" fill="#c9d1e6"/>
 <path d="M240 150 L262 182 L246 176 L232 196 Z M380 120 L404 156 L388 150 L372 172 Z" fill="#faf8f3" opacity=".9"/>
-<path d="M0 400 L70 330 L140 380 L230 290 L320 370 L420 300 L520 380 L640 340 V560 H0Z" fill="#8fb8b5"/>
-<path d="M0 470 Q120 410 260 452 T520 440 T640 436 V560 H0Z" fill="#0b6670"/>
-<g transform="translate(78 394)" fill="#0c1b24"><rect x="0" y="22" width="54" height="30" rx="2"/><rect x="6" y="6" width="16" height="18" rx="1"/><rect x="2" y="2" width="4" height="6"/><rect x="10" y="2" width="4" height="6"/><rect x="18" y="2" width="4" height="6"/><rect x="30" y="14" width="18" height="10" rx="1"/><rect x="12" y="34" width="5" height="8" fill="#ff6b35"/><rect x="30" y="34" width="5" height="8" fill="#ff6b35"/></g>
+<path d="M0 400 L70 330 L140 380 L230 290 L320 370 L420 300 L520 380 L640 340 V560 H0Z" fill="#8d9cc4"/>
+<path d="M0 470 Q120 410 260 452 T520 440 T640 436 V560 H0Z" fill="#24398a"/>
+<g transform="translate(78 394)" fill="#15171c"><rect x="0" y="22" width="54" height="30" rx="2"/><rect x="6" y="6" width="16" height="18" rx="1"/><rect x="2" y="2" width="4" height="6"/><rect x="10" y="2" width="4" height="6"/><rect x="18" y="2" width="4" height="6"/><rect x="30" y="14" width="18" height="10" rx="1"/><rect x="12" y="34" width="5" height="8" fill="#4a78ff"/><rect x="30" y="34" width="5" height="8" fill="#4a78ff"/></g>
 <path id="rv" d="M-30 506 C 110 452, 210 556, 340 510 S 540 450, 680 492" fill="none" stroke="url(#rg)" stroke-width="40" stroke-linecap="round"/>
 <path d="M-30 506 C 110 452, 210 556, 340 510 S 540 450, 680 492" class="flow" fill="none" stroke="#faf8f3" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
-<g class="byte" fill="#ff6b35"><rect x="-6" y="-6" width="12" height="12" rx="3"><animateMotion dur="9s" begin="0s" repeatCount="indefinite" rotate="0"><mpath href="#rv"/></animateMotion></rect>
-<rect x="-5" y="-5" width="10" height="10" rx="2.5" fill="#faf8f3"><animateMotion dur="9s" begin="-3s" repeatCount="indefinite" rotate="0"><mpath href="#rv"/></animateMotion></rect>
-<rect x="-4" y="-4" width="8" height="8" rx="2" fill="#ff6b35"><animateMotion dur="9s" begin="-6s" repeatCount="indefinite" rotate="0"><mpath href="#rv"/></animateMotion></rect></g>
+<g class="byte" fill="#f3efe6"><rect x="-6" y="-6" width="12" height="12" rx="3"><animateMotion dur="9s" begin="0s" repeatCount="indefinite" rotate="0"><mpath href="#rv"/></animateMotion></rect>
+<rect x="-5" y="-5" width="10" height="10" rx="2.5" fill="#15171c"><animateMotion dur="9s" begin="-3s" repeatCount="indefinite" rotate="0"><mpath href="#rv"/></animateMotion></rect>
+<rect x="-4" y="-4" width="8" height="8" rx="2" fill="#15171c"><animateMotion dur="9s" begin="-6s" repeatCount="indefinite" rotate="0"><mpath href="#rv"/></animateMotion></rect></g>
 </g>
 </svg>'''
 
@@ -186,6 +186,7 @@ def head(lang, key, title, desc, schema, noindex=False):
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 {HEAD_SCRIPT}
+<link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css?v={VER["style.css"]}">
 {jsonld(schema)}
 </head>
@@ -446,6 +447,8 @@ FONTS = {
              "/System/Library/Fonts/Supplemental/Arial.ttf", "DejaVuSans.ttf"],
     "sansbold": ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", r"C:\Windows\Fonts\segoeuib.ttf",
                  "/System/Library/Fonts/Supplemental/Arial Bold.ttf", "DejaVuSans-Bold.ttf"],
+    "display": [os.path.join(SRC, "fonts", "SpaceGrotesk-Bold.ttf"), r"C:\Windows\Fonts\segoeuib.ttf",
+                "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "DejaVuSans-Bold.ttf"],
     "mono": ["/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", r"C:\Windows\Fonts\consola.ttf",
              "/System/Library/Fonts/Menlo.ttc", "DejaVuSansMono.ttf"],
 }
@@ -481,37 +484,37 @@ def images():
     from PIL import Image, ImageDraw
     S = 2
     W, H = 1200 * S, 630 * S
-    im = Image.new("RGB", (W, H), "#0c1b24")
+    im = Image.new("RGB", (W, H), "#15171c")
     d = ImageDraw.Draw(im)
     # mountains
-    d.polygon([(0, 470 * S), (160 * S, 300 * S), (260 * S, 380 * S), (430 * S, 190 * S), (540 * S, 330 * S), (700 * S, 150 * S), (860 * S, 360 * S), (960 * S, 270 * S), (1200 * S, 440 * S), (1200 * S, H), (0, H)], fill="#12303d")
-    d.polygon([(0, 540 * S), (200 * S, 420 * S), (380 * S, 500 * S), (600 * S, 380 * S), (820 * S, 500 * S), (1000 * S, 410 * S), (1200 * S, 520 * S), (1200 * S, H), (0, H)], fill="#1c4252")
+    d.polygon([(0, 470 * S), (160 * S, 300 * S), (260 * S, 380 * S), (430 * S, 190 * S), (540 * S, 330 * S), (700 * S, 150 * S), (860 * S, 360 * S), (960 * S, 270 * S), (1200 * S, 440 * S), (1200 * S, H), (0, H)], fill="#1f222a")
+    d.polygon([(0, 540 * S), (200 * S, 420 * S), (380 * S, 500 * S), (600 * S, 380 * S), (820 * S, 500 * S), (1000 * S, 410 * S), (1200 * S, 520 * S), (1200 * S, H), (0, H)], fill="#2a2e38")
     # river
     pts = []
     import math
     for i in range(0, 1201, 8):
         y = 585 + 22 * math.sin(i / 120.0)
         pts.append((i * S, y * S))
-    d.line(pts, fill="#19a7b2", width=26 * S, joint="curve")
+    d.line(pts, fill="#2a56d6", width=26 * S, joint="curve")
     for x in (180, 470, 760, 1040):
         y = 585 + 22 * math.sin(x / 120.0)
-        d.rounded_rectangle([(x - 8) * S, (y - 8) * S, (x + 8) * S, (y + 8) * S], radius=3 * S, fill="#ff6b35")
-    d.ellipse([(930) * S, 90 * S, 1050 * S, 210 * S], fill="#ff6b35")
+        d.rounded_rectangle([(x - 8) * S, (y - 8) * S, (x + 8) * S, (y + 8) * S], radius=3 * S, fill="#f3efe6")
+    d.ellipse([(930) * S, 90 * S, 1050 * S, 210 * S], fill="#4a78ff")
     sans = font("sans", 34 * S)
     mono = font("mono", 24 * S)
     # logo: outlined tile (the logo's "on dark" version) + "xcode" wordmark with a blue x
     m = 112
     d.rounded_rectangle([72 * S, 112 * S, (72 + m) * S, (112 + m) * S], radius=round(m * .22 * S), outline="#33363f", width=3 * S)
     xmark(d, 72 * S, 112 * S, m * S, blue="#5b86ff")
-    word = font("sansbold", 116 * S)
+    word = font("display", 116 * S)
     top, bottom = d.textbbox((0, 0), "xcode", font=word)[1::2]
     ty = (112 + m / 2) * S - (top + bottom) / 2
     tx = (72 + m + 30) * S
     d.text((tx, ty), "x", font=word, fill="#7b9cff")
     d.text((tx + d.textlength("x", font=word) - 4 * S, ty), "code", font=word, fill="#f3efe6")
     d.text((76 * S, 270 * S), "IT-Support · Websites · Software", font=sans, fill="#f3efe6")
-    d.text((76 * S, 320 * S), "Freelance IT aus dem Rheintal / Liechtenstein", font=sans, fill="#9cc3c3")
-    d.text((76 * S, 62 * S), "XCODE.LI", font=mono, fill="#ff6b35")
+    d.text((76 * S, 320 * S), "Freelance IT aus dem Rheintal / Liechtenstein", font=sans, fill="#a9a69d")
+    d.text((76 * S, 62 * S), "XCODE.LI", font=mono, fill="#7b9cff")
     im = im.resize((1200, 630), Image.LANCZOS)
     im.save(os.path.join(DIST, "assets", "og-image.png"), optimize=True)
     # icons
@@ -534,8 +537,7 @@ def main():
     if os.path.exists(DIST):
         shutil.rmtree(DIST)
     os.makedirs(os.path.join(DIST, "assets"))
-    for f in os.listdir(os.path.join(SRC, "assets")):
-        shutil.copy(os.path.join(SRC, "assets", f), os.path.join(DIST, "assets", f))
+    shutil.copytree(os.path.join(SRC, "assets"), os.path.join(DIST, "assets"), dirs_exist_ok=True)
     # Hosting config (headers, caching) must ship inside dist, which is what gets deployed.
     # Without outputDirectory, so deploying the dist folder on its own still works.
     with open(os.path.join(ROOT, "vercel.json"), encoding="utf-8") as f:

@@ -17,7 +17,7 @@
   function syncTheme() {
     var dark = isDark();
     if (themeBtn) themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
-    if (themeMeta) themeMeta.setAttribute('content', dark ? '#0f1c23' : '#f3efe6');
+    if (themeMeta) themeMeta.setAttribute('content', dark ? '#15171c' : '#f3efe6');
   }
   function store(v) {
     try { v ? localStorage.setItem('theme', v) : localStorage.removeItem('theme'); } catch (e) {}

@@ -42,3 +42,7 @@ Colours are roles in `style.css` (`--bg`, `--fg`, `--surface`, ...); the dark va
 4. Publish a few useful articles (e.g. "IT-Sicherheit für KMU", "Website-Kosten in Liechtenstein") and case studies as soon as you have real projects.
 5. Ask satisfied clients for Google reviews.
 Rankings take weeks to months and nobody can promise a position; the local niche (IT + Liechtenstein) is realistic, worldwide generic terms are very competitive.
+
+## Brand: colours and font
+
+Colours and type follow the xcode logo: ink `#15171C`, Rhine blue `#2A56D6`, Signal blue `#4A78FF`, paper `#F3EFE6` (variables at the top of `src/assets/style.css`). Headings and the wordmark use Space Grotesk, served from `src/assets/fonts/` (SIL Open Font License, see `OFL.txt` there), so the site still makes no outside requests. `src/fonts/SpaceGrotesk-Bold.ttf` is only used by `build.py` to draw the og-image and is not deployed.
