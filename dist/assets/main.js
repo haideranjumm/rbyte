@@ -1,6 +1,45 @@
 (function () {
   'use strict';
+  window.rbReady = true; // tells the head script that .reveal content will be shown
   var d = document;
+  var root = d.documentElement;
+
+  // Theme: follows the system unless the visitor picks the other one.
+  // A choice equal to the system setting is forgotten, so the site keeps following the system.
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var themeBtn = d.querySelector('.theme-btn');
+  var themeMeta = d.querySelector('meta[name="theme-color"]');
+  function systemDark() { return !!(mq && mq.matches); }
+  function isDark() {
+    var t = root.getAttribute('data-theme');
+    return t ? t === 'dark' : systemDark();
+  }
+  function syncTheme() {
+    var dark = isDark();
+    if (themeBtn) themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    if (themeMeta) themeMeta.setAttribute('content', dark ? '#0f1c23' : '#f3efe6');
+  }
+  function store(v) {
+    try { v ? localStorage.setItem('theme', v) : localStorage.removeItem('theme'); } catch (e) {}
+  }
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var next = isDark() ? 'light' : 'dark';
+      if ((next === 'dark') === systemDark()) {
+        root.removeAttribute('data-theme');
+        store(null);
+      } else {
+        root.setAttribute('data-theme', next);
+        store(next);
+      }
+      syncTheme();
+    });
+  }
+  if (mq) {
+    var onSystem = function () { syncTheme(); };
+    mq.addEventListener ? mq.addEventListener('change', onSystem) : mq.addListener(onSystem);
+  }
+  syncTheme();
 
   // Sticky header shadow
   var header = d.querySelector('.site-header');
@@ -17,11 +56,18 @@
       var open = header.classList.toggle('open');
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
+    var closeMenu = function () {
+      header.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    };
     d.querySelectorAll('.nav a').forEach(function (a) {
-      a.addEventListener('click', function () {
-        header.classList.remove('open');
-        btn.setAttribute('aria-expanded', 'false');
-      });
+      a.addEventListener('click', closeMenu);
+    });
+    d.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && header.classList.contains('open')) {
+        closeMenu();
+        btn.focus();
+      }
     });
   }
 

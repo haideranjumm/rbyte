@@ -16,7 +16,7 @@ PATHS = {
 UI = {
     "de": {
         "lang_attr": "de", "locale": "de_LI", "other": "en", "switch": "EN", "switch_title": "Switch to English",
-        "skip": "Zum Inhalt springen", "menu": "Menü",
+        "skip": "Zum Inhalt springen", "menu": "Menü", "nav_label": "Hauptmenü", "theme": "Dunkles Design",
         "nav": [("services", "Leistungen"), ("process", "Arbeitsweise"), ("about", "Über mich"), ("faq", "FAQ")],
         "cta": "Erstgespräch", "cta_long": "Kostenloses Erstgespräch", "see_services": "Leistungen ansehen",
         "more": "Mehr erfahren", "home_crumb": "Start", "services_crumb": "Leistungen",
@@ -31,7 +31,7 @@ UI = {
     },
     "en": {
         "lang_attr": "en", "locale": "en_GB", "other": "de", "switch": "DE", "switch_title": "Auf Deutsch wechseln",
-        "skip": "Skip to content", "menu": "Menu",
+        "skip": "Skip to content", "menu": "Menu", "nav_label": "Main menu", "theme": "Dark mode",
         "nav": [("services", "Services"), ("process", "How I work"), ("about", "About"), ("faq", "FAQ")],
         "cta": "Free intro call", "cta_long": "Book a free intro call", "see_services": "See services",
         "more": "Learn more", "home_crumb": "Home", "services_crumb": "Services",
@@ -381,6 +381,7 @@ LEGAL = {
 <p>Rheinbyte, Haider Anjum, 9492 Eschen, Liechtenstein. E-Mail: <a href="mailto:{email}">{email}</a></p>
 <h2>2. Besuch dieser Website</h2>
 <p>Diese Website verwendet keine Cookies, keine Analyse- oder Tracking-Dienste und keine extern geladenen Schriften oder Skripte. Beim Aufruf verarbeitet der Hosting-Anbieter technisch notwendige Daten (z. B. IP-Adresse, Datum und Uhrzeit, aufgerufene Seite) in Server-Logfiles, um die Seite auszuliefern und den Betrieb zu sichern.</p>
+<p>Wenn Sie das helle oder dunkle Design selbst wählen, wird diese Einstellung nur lokal in Ihrem Browser gespeichert (Local Storage) und nicht an mich oder Dritte übertragen. Sie können sie jederzeit über die Browser-Einstellungen löschen.</p>
 <h2>3. Kontaktaufnahme</h2>
 <p>Wenn Sie per E-Mail oder über das Kontaktformular Kontakt aufnehmen, öffnet sich Ihr E-Mail-Programm. Ihre Angaben (z. B. Name, E-Mail-Adresse, Nachricht) werden nur zur Bearbeitung Ihrer Anfrage verwendet und nicht an Dritte weitergegeben. Rechtsgrundlage ist Ihre Anfrage bzw. die Anbahnung eines Vertrags.</p>
 <h2>4. Speicherdauer</h2>
@@ -415,6 +416,7 @@ LEGAL = {
 <p>Rheinbyte, Haider Anjum, 9492 Eschen, Liechtenstein. Email: <a href="mailto:{email}">{email}</a></p>
 <h2>2. Visiting this website</h2>
 <p>This website uses no cookies, no analytics or tracking services and no externally loaded fonts or scripts. When you visit, the hosting provider processes technically necessary data (e.g. IP address, date and time, requested page) in server log files to deliver the page and keep it secure.</p>
+<p>If you choose the light or dark design yourself, that setting is stored only locally in your browser (local storage) and is never sent to me or anyone else. You can delete it at any time in your browser settings.</p>
 <h2>3. Contacting me</h2>
 <p>When you contact me by email or via the contact form, your email program opens. Your details (e.g. name, email address, message) are used only to handle your enquiry and are not passed on to third parties. The legal basis is your enquiry or the preparation of a contract.</p>
 <h2>4. Retention</h2>

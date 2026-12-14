@@ -6,8 +6,17 @@ no external fonts or scripts (fast, GDPR-friendly, easy to host anywhere).
 ## Folder layout
 - `dist/` : the finished site. Upload this folder's contents to your web host.
 - `content.py` : all text (German + English), domain and email. Edit here.
-- `build.py` : regenerates `dist/` (`python3 build.py`, needs Python 3 + Pillow).
-- `src/assets/` : CSS, JS, favicon.
+- `build.py` : regenerates `dist/` (`python3 build.py`, on Windows `py build.py`; needs Python 3 + Pillow).
+  Works on Linux, Windows and macOS. Without Pillow it keeps the previous images and warns.
+- `src/assets/` : CSS, JS, favicon. Asset links get a `?v=` content hash, so the 1-year cache never serves stale files.
+- `vercel.json` : hosting headers. The build copies it into `dist/`, so edit the root one, not `dist/vercel.json`.
+
+## Light and dark theme
+The site follows the visitor's system setting. The sun/moon button in the header switches it; the choice is
+saved in the browser's local storage (no cookie, mentioned in the privacy policy). Picking the same theme as
+the system clears the saved choice, so the site goes back to following the system.
+Colours are roles in `style.css` (`--bg`, `--fg`, `--surface`, ...); the dark values are listed twice there
+(manual choice and system setting) and must be kept identical.
 
 ## Before going live (checklist)
 1. **Domain and email**: set `BASE` and `EMAIL` in `content.py` (currently `https://rheinbyte.li` and `info@rheinbyte.li`), rebuild.

@@ -1,13 +1,41 @@
 # -*- coding: utf-8 -*-
 """Static site generator for rheinbyte (German primary at /, English at /en/).
-Run:  python3 build.py        ->  writes ./dist
+Run:  python3 build.py  (Windows: py build.py)  ->  writes ./dist
 Change BASE / EMAIL in content.py before going live."""
-import html, json, os, re, shutil, sys
+import hashlib, html, json, os, re, shutil, sys
 from content import *
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
 SRC = os.path.join(ROOT, "src")
+
+# Images made by images(); kept from the previous build if they cannot be regenerated.
+GENERATED = ["assets/og-image.png", "assets/apple-touch-icon.png", "favicon.ico"]
+
+
+def asset_version(name):
+    """Short content hash, appended as ?v= so long-cached assets refresh when they change."""
+    with open(os.path.join(SRC, "assets", name), "rb") as f:
+        return hashlib.md5(f.read()).hexdigest()[:10]
+
+
+VER = {n: asset_version(n) for n in ("style.css", "main.js", "favicon.svg")}
+
+THEME_LIGHT, THEME_DARK = "#f3efe6", "#0f1c23"
+
+# Runs before first paint: applies a saved theme choice (no flash), and un-hides
+# .reveal content if main.js never starts (blocked, failed to load).
+HEAD_SCRIPT = ('<script>(function(d){var e=d.documentElement,t;e.className="js";'
+               'try{t=localStorage.getItem("theme")}catch(x){}'
+               'if(t==="dark"||t==="light")e.setAttribute("data-theme",t);'
+               'var k=t?t==="dark":!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches),'
+               'm=d.querySelector(\'meta[name="theme-color"]\');if(m&&k)m.content="' + THEME_DARK + '";'
+               'setTimeout(function(){if(!window.rbReady)e.classList.remove("js")},2500)})(document)</script>')
+
+THEME_BTN = ('<button class="theme-btn" type="button" aria-pressed="false" aria-label="{label}" title="{label}">'
+             '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>'
+             '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></svg>'
+             '</button>')
 
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 
@@ -95,7 +123,7 @@ def head(lang, key, title, desc, schema, noindex=False):
 <meta name="robots" content="{robots}">
 <link rel="canonical" href="{canon}">
 {alts}
-<meta name="theme-color" content="#f3efe6">
+<meta name="theme-color" content="{THEME_LIGHT}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rheinbyte">
 <meta property="og:title" content="{html.escape(title)}">
@@ -107,11 +135,11 @@ def head(lang, key, title, desc, schema, noindex=False):
 <meta property="og:locale" content="{u["locale"]}">
 <meta property="og:locale:alternate" content="{UI[u["other"]]["locale"]}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.svg?v={VER["favicon.svg"]}" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<script>document.documentElement.className="js"</script>
-<link rel="stylesheet" href="/assets/style.css">
+{HEAD_SCRIPT}
+<link rel="stylesheet" href="/assets/style.css?v={VER["style.css"]}">
 {jsonld(schema)}
 </head>
 <body>'''
@@ -128,11 +156,12 @@ def header(lang, key):
 <div class="wrap bar">
 <a class="brand" href="{home}" aria-label="Rheinbyte">{LOGO}<span>Rhein<b>byte</b></span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="{u["menu"]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<nav class="nav" id="nav" aria-label="Hauptmenü">
+<nav class="nav" id="nav" aria-label="{u["nav_label"]}">
 {nav}
 <a class="lang" href="{other}" hreflang="{u["other"]}" lang="{u["other"]}" title="{u["switch_title"]}">{u["switch"]}</a>
 <a class="btn" href="{home}#contact">{u["cta"]}</a>
 </nav>
+{THEME_BTN.format(label=u["theme"])}
 </div>
 </header>
 <main id="main">'''
@@ -153,18 +182,18 @@ def footer(lang):
 <div class="legalbar"><span>© <span id="year">2026</span> Rheinbyte. {u["rights"]}</span><span><a href="{p["imprint"]}">{u["imprint"]}</a> · <a href="{p["privacy"]}">{u["privacy"]}</a> · {u["made"]}</span></div>
 </div>
 </footer>
-<script src="/assets/main.js" defer></script>
+<script src="/assets/main.js?v={VER["main.js"]}" defer></script>
 </body>
 </html>
 '''
 
 
 def write(path, content):
-    full = os.path.join(DIST, path.lstrip("/"))
-    if full.endswith("/"):
-        full += "index.html"
+    if path.endswith("/"):  # check the URL path: on Windows the joined path ends in "\"
+        path += "index.html"
+    full = os.path.join(DIST, *path.strip("/").split("/"))
     os.makedirs(os.path.dirname(full), exist_ok=True)
-    with open(full, "w", encoding="utf-8") as f:
+    with open(full, "w", encoding="utf-8", newline="\n") as f:  # same bytes on every OS
         f.write(content)
 
 
@@ -345,8 +374,33 @@ def sitemap():
     write("/robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
 
 
+FONTS = {
+    "serif": ["/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", r"C:\Windows\Fonts\georgiab.ttf",
+              "/System/Library/Fonts/Supplemental/Georgia Bold.ttf", "DejaVuSerif-Bold.ttf"],
+    "sans": ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", r"C:\Windows\Fonts\segoeui.ttf",
+             "/System/Library/Fonts/Supplemental/Arial.ttf", "DejaVuSans.ttf"],
+    "mono": ["/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", r"C:\Windows\Fonts\consola.ttf",
+             "/System/Library/Fonts/Menlo.ttc", "DejaVuSansMono.ttf"],
+}
+
+
+def font(kind, size):
+    """First font from FONTS[kind] that exists on this machine (Linux, Windows or macOS)."""
+    from PIL import ImageFont
+    for path in FONTS[kind]:
+        try:
+            return ImageFont.truetype(path, size)
+        except OSError:
+            continue
+    print(f"warning: no {kind} font found, using Pillow's default font")
+    try:
+        return ImageFont.load_default(size)
+    except TypeError:  # Pillow < 10.1
+        return ImageFont.load_default()
+
+
 def images():
-    from PIL import Image, ImageDraw, ImageFont
+    from PIL import Image, ImageDraw
     S = 2
     W, H = 1200 * S, 630 * S
     im = Image.new("RGB", (W, H), "#0c1b24")
@@ -365,9 +419,9 @@ def images():
         y = 585 + 22 * math.sin(x / 120.0)
         d.rounded_rectangle([(x - 8) * S, (y - 8) * S, (x + 8) * S, (y + 8) * S], radius=3 * S, fill="#ff6b35")
     d.ellipse([(930) * S, 90 * S, 1050 * S, 210 * S], fill="#ff6b35")
-    serif = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", 112 * S)
-    sans = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 34 * S)
-    mono = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", 24 * S)
+    serif = font("serif", 112 * S)
+    sans = font("sans", 34 * S)
+    mono = font("mono", 24 * S)
     d.text((72 * S, 120 * S), "Rhein", font=serif, fill="#f3efe6")
     wd = d.textlength("Rhein", font=serif)
     d.text((72 * S + wd, 120 * S), "byte", font=serif, fill="#19a7b2")
@@ -393,11 +447,20 @@ def images():
 
 
 def main():
+    # Keep the previous images so a failed images() step never leaves dist without them.
+    previous = {}
+    for rel in GENERATED:
+        p = os.path.join(DIST, rel)
+        if os.path.exists(p):
+            with open(p, "rb") as f:
+                previous[rel] = f.read()
     if os.path.exists(DIST):
         shutil.rmtree(DIST)
     os.makedirs(os.path.join(DIST, "assets"))
     for f in os.listdir(os.path.join(SRC, "assets")):
         shutil.copy(os.path.join(SRC, "assets", f), os.path.join(DIST, "assets", f))
+    # Hosting config (headers, caching) must ship inside dist, which is what gets deployed.
+    shutil.copy(os.path.join(ROOT, "vercel.json"), os.path.join(DIST, "vercel.json"))
     for lang in ("de", "en"):
         page_home(lang)
         for k in SERVICE_ORDER:
@@ -406,7 +469,15 @@ def main():
         page_legal(lang, "privacy")
     page_404()
     sitemap()
-    images()
+    try:
+        images()
+    except Exception as e:  # e.g. Pillow not installed
+        missing = [rel for rel in GENERATED if rel not in previous]
+        for rel, data in previous.items():
+            with open(os.path.join(DIST, rel), "wb") as f:
+                f.write(data)
+        print(f"warning: could not generate images ({e}); kept the previous ones"
+              + (f"; MISSING: {', '.join(missing)}" if missing else ""))
     n = sum(len(fs) for _, _, fs in os.walk(DIST))
     print(f"built {n} files into {DIST}; placeholders to fill: {TODO_COUNT}")
 
