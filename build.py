@@ -206,6 +206,7 @@ def footer(lang):
     links = "".join(f'<li><a href="{p[k]}">{html.escape(SERVICES[k][lang]["name"])}</a></li>' for k in SERVICE_ORDER)
     return f'''</main>
 <footer class="site-footer">
+<div class="mega" aria-hidden="true"><div class="mega-track">{"<span>xcode — IT · Websites · Software — </span>" * 4}</div></div>
 <div class="wrap">
 <div class="foot">
 <div>{BRAND.format(href=p["home"])}<p style="margin-top:16px;max-width:36ch">{u["foot_tag"]}</p></div>
@@ -247,7 +248,7 @@ def page_home(lang):
 
     chips = "".join(f"<li>{html.escape(c)}</li>" for c in h["chips"])
     out += f'''
-<section class="hero hero-photo">
+<section class="hero hero-photo hero-card">
 <div class="hero-bg" aria-hidden="true">{photo("hero", lang, "100vw", eager=True)}</div><div class="hero-shade" aria-hidden="true"></div>
 <div class="wrap">
 <div class="hero-copy">
@@ -258,18 +259,30 @@ def page_home(lang):
 <ul class="chips">{chips}</ul>
 </div>
 </div>
+<a class="hero-note" href="#contact"><span class="hn-dot" aria-hidden="true"></span><span><b>{u["cta_long"]}</b><small>{E(HERO_NOTE[lang])}</small></span>{ARROW}</a>
 <a class="scroll-cue" href="#services" aria-label="{u["see_services"]}"><span></span></a>
 </section>
 '''
-    cards = ""
+    # One line of service keywords that keeps moving sideways (second copy makes the loop seamless)
+    words = [t.strip() for k in SERVICE_ORDER for t in SERVICES[k][lang]["tags"].split("·")]
+    pills = "".join(f"<li>{E(t)}</li>" for t in words)
+    out += f'''
+<div class="marquee" role="region" aria-label="{E(h["sv_eyebrow"])}"><div class="mq-track"><ul class="mq-list">{pills}</ul><ul class="mq-list" aria-hidden="true">{pills}</ul></div></div>
+'''
+    rows = ""
     for i, k in enumerate(SERVICE_ORDER):
         s = SERVICES[k][lang]
-        cards += f'''<a class="card photo-card reveal" style="--d:{i*0.08:.2f}s" href="{p[k]}"><div class="card-img">{photo(k, lang, "(max-width: 620px) 100vw, (max-width: 980px) 50vw, 300px")}<span class="num">0{i+1}</span>{icon(SERVICES[k]["icon"], "ico")}</div><h3>{html.escape(s["name"])}</h3><p>{html.escape(s["card"])}</p><span class="mono muted" style="font-size:.68rem;margin-bottom:14px">{html.escape(s["tags"])}</span><span class="more">{u["more"]} {ARROW.replace("<svg", '<svg width="16" height="16"')}</span></a>'''
+        tags = "".join(f'<span style="--i:{j}">{E(t.strip())}</span>' for j, t in enumerate(s["tags"].split("·")))
+        rows += (f'<li class="svc-row{" is-open" if i == 0 else ""}"><a class="svc-link" href="{p[k]}">'
+                 f'<span class="svc-num mono">0{i + 1}</span><span class="svc-name">{E(s["name"])}</span><span class="svc-arrow" aria-hidden="true">{ARROW}</span>'
+                 f'<span class="svc-more"><span class="svc-inner"><span class="svc-img">{photo(k, lang, "(max-width: 760px) 90vw, 260px")}</span>'
+                 f'<span class="svc-desc">{E(s["card"])}<span class="svc-go">{u["more"]}</span></span><span class="svc-tags">{tags}</span></span></span></a></li>')
     out += f'''
-<section id="services"><div class="wrap">
-<div class="sec-head reveal"><span class="eyebrow">{h["sv_eyebrow"]}</span><h2>{h["sv_h2"]}</h2><p class="lead">{h["sv_lead"]}</p></div>
-<div class="grid-4">{cards}</div>
-</div></section>
+<section id="services" class="svc"><div class="wrap"><div class="svc-panel">
+<div class="svc-head reveal"><span class="eyebrow">{h["sv_eyebrow"]}</span><h2>{h["sv_h2"]}</h2></div>
+<ol class="svc-list">{rows}</ol>
+</div></div></section>
+<section class="statement" aria-label="{E(h["sv_eyebrow"])}"><div class="wrap"><p class="stmt" data-words>{E(h["sv_lead"])}</p></div></section>
 '''
     # "In practice": text steps on the left, a sticky stage with one example screen per service on the right.
     # Each step also carries its own copy of the screen, shown on small screens and without JavaScript.

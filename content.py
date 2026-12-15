@@ -506,3 +506,9 @@ BAND = {
     "en": {"eyebrow": "Vaduz, Liechtenstein", "h2": "Based in Liechtenstein.<br>Working across the Rhine valley and beyond.",
            "p": "Short distances, personal support and on-site visits when you need them."},
 }
+
+# Small glass note in the corner of the homepage hero (same promise as the contact section)
+HERO_NOTE = {
+    "de": "Antwort meist am nächsten Werktag",
+    "en": "Usually a reply the next working day",
+}

@@ -102,6 +102,7 @@
       var vh = window.innerHeight;
       if (hero) {
         hero.style.setProperty('--hp', clamp(window.scrollY / (hero.offsetHeight * 0.9), 0, 1).toFixed(3));
+        hero.style.setProperty('--hx', clamp(window.scrollY / 160, 0, 1).toFixed(3));
       }
       scrollers.forEach(function (el) {
         var r = el.getBoundingClientRect();
@@ -118,25 +119,50 @@
     update();
   }
 
-  // Photo cards: tilt towards the pointer, with a soft light where it points (mouse and pen only)
-  var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  if (finePointer && !reduceMotion) {
-    d.querySelectorAll('.photo-card').forEach(function (card) {
-      card.addEventListener('pointerenter', function () { card.classList.add('tilting'); });
-      card.addEventListener('pointermove', function (e) {
-        var r = card.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        card.style.setProperty('--ry', ((x - 0.5) * 8).toFixed(2) + 'deg');
-        card.style.setProperty('--rx', ((0.5 - y) * 8).toFixed(2) + 'deg');
-        card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
-        card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+  // Services panel: the row under the pointer or keyboard focus opens; one row is always open
+  var rows = d.querySelectorAll('.svc-row');
+  var openRow = function (row) {
+    rows.forEach(function (r) { r.classList.toggle('is-open', r === row); });
+  };
+  rows.forEach(function (row) {
+    row.addEventListener('mouseenter', function () { openRow(row); });
+    row.addEventListener('focusin', function () { openRow(row); });
+  });
+  // On touch screens the row nearest the middle of the screen opens while scrolling
+  var touch = !(window.matchMedia && window.matchMedia('(hover: hover)').matches);
+  if (touch && rows.length) {
+    var pick = function () {
+      var mid = window.innerHeight / 2, best = null, dist = 1e9;
+      rows.forEach(function (r) {
+        var b = r.getBoundingClientRect(), c = Math.abs(b.top + 40 - mid);
+        if (c < dist) { dist = c; best = r; }
       });
-      card.addEventListener('pointerleave', function () {
-        card.style.setProperty('--rx', '0deg');
-        card.style.setProperty('--ry', '0deg');
-      });
-    });
+      if (best && !best.classList.contains('is-open')) openRow(best);
+    };
+    var pickTick = false;
+    window.addEventListener('scroll', function () {
+      if (!pickTick) { pickTick = true; window.requestAnimationFrame(function () { pickTick = false; pick(); }); }
+    }, { passive: true });
   }
+
+  // Statement: split into words that light up as the text moves up the screen
+  d.querySelectorAll('[data-words]').forEach(function (el) {
+    el.innerHTML = el.textContent.trim().split(/\s+/).map(function (w) {
+      return '<span class="w">' + w.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>';
+    }).join(' ');
+    var words = el.querySelectorAll('.w');
+    if (reduceMotion) return;
+    var t = false;
+    var paint = function () {
+      t = false;
+      var r = el.getBoundingClientRect(), vh = window.innerHeight;
+      var p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+      var n = Math.round(p * words.length);
+      words.forEach(function (w, i) { w.classList.toggle('on', i < n); });
+    };
+    window.addEventListener('scroll', function () { if (!t) { t = true; window.requestAnimationFrame(paint); } }, { passive: true });
+    paint();
+  });
 
   // "In practice": the step crossing the middle of the screen picks the example shown on the sticky stage.
   var show = d.querySelector('.show');
