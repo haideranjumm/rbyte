@@ -262,7 +262,6 @@ HOME = {
         "h1": "IT, Websites und Software <em>aus dem Rheintal.</em>",
         "lead": "xcode ist Ihr persönlicher IT-Partner in Liechtenstein: von der Büro-IT über die neue Website bis zur Software nach Mass. Ein Ansprechpartner, klare Preise, Website und Dokumentation in Deutsch und Englisch.",
         "chips": ["Festpreis statt Stundenzähler", "Ein Ansprechpartner", "Datenschutz von Anfang an"],
-        "art_alt": "Illustration des Rheintals mit Bergen, dem Rhein und kleinen orangen Datenpaketen, die flussabwärts treiben",
         "sv_eyebrow": "Leistungen", "sv_h2": "Vier Leistungen. Ein Ansprechpartner.",
         "sv_lead": "Sie müssen nicht vier Dienstleister koordinieren. Ich übernehme IT-Betreuung, Website, Software und Automatisierung aus einer Hand.",
         "show_eyebrow": "In der Praxis", "show_h2": "So sieht das im Alltag aus.",
@@ -336,7 +335,6 @@ HOME = {
         "h1": "IT, websites and software <em>from the Rhine valley.</em>",
         "lead": "xcode is your personal IT partner in Liechtenstein: from office IT and a new website to custom software. One point of contact, clear prices, website and documentation in German and English.",
         "chips": ["Fixed price, no ticking clock", "One point of contact", "Privacy by design"],
-        "art_alt": "Illustration of the Rhine valley with mountains, the river and small orange data packets drifting downstream",
         "sv_eyebrow": "Services", "sv_h2": "Four services. One point of contact.",
         "sv_lead": "You do not have to coordinate four providers. I take care of IT support, your website, software and automation in one place.",
         "show_eyebrow": "In practice", "show_h2": "What this looks like day to day.",
@@ -479,22 +477,32 @@ LEGAL = {
 }
 
 # Photos (Unsplash licence, free for commercial use; sources and photographers in brand/photo-credits.md).
-# file stem in src/assets/photos, widths available, aspect (w, h), alt text per language
+# file stem in src/assets/photos, widths available, size of the largest file, alt text per language
 PHOTOS = {
-    "band": {"file": "liechtenstein", "widths": (1000, 2000), "ratio": (21, 9),
+    "hero": {"file": "hero", "widths": (900, 1400, 1920), "size": (1920, 1280),
+             "de": "Vaduz im Herbst, dahinter das Rheintal und die verschneiten Schweizer Alpen",
+             "en": "Vaduz in autumn, with the Rhine valley and the snow-covered Swiss Alps behind"},
+    "band": {"file": "liechtenstein", "widths": (900, 1400, 1920), "size": (1920, 1280),
              "de": "Schloss Vaduz vor den verschneiten Alpen im Herbst",
-             "en": "Vaduz Castle in front of the snow-covered Alps in autumn",
-             "cap": {"de": "Vaduz, Liechtenstein", "en": "Vaduz, Liechtenstein"}},
-    "it": {"file": "it-support", "widths": (700, 1400), "ratio": (3, 2),
+             "en": "Vaduz Castle in front of the snow-covered Alps in autumn"},
+    "it": {"file": "it-support", "widths": (700, 1400, 2000), "size": (2000, 1339),
            "de": "Netzwerk-Switch mit Glasfaserkabeln in einem Serverschrank",
            "en": "Network switch with fibre-optic cables in a server rack"},
-    "web": {"file": "web", "widths": (700, 1400), "ratio": (3, 2),
+    "web": {"file": "web", "widths": (700, 1400, 2000), "size": (2000, 1333),
             "de": "Arbeitsplatz mit zwei Bildschirmen, auf denen Webdesigns zu sehen sind",
             "en": "Desk with two screens showing website designs"},
-    "app": {"file": "app", "widths": (700, 1400), "ratio": (3, 2),
+    "app": {"file": "app", "widths": (700, 1400, 2000), "size": (2000, 1333),
             "de": "Hand hält ein Smartphone mit einer Dashboard-App",
             "en": "Hand holding a smartphone showing a dashboard app"},
-    "auto": {"file": "automation", "widths": (700, 1400), "ratio": (3, 2),
+    "auto": {"file": "automation", "widths": (700, 1400, 2000), "size": (2000, 1360),
              "de": "Papierkram, Taschenrechner und Laptop: Arbeit, die sich automatisieren lässt",
              "en": "Paperwork, a calculator and a laptop: work that can be automated"},
+}
+
+# Full-width Vaduz band on the homepage
+BAND = {
+    "de": {"eyebrow": "Vaduz, Liechtenstein", "h2": "Aus Liechtenstein.<br>Für das Rheintal und darüber hinaus.",
+           "p": "Kurze Wege, persönliche Betreuung und Termine vor Ort, wenn es nötig ist."},
+    "en": {"eyebrow": "Vaduz, Liechtenstein", "h2": "Based in Liechtenstein.<br>Working across the Rhine valley and beyond.",
+           "p": "Short distances, personal support and on-site visits when you need them."},
 }

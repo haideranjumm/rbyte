@@ -89,19 +89,53 @@
 
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Hero: as you scroll away, the illustration sinks, shrinks, blurs and fades (CSS reads --hp, 0..1).
-  var hero = d.querySelector('.hero');
-  if (hero && !reduceMotion) {
-    var heroTick = false;
-    var heroUpdate = function () {
-      heroTick = false;
-      var p = Math.min(1, Math.max(0, window.scrollY / (hero.offsetHeight * 0.85)));
-      hero.style.setProperty('--hp', p.toFixed(3));
+  // Scroll-linked effects, all updated in one animation frame (CSS does the drawing):
+  //  - photo hero: --hp 0..1 as the hero scrolls away (photo drifts, copy rises and fades)
+  //  - [data-scroll] sections: --in 0..1 while entering, --bp -1..1 as they cross the screen
+  var hero = d.querySelector('.hero-photo') || d.querySelector('.hero');
+  var scrollers = d.querySelectorAll('[data-scroll]');
+  if (!reduceMotion && (hero || scrollers.length)) {
+    var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+    var tick = false;
+    var update = function () {
+      tick = false;
+      var vh = window.innerHeight;
+      if (hero) {
+        hero.style.setProperty('--hp', clamp(window.scrollY / (hero.offsetHeight * 0.9), 0, 1).toFixed(3));
+      }
+      scrollers.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.bottom < -vh * 0.2 || r.top > vh * 1.2) return; // off screen: leave as is
+        el.style.setProperty('--in', clamp((vh - r.top) / (vh * 0.75), 0, 1).toFixed(3));
+        el.style.setProperty('--bp', clamp(((r.top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2), -1, 1).toFixed(3));
+      });
     };
-    window.addEventListener('scroll', function () {
-      if (!heroTick) { heroTick = true; window.requestAnimationFrame(heroUpdate); }
-    }, { passive: true });
-    heroUpdate();
+    var request = function () {
+      if (!tick) { tick = true; window.requestAnimationFrame(update); }
+    };
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    update();
+  }
+
+  // Photo cards: tilt towards the pointer, with a soft light where it points (mouse and pen only)
+  var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (finePointer && !reduceMotion) {
+    d.querySelectorAll('.photo-card').forEach(function (card) {
+      card.addEventListener('pointerenter', function () { card.classList.add('tilting'); });
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        card.style.setProperty('--ry', ((x - 0.5) * 8).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', ((0.5 - y) * 8).toFixed(2) + 'deg');
+        card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+        card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      });
+      card.addEventListener('pointerleave', function () {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      });
+    });
   }
 
   // "In practice": the step crossing the middle of the screen picks the example shown on the sticky stage.

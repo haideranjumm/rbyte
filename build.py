@@ -57,32 +57,6 @@ LOGO = ('<svg viewBox="0 0 100 100" aria-hidden="true">'
         '<polyline class="lg-b" points="75,28 53,50 75,72" fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 BRAND = '<a class="brand" href="{href}" aria-label="xcode">' + LOGO + '<span class="wm"><b>x</b>code</span></a>'
 
-ART = '''<svg class="hero-art" viewBox="0 0 640 560" role="img" aria-label="__ALT__" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#4a78ff"/><stop offset="1" stop-color="#2a56d6"/></linearGradient>
-<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#faf8f3"/><stop offset="1" stop-color="#e3e8f5"/></linearGradient>
-<clipPath id="card"><rect width="640" height="560" rx="34"/></clipPath>
-</defs>
-<g clip-path="url(#card)">
-<rect width="640" height="560" fill="url(#sky)"/>
-<circle class="sun-ring" cx="470" cy="130" r="58" fill="#4a78ff"/>
-<circle cx="470" cy="130" r="50" fill="#4a78ff"/>
-<g class="cloud" fill="#fff" opacity=".85"><rect x="0" y="80" width="90" height="16" rx="8"/><rect x="26" y="66" width="52" height="16" rx="8"/></g>
-<g class="cloud c2" fill="#fff" opacity=".7"><rect x="0" y="170" width="70" height="12" rx="6"/><rect x="18" y="160" width="40" height="12" rx="6"/></g>
-<path d="M0 330 L90 220 L150 270 L240 150 L300 230 L380 120 L470 250 L540 200 L640 300 V560 H0Z" fill="#c9d1e6"/>
-<path d="M240 150 L262 182 L246 176 L232 196 Z M380 120 L404 156 L388 150 L372 172 Z" fill="#faf8f3" opacity=".9"/>
-<path d="M0 400 L70 330 L140 380 L230 290 L320 370 L420 300 L520 380 L640 340 V560 H0Z" fill="#8d9cc4"/>
-<path d="M0 470 Q120 410 260 452 T520 440 T640 436 V560 H0Z" fill="#24398a"/>
-<g transform="translate(78 394)" fill="#15171c"><rect x="0" y="22" width="54" height="30" rx="2"/><rect x="6" y="6" width="16" height="18" rx="1"/><rect x="2" y="2" width="4" height="6"/><rect x="10" y="2" width="4" height="6"/><rect x="18" y="2" width="4" height="6"/><rect x="30" y="14" width="18" height="10" rx="1"/><rect x="12" y="34" width="5" height="8" fill="#4a78ff"/><rect x="30" y="34" width="5" height="8" fill="#4a78ff"/></g>
-<path id="rv" d="M-30 506 C 110 452, 210 556, 340 510 S 540 450, 680 492" fill="none" stroke="url(#rg)" stroke-width="40" stroke-linecap="round"/>
-<path d="M-30 506 C 110 452, 210 556, 340 510 S 540 450, 680 492" class="flow" fill="none" stroke="#faf8f3" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
-<g class="byte" fill="#f3efe6"><rect x="-6" y="-6" width="12" height="12" rx="3"><animateMotion dur="9s" begin="0s" repeatCount="indefinite" rotate="0"><mpath href="#rv"/></animateMotion></rect>
-<rect x="-5" y="-5" width="10" height="10" rx="2.5" fill="#15171c"><animateMotion dur="9s" begin="-3s" repeatCount="indefinite" rotate="0"><mpath href="#rv"/></animateMotion></rect>
-<rect x="-4" y="-4" width="8" height="8" rx="2" fill="#15171c"><animateMotion dur="9s" begin="-6s" repeatCount="indefinite" rotate="0"><mpath href="#rv"/></animateMotion></rect></g>
-</g>
-</svg>'''
-
-
 E = html.escape
 
 
@@ -127,13 +101,12 @@ def mockup(k, m):
 def photo(key, lang, sizes, cls="", eager=False):
     """Responsive <img> for a photo from PHOTOS; width/height set so nothing jumps while loading."""
     ph = PHOTOS[key]
-    rw, rh = ph["ratio"]
-    big = ph["widths"][-1]
+    big, big_h = ph["size"]
     srcset = ", ".join(f'/assets/photos/{ph["file"]}-{w}.webp {w}w' for w in ph["widths"])
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     cls = f' class="{cls}"' if cls else ""
     return (f'<img{cls} src="/assets/photos/{ph["file"]}-{ph["widths"][0]}.webp" srcset="{srcset}" sizes="{sizes}" '
-            f'width="{big}" height="{round(big * rh / rw)}" alt="{E(ph[lang])}" {load} decoding="async">')
+            f'width="{big}" height="{big_h}" alt="{E(ph[lang])}" {load} decoding="async">')
 
 
 def todo(s):
@@ -274,7 +247,9 @@ def page_home(lang):
 
     chips = "".join(f"<li>{html.escape(c)}</li>" for c in h["chips"])
     out += f'''
-<section class="hero"><div class="wrap hero-grid">
+<section class="hero hero-photo">
+<div class="hero-bg" aria-hidden="true">{photo("hero", lang, "100vw", eager=True)}</div><div class="hero-shade" aria-hidden="true"></div>
+<div class="wrap">
 <div class="hero-copy">
 <span class="eyebrow">{h["eyebrow"]}</span>
 <h1>{h["h1"]}</h1>
@@ -282,13 +257,14 @@ def page_home(lang):
 <div class="cta-row"><a class="btn" href="#contact">{u["cta_long"]} {ARROW}</a><a class="btn ghost" href="#services">{u["see_services"]}</a></div>
 <ul class="chips">{chips}</ul>
 </div>
-<div class="hero-visual">{ART.replace("__ALT__", html.escape(h["art_alt"]))}</div>
-</div></section>
+</div>
+<a class="scroll-cue" href="#services" aria-label="{u["see_services"]}"><span></span></a>
+</section>
 '''
     cards = ""
     for i, k in enumerate(SERVICE_ORDER):
         s = SERVICES[k][lang]
-        cards += f'''<a class="card reveal" style="--d:{i*0.08:.2f}s" href="{p[k]}"><span class="num">0{i+1}</span>{icon(SERVICES[k]["icon"], "ico")}<h3>{html.escape(s["name"])}</h3><p>{html.escape(s["card"])}</p><span class="mono muted" style="font-size:.68rem;margin-bottom:14px">{html.escape(s["tags"])}</span><span class="more">{u["more"]} {ARROW.replace("<svg", '<svg width="16" height="16"')}</span></a>'''
+        cards += f'''<a class="card photo-card reveal" style="--d:{i*0.08:.2f}s" href="{p[k]}"><div class="card-img">{photo(k, lang, "(max-width: 620px) 100vw, (max-width: 980px) 50vw, 300px")}<span class="num">0{i+1}</span>{icon(SERVICES[k]["icon"], "ico")}</div><h3>{html.escape(s["name"])}</h3><p>{html.escape(s["card"])}</p><span class="mono muted" style="font-size:.68rem;margin-bottom:14px">{html.escape(s["tags"])}</span><span class="more">{u["more"]} {ARROW.replace("<svg", '<svg width="16" height="16"')}</span></a>'''
     out += f'''
 <section id="services"><div class="wrap">
 <div class="sec-head reveal"><span class="eyebrow">{h["sv_eyebrow"]}</span><h2>{h["sv_h2"]}</h2><p class="lead">{h["sv_lead"]}</p></div>
@@ -329,9 +305,11 @@ def page_home(lang):
 '''
     abp = "".join(f"<p>{html.escape(t)}</p>" for t in h["ab_p"])
     facts = "".join(f"<li><span>{html.escape(a)}</span><span>{html.escape(b)}</span></li>" for a, b in h["facts"])
-    band = PHOTOS["band"]
+    b = BAND[lang]
     out += f'''
-<figure class="photo-band reveal"><div class="wrap">{photo("band", lang, "(max-width: 1200px) 100vw, 1200px")}<figcaption class="mono">{E(band["cap"][lang])}</figcaption></div></figure>
+<section class="band" data-scroll><div class="band-media">{photo("band", lang, "100vw")}</div>
+<div class="wrap band-copy"><span class="eyebrow">{b["eyebrow"]}</span><h2>{b["h2"]}</h2><p>{b["p"]}</p></div>
+</section>
 '''
     out += f'''
 <section id="about"><div class="wrap about-grid">
@@ -386,15 +364,16 @@ def page_service(lang, k):
         o = SERVICES[kk][lang]
         others += f'<a class="card" href="{p[kk]}">{icon(SERVICES[kk]["icon"], "ico")}<h3>{html.escape(o["name"])}</h3><p>{html.escape(o["card"])}</p><span class="more">{u["more"]} {ARROW.replace("<svg", chr(60)+"svg width=16 height=16")}</span></a>'
     out += f'''
-<div class="page-hero"><div class="wrap page-hero-grid"><div>
+<div class="page-hero hero-photo">
+<div class="hero-bg" aria-hidden="true">{photo(k, lang, "100vw", eager=True)}</div><div class="hero-shade" aria-hidden="true"></div>
+<div class="wrap"><div class="hero-copy">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="{p["home"]}">{u["home_crumb"]}</a><span>/</span><a href="{p["home"]}#services">{u["services_crumb"]}</a><span>/</span>{html.escape(s["name"])}</nav>
 {icon(SERVICES[k]["icon"], "ico-big")}
 <h1>{html.escape(s["h1"])}</h1>
 <p class="lead">{html.escape(s["lead"])}</p>
 <div class="cta-row" style="margin-top:28px"><a class="btn" href="{p["home"]}#contact">{u["cta_long"]} {ARROW}</a></div>
-</div>
-<figure class="page-photo">{photo(k, lang, "(max-width: 900px) 100vw, 560px", eager=True)}</figure>
 </div></div>
+</div>
 <section style="padding-top:20px"><div class="wrap two-col">
 <div><h2 style="font-size:1.8rem">{u["includes"]}</h2><ul class="checks">{inc}</ul></div>
 <div class="panel"><h3>{u["usecases"]}</h3><ul>{use}</ul></div>
