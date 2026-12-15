@@ -477,3 +477,24 @@ LEGAL = {
         },
     },
 }
+
+# Photos (Unsplash licence, free for commercial use; sources and photographers in brand/photo-credits.md).
+# file stem in src/assets/photos, widths available, aspect (w, h), alt text per language
+PHOTOS = {
+    "band": {"file": "liechtenstein", "widths": (1000, 2000), "ratio": (21, 9),
+             "de": "Schloss Vaduz vor den verschneiten Alpen im Herbst",
+             "en": "Vaduz Castle in front of the snow-covered Alps in autumn",
+             "cap": {"de": "Vaduz, Liechtenstein", "en": "Vaduz, Liechtenstein"}},
+    "it": {"file": "it-support", "widths": (700, 1400), "ratio": (3, 2),
+           "de": "Netzwerk-Switch mit Glasfaserkabeln in einem Serverschrank",
+           "en": "Network switch with fibre-optic cables in a server rack"},
+    "web": {"file": "web", "widths": (700, 1400), "ratio": (3, 2),
+            "de": "Arbeitsplatz mit zwei Bildschirmen, auf denen Webdesigns zu sehen sind",
+            "en": "Desk with two screens showing website designs"},
+    "app": {"file": "app", "widths": (700, 1400), "ratio": (3, 2),
+            "de": "Hand hält ein Smartphone mit einer Dashboard-App",
+            "en": "Hand holding a smartphone showing a dashboard app"},
+    "auto": {"file": "automation", "widths": (700, 1400), "ratio": (3, 2),
+             "de": "Papierkram, Taschenrechner und Laptop: Arbeit, die sich automatisieren lässt",
+             "en": "Paperwork, a calculator and a laptop: work that can be automated"},
+}

@@ -124,6 +124,18 @@ def mockup(k, m):
     raise KeyError(k)
 
 
+def photo(key, lang, sizes, cls="", eager=False):
+    """Responsive <img> for a photo from PHOTOS; width/height set so nothing jumps while loading."""
+    ph = PHOTOS[key]
+    rw, rh = ph["ratio"]
+    big = ph["widths"][-1]
+    srcset = ", ".join(f'/assets/photos/{ph["file"]}-{w}.webp {w}w' for w in ph["widths"])
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    cls = f' class="{cls}"' if cls else ""
+    return (f'<img{cls} src="/assets/photos/{ph["file"]}-{ph["widths"][0]}.webp" srcset="{srcset}" sizes="{sizes}" '
+            f'width="{big}" height="{round(big * rh / rw)}" alt="{E(ph[lang])}" {load} decoding="async">')
+
+
 def todo(s):
     return re.sub(r"\[\[(.+?)\]\]", r'<span class="todo">\1</span>', s)
 
@@ -317,6 +329,10 @@ def page_home(lang):
 '''
     abp = "".join(f"<p>{html.escape(t)}</p>" for t in h["ab_p"])
     facts = "".join(f"<li><span>{html.escape(a)}</span><span>{html.escape(b)}</span></li>" for a, b in h["facts"])
+    band = PHOTOS["band"]
+    out += f'''
+<figure class="photo-band reveal"><div class="wrap">{photo("band", lang, "(max-width: 1200px) 100vw, 1200px")}<figcaption class="mono">{E(band["cap"][lang])}</figcaption></div></figure>
+'''
     out += f'''
 <section id="about"><div class="wrap about-grid">
 <div class="reveal"><span class="eyebrow">{h["ab_eyebrow"]}</span><h2>{h["ab_h2"]}</h2>{abp}</div>
@@ -370,12 +386,14 @@ def page_service(lang, k):
         o = SERVICES[kk][lang]
         others += f'<a class="card" href="{p[kk]}">{icon(SERVICES[kk]["icon"], "ico")}<h3>{html.escape(o["name"])}</h3><p>{html.escape(o["card"])}</p><span class="more">{u["more"]} {ARROW.replace("<svg", chr(60)+"svg width=16 height=16")}</span></a>'
     out += f'''
-<div class="page-hero"><div class="wrap">
+<div class="page-hero"><div class="wrap page-hero-grid"><div>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="{p["home"]}">{u["home_crumb"]}</a><span>/</span><a href="{p["home"]}#services">{u["services_crumb"]}</a><span>/</span>{html.escape(s["name"])}</nav>
 {icon(SERVICES[k]["icon"], "ico-big")}
 <h1>{html.escape(s["h1"])}</h1>
 <p class="lead">{html.escape(s["lead"])}</p>
 <div class="cta-row" style="margin-top:28px"><a class="btn" href="{p["home"]}#contact">{u["cta_long"]} {ARROW}</a></div>
+</div>
+<figure class="page-photo">{photo(k, lang, "(max-width: 900px) 100vw, 560px", eager=True)}</figure>
 </div></div>
 <section style="padding-top:20px"><div class="wrap two-col">
 <div><h2 style="font-size:1.8rem">{u["includes"]}</h2><ul class="checks">{inc}</ul></div>
