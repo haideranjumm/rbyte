@@ -403,8 +403,8 @@ form.contact .form-note{font-size:.84rem;color:var(--muted);margin:0}
 .band-media{position:absolute;inset:-12% 0;z-index:-2}
 .band-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:38% 45%;transform:translate3d(0,calc(var(--bp,0)*-8%),0) scale(calc(1.18 - var(--in,1)*.1))}
 .band::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(270deg,rgba(14,15,19,.82) 0,rgba(14,15,19,.45) 38%,rgba(14,15,19,0) 62%),linear-gradient(0deg,rgba(14,15,19,.7) 0,rgba(14,15,19,0) 45%)}
-.band-copy{display:flex;flex-direction:column;align-items:flex-end}
-.band-copy>*{width:min(100%,560px)}
+.band-copy{display:grid;grid-template-columns:1fr min(100%,540px)}
+.band-copy>*{grid-column:2;justify-self:start}
 .band-copy{padding-top:32vh;padding-bottom:clamp(48px,8vw,100px);opacity:calc(var(--in,1)*1.4 - .4);transform:translate3d(0,calc((1 - var(--in,1))*60px),0)}
 .band .eyebrow{color:#9db5ff}.band .eyebrow::before{background:#4a78ff}
 .band h2{color:#fff;max-width:22ch;font-size:clamp(2rem,4.6vw,3.8rem);margin-bottom:18px}
@@ -463,12 +463,12 @@ form.contact .form-note{font-size:.84rem;color:var(--muted);margin:0}
 .svc-name{font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,3.6vw,2.9rem);letter-spacing:-.035em;line-height:1.05;color:rgba(243,239,230,.6);transition:color .4s,transform .6s var(--ease)}
 .svc-arrow{justify-self:end;width:46px;height:46px;border-radius:50%;border:1px solid rgba(243,239,230,.3);display:grid;place-items:center;transition:background .4s,border-color .4s,transform .6s var(--ease)}
 .svc-arrow svg{width:18px;height:18px;transform:rotate(45deg);transition:transform .6s var(--ease)}
-.svc-row.is-open .svc-name{color:#fff;transform:translateX(clamp(0px,1.4vw,18px))}
+.svc-row.is-open .svc-name{color:#fff}
 .svc-row.is-open .svc-arrow{background:var(--signal);border-color:var(--signal)}
 .svc-row.is-open .svc-arrow svg{transform:none}
 .svc-more{grid-column:2/4;display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease)}
 .svc-row.is-open .svc-more{grid-template-rows:1fr}
-.svc-inner{overflow:hidden;display:grid;grid-template-columns:260px 1fr;column-gap:28px;align-items:start}
+.svc-inner{overflow:hidden;display:grid;grid-template-columns:200px 1fr;column-gap:28px;align-items:start}
 .svc-img,.svc-desc,.svc-tags{opacity:0;transform:translateY(16px);transition:opacity .5s,transform .7s var(--ease)}
 .svc-row.is-open .svc-img,.svc-row.is-open .svc-desc,.svc-row.is-open .svc-tags{opacity:1;transform:none;transition-delay:.12s}
 .svc-img{grid-row:span 2;margin-top:20px}
@@ -505,3 +505,56 @@ form.contact .form-note{font-size:.84rem;color:var(--muted);margin:0}
   .mq-track{flex-wrap:wrap;width:auto}.mq-list[aria-hidden]{display:none}.mq-list{flex-wrap:wrap;justify-content:center}
   .js .stmt .w{opacity:1}
 }
+
+/* ---------- Calmer photos, aligned text, clear contrast in both themes ---------- */
+/* Photos sit behind a dark veil so they set the mood without taking over */
+.hero-bg{background:#0e0f13}
+.hero-card .hero-bg img{opacity:.5}
+.hero-card .hero-shade{background:linear-gradient(180deg,rgba(14,15,19,.35) 0,rgba(14,15,19,0) 35%,rgba(14,15,19,.55) 100%)}
+.hero-card h1{text-shadow:none}
+.band-media{background:#0e0f13}
+.band-media img{opacity:.55}
+.band{min-height:min(72vh,640px)}
+.band-copy{padding-top:22vh}
+.svc-img img{opacity:.9}
+
+/* Hero copy: heading on the left, intro and buttons in a column on the right, chips below */
+.hero-card .hero-copy{max-width:none;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);column-gap:clamp(28px,5vw,80px);align-items:end}
+.hero-card .hero-copy>.eyebrow{grid-column:1/-1;justify-self:start}
+.hero-card .hero-copy h1{grid-column:1;margin:0}
+.hero-card .hero-side{grid-column:2;padding-bottom:.6em}
+.hero-card .hero-side .lead{font-size:1.02rem;margin:0 0 22px;max-width:none}
+.hero-card .hero-side .cta-row{margin:0}
+.hero-card .hero-copy>.chips{grid-column:1/-1;margin-top:clamp(28px,4vw,48px)}
+.hero-card h1 em{padding-left:0}
+
+/* Dark sections become rounded panels, so they never melt into the page in dark mode */
+section.dark{margin:0 clamp(10px,2.4vw,34px);border-radius:clamp(22px,3vw,34px);border:1px solid #262a33}
+section.dark+section.dark{margin-top:14px}
+#contact.dark{margin-bottom:clamp(10px,2.4vw,34px)}
+.why{border-block:1px solid var(--line)}
+
+/* Statement: unread words readable as a hint in both themes */
+.js .stmt .w{opacity:.22}
+
+/* Stats row (counts up) */
+.stats{list-style:none;margin:clamp(40px,6vw,72px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.stats li{padding:26px 22px 0 0}
+.stats li+li{padding-left:22px;border-left:1px solid var(--line)}
+.stats b{display:block;font-family:var(--display);font-size:clamp(2.6rem,5vw,4.2rem);line-height:1;letter-spacing:-.05em;color:var(--fg)}
+.stats span{display:block;margin-top:10px;color:var(--muted);font-size:.95rem}
+
+@media (max-width:980px){
+  .hero-card .hero-copy{grid-template-columns:1fr}
+  .hero-card .hero-side{grid-column:1;padding:22px 0 0}
+  .band-copy{grid-template-columns:1fr}.band-copy>*{grid-column:1}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats li:nth-child(3){padding-left:0;border-left:0}
+  .stats li:nth-child(n+3){padding-top:22px}
+}
+@media (max-width:760px){
+  .svc-inner{grid-template-columns:1fr}
+  .svc-img{max-width:260px}
+}
+.dark .eyebrow{color:#9db5ff}.dark .eyebrow::before{background:#4a78ff}
+@media (min-width:981px){.hero-card .hero-copy{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}

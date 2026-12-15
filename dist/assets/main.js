@@ -145,6 +145,27 @@
     }, { passive: true });
   }
 
+  // Stats: numbers count up once when they come into view
+  var counts = d.querySelectorAll('[data-count]');
+  if (counts.length && 'IntersectionObserver' in window && !reduceMotion) {
+    var co = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        co.unobserve(e.target);
+        var el = e.target, end = +el.getAttribute('data-count'), t0 = null;
+        var stepN = function (t) {
+          if (!t0) t0 = t;
+          var k = Math.min(1, (t - t0) / 1200);
+          el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
+          if (k < 1) window.requestAnimationFrame(stepN);
+        };
+        el.textContent = '0';
+        window.requestAnimationFrame(stepN);
+      });
+    }, { threshold: 0.6 });
+    counts.forEach(function (c) { co.observe(c); });
+  }
+
   // Statement: split into words that light up as the text moves up the screen
   d.querySelectorAll('[data-words]').forEach(function (el) {
     el.innerHTML = el.textContent.trim().split(/\s+/).map(function (w) {

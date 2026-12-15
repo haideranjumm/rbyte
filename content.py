@@ -512,3 +512,9 @@ HERO_NOTE = {
     "de": "Antwort meist am nächsten Werktag",
     "en": "Usually a reply the next working day",
 }
+
+# Stats row under "About" (numbers count up when they scroll into view)
+STATS = {
+    "de": [("4", "Leistungen aus einer Hand"), ("1", "fester Ansprechpartner"), ("3", "Länder: FL, CH, AT"), ("2", "Sprachen: Deutsch, Englisch")],
+    "en": [("4", "services from one place"), ("1", "single point of contact"), ("3", "countries: FL, CH, AT"), ("2", "languages: German, English")],
+}

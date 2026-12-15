@@ -254,8 +254,8 @@ def page_home(lang):
 <div class="hero-copy">
 <span class="eyebrow">{h["eyebrow"]}</span>
 <h1>{h["h1"]}</h1>
-<p class="lead">{h["lead"]}</p>
-<div class="cta-row"><a class="btn" href="#contact">{u["cta_long"]} {ARROW}</a><a class="btn ghost" href="#services">{u["see_services"]}</a></div>
+<div class="hero-side"><p class="lead">{h["lead"]}</p>
+<div class="cta-row"><a class="btn" href="#contact">{u["cta_long"]} {ARROW}</a><a class="btn ghost" href="#services">{u["see_services"]}</a></div></div>
 <ul class="chips">{chips}</ul>
 </div>
 </div>
@@ -328,7 +328,9 @@ def page_home(lang):
 <section id="about"><div class="wrap about-grid">
 <div class="reveal"><span class="eyebrow">{h["ab_eyebrow"]}</span><h2>{h["ab_h2"]}</h2>{abp}</div>
 <ul class="facts reveal" style="--d:.12s">{facts}</ul>
-</div></section>
+</div>
+<div class="wrap"><ul class="stats">{"".join(f'<li class="reveal" style="--d:{i*0.08:.2f}s"><b data-count="{n}">{n}</b><span>{E(t)}</span></li>' for i, (n, t) in enumerate(STATS[lang]))}</ul></div>
+</section>
 '''
     faq = "".join(f"<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>" for q, a in h["faq"])
     out += f'''
