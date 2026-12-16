@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Talwerk Haustechnik · Konzept-Demo von xcode</title>
+<meta name="description" content="Konzept-Demo von xcode: Service-Anfrage mit Fotos, Auftrags-Status für Kunden und Disposition fürs Büro, für einen erfundenen Haustechnik-Betrieb.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#f3f5f7">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Space Grotesk";src:url(/assets/fonts/space-grotesk-latin.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+:root{--bg:#f3f5f7;--card:#fff;--ink:#0f1c26;--ink2:#46525c;--muted:#7b8791;--line:#dde3e8;--or:#ff6a1a;--or2:#e5550a;--blue:#1f5fbf;--navy:#13212e;--ok:#1f8a5b;--r:14px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Space Grotesk",system-ui,sans-serif}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em;font-weight:600}
+h2{font-size:clamp(30px,4vw,48px)}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--or2);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;border:0;border-radius:10px;background:var(--or);color:#fff;padding:13px 20px;font-weight:600;text-decoration:none;transition:background .2s}
+.btn:hover{background:var(--or2)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.dark{background:var(--navy)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.seg{display:inline-flex;padding:3px;border-radius:10px;background:#e6ebef;gap:2px}
+.seg button{border:0;background:transparent;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--ink2)}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+
+.pk{background:var(--navy);color:#dfe6ec;font-size:14px}
+.pk .wrap{display:flex;gap:10px;align-items:center;min-height:38px;flex-wrap:wrap}
+.pk b{color:#fff}
+.pk i{width:8px;height:8px;border-radius:50%;background:var(--or);box-shadow:0 0 0 0 rgba(255,106,26,.6);animation:pu 2s infinite}
+@keyframes pu{70%{box-shadow:0 0 0 8px rgba(255,106,26,0)}100%{box-shadow:0 0 0 0 rgba(255,106,26,0)}}
+.top{position:sticky;top:0;z-index:30;background:rgba(243,245,247,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none;letter-spacing:-.02em}
+.logo svg{width:30px;height:30px}
+.top nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.top nav a{text-decoration:none;color:var(--ink2)}
+
+.hero{padding:clamp(44px,7vw,90px) 0 clamp(36px,5vw,64px)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(38px,4.6vw,62px);margin-top:14px}
+.hero h1 em{font-style:normal;color:var(--or)}
+.hero p{font-size:clamp(17px,1.5vw,19px);color:var(--ink2);max-width:40ch;margin:20px 0 28px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:30px}
+.facts b{display:block;font-size:26px}
+.facts span{font-size:13px;color:var(--muted)}
+/* schematic art */
+.sch{background:var(--navy);border-radius:22px;aspect-ratio:1/1;position:relative;overflow:hidden;box-shadow:0 40px 70px -40px rgba(19,33,46,.6)}
+.sch svg{position:absolute;inset:0;width:100%;height:100%}
+.flow{stroke-dasharray:6 10;animation:fl 1.4s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-32}}
+.chip{position:absolute;background:#fff;border-radius:12px;padding:10px 14px;font-size:13px;color:var(--ink2);box-shadow:0 14px 30px -16px rgba(0,0,0,.5)}
+.chip b{display:block;color:var(--ink);font-size:15px}
+
+section{padding:clamp(56px,8vw,96px) 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.head p{color:var(--ink2);max-width:46ch;margin:0}
+.svcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.svc h3{font-size:19px;margin:12px 0 6px}
+.svc p{margin:0;color:var(--ink2);font-size:14px}
+.ic{width:40px;height:40px;border-radius:10px;background:#fff1e8;color:var(--or2);display:grid;place-items:center}
+.ic svg{width:22px;height:22px}
+
+/* request wizard */
+.req{background:#e9eef2}
+.rq{display:grid;grid-template-columns:1fr 340px;gap:18px;align-items:start}
+.rq>*{min-width:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px)}
+.steps{display:flex;gap:6px;margin-bottom:20px}
+.steps span{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.steps span.on{background:var(--or)}
+.panel h3{font-size:24px;margin-bottom:14px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.opt b{font-size:16px}
+.opt small{color:var(--muted);font-size:13px}
+.opt[aria-pressed="true"]{border-color:var(--or);background:#fff7f2}
+.opt.emg[aria-pressed="true"]{border-color:#c62828;background:#fff2f2}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+input,select,textarea{border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 12px;font-size:15px;width:100%;color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--muted);font-size:14px;margin-top:12px;cursor:pointer;display:block}
+.drop:hover{border-color:var(--or)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.thumbs img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.wins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.win{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px;font-size:14px;text-align:center}
+.win small{display:block;color:var(--muted);font-size:12px}
+.win[aria-pressed="true"]{border-color:var(--or);background:#fff7f2}
+.win:disabled{opacity:.35;cursor:not-allowed}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.side{background:var(--navy);color:#dfe6ec;border-radius:18px;padding:22px;position:sticky;top:84px}
+.side h4{margin:0 0 12px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#9fb0bf}
+.side dl{margin:0;display:grid;gap:10px}
+.side dt{font-size:12px;color:#9fb0bf}
+.side dd{margin:0;color:#fff;font-weight:500}
+.side .em{color:#ffb38a}
+.tip{margin-top:16px;font-size:13px;color:#9fb0bf;border-top:1px solid rgba(255,255,255,.12);padding-top:14px}
+.code{font-size:40px;font-weight:700;color:var(--or);letter-spacing:.02em}
+.track{list-style:none;margin:18px 0 0;padding:0}
+.track li{position:relative;padding:0 0 20px 34px;color:var(--muted)}
+.track li::before{content:"";position:absolute;left:5px;top:4px;width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:#fff}
+.track li::after{content:"";position:absolute;left:11px;top:22px;bottom:2px;width:2px;background:var(--line)}
+.track li:last-child::after{display:none}
+.track li.on{color:var(--ink)}
+.track li.on::before{background:var(--ok);border-color:var(--ok)}
+.track li.now::before{background:var(--or);border-color:var(--or)}
+.track small{display:block;color:var(--muted)}
+
+.lookup{display:flex;gap:10px;max-width:520px;margin-top:6px}
+.lookup input{flex:1}
+#trackOut{margin-top:18px;max-width:620px}
+
+/* estimator */
+.est{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+.est .panel{display:flex;flex-direction:column;gap:14px}
+input[type=range]{padding:0;border:0;accent-color:var(--or)}
+.rng{display:flex;justify-content:space-between;font-size:14px;color:var(--ink2)}
+.res{background:var(--navy);color:#fff;border-radius:18px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.res .big{font-size:clamp(34px,4vw,52px);font-weight:700;letter-spacing:-.02em}
+.res small{color:#9fb0bf}
+.res ul{margin:0;padding-left:18px;color:#cfd9e2;font-size:14px}
+
+/* office view */
+#office{display:none;padding:26px 0 80px;min-height:80vh}
+body.v-o #site{display:none}
+body.v-o #office{display:block}
+.oh{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.oh h1{font-size:clamp(28px,3.6vw,40px)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi small{color:var(--muted);font-size:13px}
+.kpi b{display:block;font-size:26px}
+.ob{display:grid;grid-template-columns:320px 1fr;gap:16px;align-items:start}
+.ob>*{min-width:0}
+.inbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.inbox h3,.wk h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin:4px 4px 10px}
+.rqc{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;font-size:14px;background:#fff}
+.rqc.mine{border-color:var(--or);box-shadow:0 0 0 2px rgba(255,106,26,.18)}
+.rqc .t1{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.rqc p{margin:4px 0 8px;color:var(--ink2)}
+.badge{font-size:11px;border-radius:6px;padding:2px 7px;font-weight:600;background:#e6ebef;color:var(--ink2)}
+.badge.e{background:#c62828;color:#fff}
+.badge.n{background:var(--or);color:#fff}
+.rqc .acts{display:flex;gap:6px;flex-wrap:wrap}
+.rqc .acts button{border:0;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;background:var(--navy);color:#fff}
+.rqc .acts button.alt{background:#e6ebef;color:var(--ink)}
+.wk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;overflow-x:auto}
+.grid{display:grid;grid-template-columns:110px repeat(5,minmax(120px,1fr));gap:6px;min-width:760px}
+.gh{font-size:12px;color:var(--muted);font-weight:600;padding:4px}
+.tech{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px}
+.cell{display:grid;grid-template-rows:1fr 1fr;gap:4px;min-height:96px}
+.blk{border-radius:8px;padding:6px 8px;font-size:12px;line-height:1.3;background:#f0f3f6;color:var(--muted);border:1px dashed var(--line)}
+.blk.job{background:#e8f0fb;color:var(--ink);border:0;border-left:3px solid var(--blue)}
+.blk.job.e{background:#fdeaea;border-left-color:#c62828}
+.blk.job.mine{background:#fff1e8;border-left-color:var(--or);font-weight:600}
+.blk.pick{cursor:pointer;border:1.5px dashed var(--or);color:var(--or2);background:#fff7f2}
+.onote{color:var(--muted);font-size:14px;margin-top:16px}
+
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--navy);color:#fff;border-radius:10px;padding:10px 18px;font-size:14px;z-index:70;transition:all .3s;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+footer.sf{border-top:1px solid var(--line);padding:26px 0;font-size:14px;color:var(--ink2)}
+footer.sf .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#xc{position:fixed;left:18px;bottom:18px;z-index:40;display:inline-flex;align-items:center;gap:.6em;height:34px;padding:0 14px;font:600 12px/1 "Space Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:#f3f5f7;border-radius:999px;background:rgba(15,28,38,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#xc b{color:#ffb38a;font-weight:600}
+#credit{background:#e6ebef;padding:clamp(60px,8vw,100px) 0}
+#credit h2{font-size:clamp(28px,3.6vw,40px);margin-top:14px}
+#credit p{max-width:60ch;color:var(--ink2)}
+
+@media (max-width:980px){
+ .rq,.ob{grid-template-columns:1fr}
+ .side{position:static}
+ .svcs{grid-template-columns:1fr 1fr}
+ .kpis{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+ .hero .wrap,.est{grid-template-columns:1fr}
+ .sch{max-width:420px;width:100%;justify-self:center}
+}
+@media (max-width:640px){
+ .top nav{display:none}
+ .top .wrap{gap:10px}
+ .top .seg.v{margin-left:auto}
+ .seg button{padding:6px 9px;font-size:12px}
+ .logo span{display:none}
+ .svcs,.opts,.g2{grid-template-columns:1fr}
+ .wins{grid-template-columns:1fr 1fr}
+ #xc{left:12px;bottom:12px;height:30px;font-size:10px}
+ #xc .dm{display:none}
+ .lookup{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a id="xc" href="/" title="Zurück zu xcode / Back to xcode"><span aria-hidden="true">←</span> <span><b>xcode</b><span class="dm"> · Demo</span></span></a>
+
+<div class="pk"><div class="wrap"><i></i><span data-th="pk"></span></div></div>
+<header class="top"><div class="wrap">
+ <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#13212e"/><path d="M8 11h16M16 11v13" stroke="#ff6a1a" stroke-width="3.2" stroke-linecap="round"/><circle cx="16" cy="24" r="2.4" fill="#fff"/></svg><span>Talwerk</span></a>
+ <nav><a href="#leistungen" data-t="nav1"></a><a href="#anfrage" data-t="nav2"></a><a href="#status" data-t="nav3"></a><a href="#rechner" data-t="nav4"></a></nav>
+ <div class="seg v" role="group" aria-label="View"><button type="button" data-view="site" aria-pressed="true" data-t="v_site"></button><button type="button" data-view="o" aria-pressed="false" data-t="v_o"></button></div>
+ <div class="seg" role="group" aria-label="Language"><button type="button" data-lang="de">DE</button><button type="button" data-lang="en">EN</button></div>
+</div></header>
+
+<div id="site">
+<section class="hero"><div class="wrap">
+ <div>
+  <span class="eyebrow" data-t="h_eye"></span>
+  <h1 data-th="h_h1"></h1>
+  <p data-t="h_p"></p>
+  <div class="row"><a class="btn" href="#anfrage" data-t="h_cta"></a><a class="btn ghost" href="#status" data-t="h_cta2"></a></div>
+  <div class="facts"><div><b>&lt; 2 h</b><span data-t="f1"></span></div><div><b>8</b><span data-t="f2"></span></div><div><b>7–17</b><span data-t="f3"></span></div></div>
+ </div>
+ <div class="sch" aria-hidden="true">
+  <svg viewBox="0 0 400 400" fill="none">
+   <g stroke="rgba(255,255,255,.07)"><path d="M0 50H400M0 100H400M0 150H400M0 200H400M0 250H400M0 300H400M0 350H400M50 0V400M100 0V400M150 0V400M200 0V400M250 0V400M300 0V400M350 0V400"/></g>
+   <rect x="60" y="70" width="90" height="140" rx="12" stroke="#9fb0bf" stroke-width="3"/><circle cx="105" cy="120" r="18" stroke="#ff6a1a" stroke-width="3"/><path d="M90 175h30" stroke="#9fb0bf" stroke-width="3"/>
+   <rect x="250" y="210" width="90" height="120" rx="45" stroke="#9fb0bf" stroke-width="3"/>
+   <path d="M150 110H210V250H250" stroke="#ff6a1a" stroke-width="6" stroke-linecap="round"/>
+   <path class="flow" d="M150 110H210V250H250" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+   <path d="M150 170H190V300H250" stroke="#4f8fe6" stroke-width="6" stroke-linecap="round"/>
+   <path class="flow" d="M250 300H190V170H150" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+   <path d="M295 210V150H340" stroke="#4f8fe6" stroke-width="6" stroke-linecap="round"/><circle cx="340" cy="150" r="9" fill="#4f8fe6"/>
+  </svg>
+  <div class="chip" style="left:7%;bottom:9%"><span data-t="c1s"></span><b data-t="c1b"></b></div>
+  <div class="chip" style="right:7%;top:8%"><span data-t="c2s"></span><b>58 °C</b></div>
+ </div>
+</div></section>
+
+<section id="leistungen" style="padding-top:10px"><div class="wrap">
+ <div class="head"><div><span class="eyebrow" data-t="s_eye"></span><h2 data-t="s_h2"></h2></div><p data-t="s_p"></p></div>
+ <div class="svcs" id="svcs"></div>
+</div></section>
+
+<section id="anfrage" class="req"><div class="wrap">
+ <div class="head"><div><span class="eyebrow" data-t="r_eye"></span><h2 data-t="r_h2"></h2></div><p data-t="r_p"></p></div>
+ <div class="rq"><div class="panel" id="panel" aria-live="polite"></div><aside class="side" id="side"></aside></div>
+</div></section>
+
+<section id="status"><div class="wrap">
+ <div class="head"><div><span class="eyebrow" data-t="t_eye"></span><h2 data-t="t_h2"></h2></div><p data-th="t_p"></p></div>
+ <div class="lookup"><input id="tc" placeholder="TW-2417" autocomplete="off" aria-label="Code"><button type="button" class="btn dark" id="tGo" data-t="t_go"></button></div>
+ <div id="trackOut" aria-live="polite"></div>
+</div></section>
+
+<section id="rechner" style="padding-top:0"><div class="wrap">
+ <div class="head"><div><span class="eyebrow" data-t="e_eye"></span><h2 data-t="e_h2"></h2></div><p data-t="e_p"></p></div>
+ <div class="est">
+  <div class="panel">
+   <label><span data-t="e_pers"></span><input type="range" id="eP" min="1" max="8" value="4"></label><div class="rng"><span>1</span><b id="ePv"></b><span>8</span></div>
+   <label><span data-t="e_type"></span><select id="eT"></select></label>
+   <label><span data-t="e_old"></span><select id="eO"></select></label>
+  </div>
+  <div class="res" id="eRes"></div>
+ </div>
+</div></section>
+
+<footer class="sf"><div class="wrap"><span>Talwerk Haustechnik · <span data-t="foot"></span></span><span data-t="foot_h"></span></div></footer>
+</div>
+
+<div id="office"><div class="wrap">
+ <div class="oh"><h1 data-t="o_h1"></h1><span class="badge" id="wkLabel"></span></div>
+ <div class="kpis" id="kpis"></div>
+ <div class="ob"><div class="inbox" id="inbox"></div><div class="wk" id="week"></div></div>
+ <p class="onote" data-t="o_note"></p>
+</div></div>
+
+<section id="credit"><div class="wrap">
+ <span class="eyebrow" style="color:var(--ink2)">xcode · Konzept-Demo / Concept demo</span>
+ <h2 data-t="cr_h2"></h2>
+ <p data-t="cr_p1"></p>
+ <p data-t="cr_p2"></p>
+ <div class="row" style="margin-top:24px"><a class="btn dark" href="/#contact" data-t="cr_b1"></a><a class="btn ghost" href="/" data-t="cr_b2"></a></div>
+</div></section>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+var T={
+de:{pk:"<b>Pikett 24/7</b> bei Heizungsausfall und Wasserschaden · in der Demo ohne echte Nummer",nav1:"Leistungen",nav2:"Anfrage",nav3:"Auftragsstatus",nav4:"Boiler-Rechner",v_site:"Website",v_o:"Büro",
+h_eye:"Heizung · Sanitär · Lüftung",h_h1:"Wenn's tropft oder kalt bleibt: <em>online melden</em>, Termin bekommen.",
+h_p:"Beschreiben Sie das Problem, laden Sie ein Foto hoch und wählen Sie ein Zeitfenster. Sie sehen jederzeit, wo Ihr Auftrag steht.",
+h_cta:"Störung melden",h_cta2:"Auftrag verfolgen",f1:"Reaktionszeit bei Notfällen",f2:"Fachleute im Team",f3:"Bürozeiten Mo–Fr",c1s:"Techniker unterwegs",c1b:"Ankunft ca. 10:40",c2s:"Vorlauf Heizung",
+s_eye:"Leistungen",s_h2:"Alles rund ums Haus, aus einer Hand.",s_p:"Vom tropfenden Hahn bis zur neuen Wärmepumpe. Für Private, Verwaltungen und Gewerbe.",
+svc:[["Heizung","Störungen, Service und Ersatz von Öl, Gas und Wärmepumpen."],["Sanitär","Leitungen, Armaturen, verstopfte Abflüsse, Wasserschäden."],["Boiler & Warmwasser","Entkalken, reparieren, ersetzen, mit Richtpreis online."],["Lüftung","Komfortlüftung warten, Filter tauschen, einregulieren."],["Badumbau","Planung und Umsetzung aus einer Hand, mit fixem Zeitplan."],["Wartungsvertrag","Jährlicher Service, Erinnerung und Bericht automatisch."]],
+r_eye:"Service-Anfrage",r_h2:"Problem melden in vier Schritten.",r_p:"Fotos helfen uns, das richtige Material gleich mitzubringen. So wird es oft schon beim ersten Besuch erledigt.",
+q1:"Worum geht es?",q2:"Wie dringend?",q3:"Beschreibung & Fotos",q4:"Termin & Kontakt",
+cats:[["Heizung","Kalt, Störung, Geräusche"],["Wasser & Sanitär","Leck, Abfluss, Armatur"],["Boiler","Kein Warmwasser, Kalk"],["Lüftung","Filter, Lärm, Service"],["Umbau & Offerte","Bad, Ersatz, Neubau"],["Etwas anderes","Wir melden uns"]],
+urg:[["Notfall","Wasser läuft aus, Heizung komplett aus","e"],["Diese Woche","Funktioniert, aber nicht richtig",""],["Flexibel","Service, Offerte, Planung",""]],
+emg_note:"Bei einem echten Notfall: Haupthahn zudrehen und Pikett anrufen. In dieser Demo gibt es keine echte Nummer.",
+desc:"Was ist passiert?",desc_ph:"z. B. Heizung im OG bleibt kalt, im EG warm. Druck am Manometer 0,8 bar.",photo:"Fotos hinzufügen (bleiben auf Ihrem Gerät)",
+obj:"Objekt",objs:["Einfamilienhaus","Wohnung","Mehrfamilienhaus","Gewerbe"],brand:"Gerät / Marke (falls bekannt)",
+when:"Wann passt es Ihnen?",am:"Vormittag",pm:"Nachmittag",am_t:"7–12",pm_t:"13–17",today:"Heute",
+name:"Name",phone:"Telefon",addr:"Adresse",plz:"PLZ & Ort",back:"Zurück",next:"Weiter",send:"Anfrage senden",
+sum:"Ihre Anfrage",s_cat:"Thema",s_urg:"Dringlichkeit",s_win:"Zeitfenster",s_photo:"Fotos",none:"–",tip:"Sie erhalten eine Auftragsnummer. Damit sehen Sie den Status, ohne anzurufen.",
+ok_h:"Danke, Ihre Anfrage ist da.",ok_p:"Ihre Auftragsnummer lautet:",ok_p2:"Sobald das Büro einen Techniker einplant, ändert sich der Status. Probieren Sie es aus: Wechseln Sie oben auf «Büro» und planen Sie den Auftrag ein.",
+to_office:"Im Büro einplanen",to_track:"Status ansehen",
+t_eye:"Auftragsstatus",t_h2:"Wo steht mein Auftrag?",t_p:"Nummer eingeben, Status sehen. Zum Ausprobieren: <b>TW-2417</b> oder Ihre eigene Nummer aus der Anfrage.",t_go:"Status anzeigen",t_nf:"Diese Nummer kennen wir nicht. Versuchen Sie TW-2417.",
+st:["Anfrage eingegangen","Eingeplant","Techniker unterwegs","Arbeit erledigt","Rapport & Rechnung"],st_plan:"{t}, {d} {w}",st_wait:"Das Büro plant Ihren Auftrag ein.",
+demo_step:"Nächster Schritt (Demo)",
+e_eye:"Richtpreis",e_h2:"Was kostet ein neuer Boiler?",e_p:"Eine erste Schätzung in Sekunden. Die genaue Offerte machen wir nach einem kurzen Besuch.",
+e_pers:"Personen im Haushalt",e_type:"Art des Boilers",e_old:"Alter Boiler",types:[["Elektro-Boiler",0],["Wärmepumpen-Boiler",1900],["Boiler an Heizung",650]],olds:[["Entsorgung inkl.",380],["Kein alter Boiler",0]],
+e_l:"Liter",e_range:"Richtpreis inkl. Montage",e_inc:["Boiler {l} l passend zu {p} Personen","Montage, Anschluss und Inbetriebnahme","{o}"],e_note:"Unverbindlicher Richtwert, ohne Bauarbeiten.",e_cta:"Offerte anfragen",
+foot:"erfundener Betrieb für eine Demo",foot_h:"Mo–Fr 7–12 & 13–17 · Pikett 24/7",
+o_h1:"Disposition",o_in:"Eingang",o_week:"Wochenplan",k1:"Offene Anfragen",k2:"Davon Notfälle",k3:"Einsätze diese Woche",k4:"Auslastung",
+plan:"Einplanen",plan_hint:"Freies Feld im Wochenplan wählen",cancel:"Abbrechen",new:"neu",emg:"Notfall",free:"frei",planned:"Eingeplant: {t}, {d}",
+o_note:"So arbeitet das Büro: Anfragen kommen mit Fotos und Zeitwunsch rein, ein Klick plant sie ein, und die Kundschaft sieht den neuen Status sofort, ohne Telefon.",
+cr_h2:"Talwerk gibt es nicht. Den Ablauf schon.",
+cr_p1:"Talwerk Haustechnik ist eine erfundene Marke. xcode hat diese Demo gebaut, um zu zeigen, wie ein Handwerksbetrieb Anfragen strukturiert annimmt, Einsätze plant und die Kundschaft selbst nachschauen lässt.",
+cr_p2:"Für einen echten Betrieb verbinden wir das mit Ihrem Kalender, Ihrer Branchensoftware oder Bexio, und mit einer Bestätigung per SMS oder E-Mail.",
+cr_b1:"Projekt anfragen",cr_b2:"Zurück zu xcode",wd:["So","Mo","Di","Mi","Do","Fr","Sa"],mo:["Jan.","Feb.","März","Apr.","Mai","Juni","Juli","Aug.","Sep.","Okt.","Nov.","Dez."],kw:"KW {n}"},
+en:{pk:"<b>24/7 on call</b> for heating failures and water damage · no real number in this demo",nav1:"Services",nav2:"Request",nav3:"Job status",nav4:"Boiler calculator",v_site:"Website",v_o:"Office",
+h_eye:"Heating · plumbing · ventilation",h_h1:"Dripping or cold? <em>Report it online</em> and get a slot.",
+h_p:"Describe the problem, upload a photo and pick a time window. You can see where your job stands at any time.",
+h_cta:"Report a problem",h_cta2:"Track a job",f1:"response time for emergencies",f2:"specialists on the team",f3:"office hours Mon–Fri",c1s:"Technician on the way",c1b:"Arrival around 10:40",c2s:"Heating flow",
+s_eye:"Services",s_h2:"Everything around the house, from one firm.",s_p:"From a dripping tap to a new heat pump. For homeowners, property managers and businesses.",
+svc:[["Heating","Faults, servicing and replacement of oil, gas and heat pumps."],["Plumbing","Pipes, taps, blocked drains, water damage."],["Boilers & hot water","Descale, repair, replace, with an online price guide."],["Ventilation","Service, filter changes, balancing."],["Bathroom renovation","Planning and fitting from one firm, on a fixed schedule."],["Service contract","Yearly service, with reminders and reports sent automatically."]],
+r_eye:"Service request",r_h2:"Report a problem in four steps.",r_p:"Photos help us bring the right parts straight away, so it's often fixed on the first visit.",
+q1:"What is it about?",q2:"How urgent?",q3:"Description & photos",q4:"Time & contact",
+cats:[["Heating","Cold, fault, noises"],["Water & plumbing","Leak, drain, tap"],["Boiler","No hot water, scale"],["Ventilation","Filter, noise, service"],["Renovation & quote","Bathroom, replacement, new build"],["Something else","We'll get back to you"]],
+urg:[["Emergency","Water leaking, heating completely off","e"],["This week","Works, but not properly",""],["Flexible","Service, quote, planning",""]],
+emg_note:"In a real emergency: turn off the main water valve and call the on-call line. There is no real number in this demo.",
+desc:"What happened?",desc_ph:"e.g. heating upstairs stays cold, downstairs is warm. Pressure gauge shows 0.8 bar.",photo:"Add photos (they stay on your device)",
+obj:"Property",objs:["House","Flat","Apartment building","Commercial"],brand:"Appliance / brand (if known)",
+when:"When suits you?",am:"Morning",pm:"Afternoon",am_t:"7–12",pm_t:"13–17",today:"Today",
+name:"Name",phone:"Phone",addr:"Address",plz:"Postcode & town",back:"Back",next:"Continue",send:"Send request",
+sum:"Your request",s_cat:"Topic",s_urg:"Urgency",s_win:"Time window",s_photo:"Photos",none:"–",tip:"You'll get a job number. With it you can check the status without calling.",
+ok_h:"Thank you, your request is in.",ok_p:"Your job number is:",ok_p2:"As soon as the office schedules a technician, the status changes. Try it: switch to \"Office\" at the top and schedule the job.",
+to_office:"Schedule it in the office",to_track:"See the status",
+t_eye:"Job status",t_h2:"Where is my job?",t_p:"Enter the number, see the status. To try it: <b>TW-2417</b> or your own number from the request.",t_go:"Show status",t_nf:"We don't know this number. Try TW-2417.",
+st:["Request received","Scheduled","Technician on the way","Work done","Report & invoice"],st_plan:"{t}, {d} {w}",st_wait:"The office is scheduling your job.",
+demo_step:"Next step (demo)",
+e_eye:"Price guide",e_h2:"What does a new boiler cost?",e_p:"A first estimate in seconds. We make the exact quote after a short visit.",
+e_pers:"People in the household",e_type:"Type of boiler",e_old:"Old boiler",types:[["Electric boiler",0],["Heat pump boiler",1900],["Boiler on the heating",650]],olds:[["Disposal included",380],["No old boiler",0]],
+e_l:"litres",e_range:"Price guide incl. fitting",e_inc:["{l} l boiler sized for {p} people","Fitting, connection and commissioning","{o}"],e_note:"Non-binding estimate, without building work.",e_cta:"Request a quote",
+foot:"a made-up firm for a demo",foot_h:"Mon–Fri 7–12 & 13–17 · on call 24/7",
+o_h1:"Scheduling",o_in:"Inbox",o_week:"Week plan",k1:"Open requests",k2:"Emergencies",k3:"Jobs this week",k4:"Utilisation",
+plan:"Schedule",plan_hint:"Pick a free slot in the week plan",cancel:"Cancel",new:"new",emg:"Emergency",free:"free",planned:"Scheduled: {t}, {d}",
+o_note:"This is how the office works: requests arrive with photos and a preferred time, one click schedules them, and the customer sees the new status straight away, without a phone call.",
+cr_h2:"Talwerk doesn't exist. The workflow does.",
+cr_p1:"Talwerk Haustechnik is a made-up brand. xcode built this demo to show how a trades business can take requests in a structured way, schedule jobs and let customers check the status themselves.",
+cr_p2:"For a real business we connect it to your calendar, your trade software or Bexio, and to a confirmation by text or email.",
+cr_b1:"Start a project",cr_b2:"Back to xcode",wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],mo:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],kw:"Week {n}"}
+};
+var ICONS=['<path d="M12 3c2 3 5 5.5 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.6 1.2 2.5 2 2.5C11 7.5 11 5 12 3z"/>','<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>','<rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 9v6"/>','<circle cx="12" cy="12" r="8"/><path d="M12 12l5-3M12 12l-5-3M12 12v6"/>','<path d="M4 13h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 13V5a2 2 0 0 1 4 0"/>','<path d="M5 4h14v16H5zM9 9l2 2 4-4M9 15h6"/>'];
+var TECH=[{n:"Marco",c:"#1f5fbf"},{n:"Sandra",c:"#1f8a5b"},{n:"Luca",c:"#8a4fbf"}];
+var lang=(new URLSearchParams(location.search).get("lang")||(navigator.language||"de")).slice(0,2)==="en"?"en":"de";
+var L=function(k){return T[lang][k]};
+var fmt=function(s,o){return s.replace(/\{(\w+)\}/g,function(_,k){return o[k]})};
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function day0(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function rnd(seed){var s=seed%2147483647;if(s<=0)s+=2147483646;return function(){s=s*16807%2147483647;return(s-1)/2147483646}}
+function dShort(d){return L("wd")[d.getDay()]+" "+d.getDate()+(lang==="de"?". ":" ")+L("mo")[d.getMonth()]}
+function isoWeek(d){var t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));var dn=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-dn);var y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y)/864e5+1)/7)}
+
+// working days shown in the week plan and in the request form: the next 5 weekdays starting today (or Monday)
+var DAYS=(function(){var out=[],d=day0(new Date());while(out.length<5){if(d.getDay()>0&&d.getDay()<6)out.push(d);d=addDays(d,1)}return out})();
+// week plan: board[tech][day][half] = job or null
+var board=TECH.map(function(){return DAYS.map(function(){return[null,null]})});
+var jobs=[],step=0,f={cat:null,urg:null,desc:"",obj:0,brand:"",photos:[],win:null,name:"",phone:"",addr:"",plz:""},mine=null,planning=null,nextNo=2431;
+(function seed(){
+ var r=rnd(4711),de=[["Heizung kalt OG","Vaduz",1],["Boiler-Service","Schaan",2],["WC läuft nach","Triesen",1],["Lüftungsfilter","Eschen",2],["Offerte Badumbau","Mauren",2],["Druckverlust Heizung","Balzers",1],["Armatur Küche","Ruggell",1],["Jahresservice WP","Gamprin",2]],
+ en=[["Upstairs heating cold","Vaduz",1],["Boiler service","Schaan",2],["Toilet keeps running","Triesen",1],["Ventilation filter","Eschen",2],["Bathroom quote","Mauren",2],["Heating losing pressure","Balzers",1],["Kitchen tap","Ruggell",1],["Yearly heat pump service","Gamprin",2]];
+ for(var i=0;i<8;i++){var j={no:"TW-"+(2410+i),de:de[i][0],en:en[i][0],town:de[i][1],urg:de[i][2],st:1};
+  for(var k=0;k<20;k++){var t=Math.floor(r()*3),d=Math.floor(r()*5),h=Math.floor(r()*2);if(!board[t][d][h]){board[t][d][h]=j;j.slot=[t,d,h];break}}jobs.push(j)}
+ // the demo job TW-2417 is on the way today
+ var demo=jobs[7],isToday=DAYS[0].getTime()===day0(new Date()).getTime();if(demo.slot)board[demo.slot[0]][demo.slot[1]][demo.slot[2]]=null;
+ var bump=board[1][0][0];if(bump){bump.slot=null;bump.st=0}board[1][0][0]=demo;demo.slot=[1,0,0];demo.st=isToday?2:1;
+ // two unscheduled requests in the inbox
+ jobs.push({no:"TW-2428",de:"Wasser unter Spüle",en:"Water under the sink",town:"Schellenberg",urg:0,st:0,photos:1});
+ jobs.push({no:"TW-2429",de:"Thermostat defekt",en:"Faulty thermostat",town:"Planken",urg:1,st:0});
+})();
+function find(no){no=no.trim().toUpperCase();for(var i=0;i<jobs.length;i++)if(jobs[i].no===no)return jobs[i]}
+function slotText(j){var s=j.slot;return fmt(L("st_plan"),{t:TECH[s[0]].n,d:dShort(DAYS[s[1]]),w:s[2]?L("pm_t"):L("am_t")})}
+function jt(j){return j.mine?j.title:j[lang]}
+
+function renderStatic(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-t]").forEach(function(el){el.textContent=L(el.getAttribute("data-t"))});
+ document.querySelectorAll("[data-th]").forEach(function(el){el.innerHTML=L(el.getAttribute("data-th"))});
+ document.querySelectorAll("[data-lang]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-lang")===lang)});
+ $("svcs").innerHTML=L("svc").map(function(s,i){return '<div class="svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[i]+'</svg></span><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>'}).join("");
+ var t=$("eT"),o=$("eO"),tv=t.value,ov=o.value;
+ t.innerHTML=L("types").map(function(x,i){return '<option value="'+i+'">'+x[0]+'</option>'}).join("");t.value=tv||0;
+ o.innerHTML=L("olds").map(function(x,i){return '<option value="'+i+'">'+x[0]+'</option>'}).join("");o.value=ov||0;
+ est();renderPanel();
+ if($("trackOut").innerHTML)lookup();
+}
+
+// ---- request wizard
+function stepsBar(){return '<div class="steps">'+[0,1,2,3].map(function(i){return '<span class="'+(i<=step?"on":"")+'"></span>'}).join("")+'</div>'}
+function canNext(){return step===0?f.cat!==null:step===1?f.urg!==null:step===2?f.desc.trim().length>5:f.win!==null&&f.name.trim().length>1&&f.phone.trim().length>5&&f.addr.trim().length>3}
+function renderPanel(){
+ var p=$("panel"),h="";
+ if(step===4){
+  h='<span class="eyebrow">'+L("r_eye")+'</span><h3 style="margin-top:8px">'+L("ok_h")+'</h3><p style="margin:0;color:var(--ink2)">'+L("ok_p")+'</p><div class="code">'+mine.no+'</div><p style="color:var(--ink2)">'+L("ok_p2")+'</p>'+
+   '<div class="row"><button type="button" class="btn" id="toO">'+L("to_office")+'</button><button type="button" class="btn ghost" id="toT">'+L("to_track")+'</button></div>';
+  p.innerHTML=h;renderSide();
+  $("toO").onclick=function(){setView("o")};
+  $("toT").onclick=function(){$("tc").value=mine.no;lookup();$("status").scrollIntoView()};
+  return;
+ }
+ h=stepsBar()+'<h3>'+L(["q1","q2","q3","q4"][step])+'</h3>';
+ if(step===0)h+='<div class="opts">'+L("cats").map(function(c,i){return '<button type="button" class="opt" data-cat="'+i+'" aria-pressed="'+(f.cat===i)+'"><b>'+c[0]+'</b><small>'+c[1]+'</small></button>'}).join("")+'</div>';
+ if(step===1)h+='<div class="opts">'+L("urg").map(function(c,i){return '<button type="button" class="opt'+(c[2]?" emg":"")+'" data-urg="'+i+'" aria-pressed="'+(f.urg===i)+'"><b>'+c[0]+'</b><small>'+c[1]+'</small></button>'}).join("")+'</div>'+(f.urg===0?'<p style="color:#c62828;font-size:14px;margin:14px 0 0">'+L("emg_note")+'</p>':'');
+ if(step===2)h+='<label>'+L("desc")+'<textarea id="fD" placeholder="'+L("desc_ph")+'">'+esc(f.desc)+'</textarea></label>'+
+  '<div class="g2" style="margin-top:12px"><label>'+L("obj")+'<select id="fO">'+L("objs").map(function(o,i){return '<option value="'+i+'"'+(f.obj===i?" selected":"")+'>'+o+'</option>'}).join("")+'</select></label><label>'+L("brand")+'<input id="fB" value="'+esc(f.brand)+'"></label></div>'+
+  '<label class="drop" for="fF">+ '+L("photo")+'</label><input type="file" id="fF" accept="image/*" multiple hidden><div class="thumbs" id="thumbs">'+f.photos.map(function(u){return '<img src="'+u+'" alt="">'}).join("")+'</div>';
+ if(step===3){
+  var r=rnd(99),now=new Date();
+  h+='<div class="wins">'+DAYS.slice(0,4).map(function(d,di){return [0,1].map(function(hh){var past=di===0&&day0(now).getTime()===d.getTime()&&now.getHours()>=(hh?15:10),busy=r()<.25;
+   return '<button type="button" class="win" data-win="'+di+','+hh+'"'+(past||busy?" disabled":"")+' aria-pressed="'+(f.win&&f.win[0]===di&&f.win[1]===hh)+'">'+(day0(now).getTime()===d.getTime()?L("today"):dShort(d))+'<small>'+(hh?L("pm"):L("am"))+' · '+(hh?L("pm_t"):L("am_t"))+'</small></button>'}).join("")}).join("")+'</div>'+
+  '<div class="g2" style="margin-top:16px"><label>'+L("name")+'<input id="fN" autocomplete="name" value="'+esc(f.name)+'"></label><label>'+L("phone")+'<input id="fP" type="tel" autocomplete="tel" value="'+esc(f.phone)+'"></label><label>'+L("addr")+'<input id="fA" autocomplete="street-address" value="'+esc(f.addr)+'"></label><label>'+L("plz")+'<input id="fZ" value="'+esc(f.plz)+'" placeholder="9490 Vaduz"></label></div>';
+ }
+ h+='<div class="nav2">'+(step?'<button type="button" class="btn ghost" id="bk">'+L("back")+'</button>':'<span></span>')+'<button type="button" class="btn" id="nx"'+(canNext()?"":" disabled")+'>'+(step===3?L("send"):L("next"))+'</button></div>';
+ p.innerHTML=h;renderSide();
+ if($("bk"))$("bk").onclick=function(){step--;renderPanel()};
+ $("nx").onclick=function(){if(step===3)send();else{step++;renderPanel()}};
+ var ff=$("fF");if(ff)ff.onchange=function(){[].slice.call(ff.files,0,6).forEach(function(file){f.photos.push(URL.createObjectURL(file))});renderPanel()};
+}
+$("panel").addEventListener("click",function(e){
+ var b=e.target.closest("[data-cat],[data-urg],[data-win]");if(!b||b.disabled)return;
+ if(b.hasAttribute("data-cat"))f.cat=+b.getAttribute("data-cat");
+ if(b.hasAttribute("data-urg"))f.urg=+b.getAttribute("data-urg");
+ if(b.hasAttribute("data-win"))f.win=b.getAttribute("data-win").split(",").map(Number);
+ renderPanel();
+});
+$("panel").addEventListener("input",function(){
+ var g=function(id){var x=$(id);return x?x.value:null};
+ if(step===2){f.desc=g("fD");f.obj=+g("fO");f.brand=g("fB")}
+ if(step===3){f.name=g("fN");f.phone=g("fP");f.addr=g("fA");f.plz=g("fZ")}
+ $("nx").disabled=!canNext();renderSide();
+});
+function renderSide(){
+ var w=f.win?(f.win[0]===0&&day0(new Date()).getTime()===DAYS[0].getTime()?L("today"):dShort(DAYS[f.win[0]]))+" · "+(f.win[1]?L("pm_t"):L("am_t")):L("none");
+ $("side").innerHTML='<h4>'+L("sum")+'</h4><dl><div><dt>'+L("s_cat")+'</dt><dd>'+(f.cat!==null?L("cats")[f.cat][0]:L("none"))+'</dd></div><div><dt>'+L("s_urg")+'</dt><dd class="'+(f.urg===0?"em":"")+'">'+(f.urg!==null?L("urg")[f.urg][0]:L("none"))+'</dd></div><div><dt>'+L("s_win")+'</dt><dd>'+w+'</dd></div><div><dt>'+L("s_photo")+'</dt><dd>'+(f.photos.length||L("none"))+'</dd></div></dl><p class="tip">'+L("tip")+'</p>';
+}
+function send(){
+ nextNo++;
+ mine={no:"TW-"+nextNo,title:L("cats")[f.cat][0]+(f.desc?": "+f.desc.slice(0,38)+(f.desc.length>38?"…":""):""),town:(f.plz||"").replace(/^\d+\s*/,"")||"–",urg:f.urg,st:0,mine:1,photos:f.photos.length,name:f.name,win:f.win};
+ jobs.push(mine);step=4;renderPanel();
+}
+
+// ---- status lookup
+function lookup(){
+ var j=find($("tc").value||""),o=$("trackOut");
+ if(!j){o.innerHTML='<p style="color:#c62828">'+L("t_nf")+'</p>';return}
+ var labels=L("st");
+ o.innerHTML='<div class="panel"><div class="row" style="justify-content:space-between"><b style="font-size:20px">'+j.no+'</b><span class="badge'+(j.urg===0?" e":"")+'">'+(j.urg===0?L("emg"):esc(j.town))+'</span></div><p style="margin:6px 0 0;color:var(--ink2)">'+esc(jt(j))+'</p><ol class="track">'+
+  labels.map(function(s,i){var sub="";if(i===1)sub=j.slot?slotText(j):(j.st===0?L("st_wait"):"");if(i===2&&j.st===2)sub=TECH[j.slot[0]].n+" · "+(lang==="de"?"Ankunft ca. ":"arriving around ")+"10:40";
+   return '<li class="'+(i<j.st?"on":"")+(i===j.st?" on now":"")+'"><b>'+s+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</li>'}).join("")+'</ol>'+
+  (j.st>0&&j.st<4?'<button type="button" class="btn ghost" id="stepB">'+L("demo_step")+'</button>':'')+'</div>';
+ var sb=$("stepB");if(sb)sb.onclick=function(){j.st++;lookup()};
+}
+$("tGo").onclick=lookup;$("tc").onkeydown=function(e){if(e.key==="Enter")lookup()};
+
+// ---- boiler estimator
+function est(){
+ var p=+$("eP").value,ty=L("types")[+$("eT").value||0],od=L("olds")[+$("eO").value||0],l=p<=2?100:p<=4?200:p<=6?300:400,base={100:2100,200:2900,300:3700,400:4600}[l]+ty[1]+od[1];
+ $("ePv").textContent=p;
+ var lo=Math.round(base*.92/50)*50,hi=Math.round(base*1.12/50)*50,n=function(x){return x.toLocaleString(lang==="de"?"de-CH":"en-GB")};
+ $("eRes").innerHTML='<div><small>'+L("e_range")+'</small><div class="big">CHF '+n(lo)+'–'+n(hi)+'</div><small>'+ty[0]+' · '+l+' '+L("e_l")+'</small></div><ul>'+L("e_inc").map(function(x){return '<li>'+fmt(x,{l:l,p:p,o:od[0]})+'</li>'}).join("")+'</ul><div><small>'+L("e_note")+'</small><div style="margin-top:12px"><a class="btn" href="#anfrage" id="eCta">'+L("e_cta")+'</a></div></div>';
+ $("eCta").onclick=function(){f.cat=2;f.urg=2;step=2;f.desc=f.desc||(lang==="de"?"Offerte für "+ty[0]+", "+p+" Personen":"Quote for "+ty[0].toLowerCase()+", "+p+" people");renderPanel()};
+}
+$("eP").oninput=est;$("eT").onchange=est;$("eO").onchange=est;
+
+// ---- office view
+function renderO(){
+ var open=jobs.filter(function(j){return!j.slot}).sort(function(a,b){return(b.mine||0)-(a.mine||0)}),cnt=0;board.forEach(function(t){t.forEach(function(d){d.forEach(function(x){if(x)cnt++})})});
+ $("wkLabel").textContent=fmt(L("kw"),{n:isoWeek(DAYS[0])})+" · "+dShort(DAYS[0])+" – "+dShort(DAYS[4]);
+ $("kpis").innerHTML=[[L("k1"),open.length],[L("k2"),open.filter(function(j){return j.urg===0}).length],[L("k3"),cnt],[L("k4"),Math.round(cnt/30*100)+"%"]].map(function(k){return '<div class="kpi"><small>'+k[0]+'</small><b>'+k[1]+'</b></div>'}).join("");
+ $("inbox").innerHTML='<h3>'+L("o_in")+'</h3>'+(open.length?open.map(function(j){var i=jobs.indexOf(j);
+  return '<div class="rqc'+(j.mine?" mine":"")+'"><div class="t1"><span>'+j.no+'</span>'+(j.urg===0?'<span class="badge e">'+L("emg")+'</span>':j.mine?'<span class="badge n">'+L("new")+'</span>':'')+'</div><p>'+esc(jt(j))+'<br><small>'+esc(j.town)+(j.photos?' · 📷 '+j.photos:'')+(j.win?' · '+dShort(DAYS[j.win[0]])+' '+(j.win[1]?L("pm_t"):L("am_t")):'')+'</small></p>'+
+   (planning===j?'<p style="font-size:13px;color:var(--or2);margin:0 0 8px">'+L("plan_hint")+'</p><div class="acts"><button type="button" class="alt" data-cancel>'+L("cancel")+'</button></div>':'<div class="acts"><button type="button" data-plan="'+i+'">'+L("plan")+'</button></div>')+'</div>'}).join(""):'<p style="color:var(--muted);font-size:14px;padding:4px">✓</p>');
+ var g='<div class="grid"><div></div>'+DAYS.map(function(d){return '<div class="gh">'+dShort(d)+'</div>'}).join("");
+ TECH.forEach(function(t,ti){g+='<div class="tech"><span class="av" style="background:'+t.c+'">'+t.n[0]+'</span>'+t.n+'</div>';
+  DAYS.forEach(function(d,di){g+='<div class="cell">'+[0,1].map(function(h){var j=board[ti][di][h];
+   if(j)return '<div class="blk job'+(j.urg===0?" e":"")+(j.mine?" mine":"")+'"><b>'+(h?L("pm_t"):L("am_t"))+'</b> '+esc(jt(j)).slice(0,34)+'<br>'+esc(j.town)+'</div>';
+   return planning?'<button type="button" class="blk pick" data-slot="'+ti+','+di+','+h+'">+ '+(h?L("pm_t"):L("am_t"))+'</button>':'<div class="blk">'+(h?L("pm_t"):L("am_t"))+' · '+L("free")+'</div>'}).join("")+'</div>'})});
+ $("week").innerHTML='<h3>'+L("o_week")+'</h3>'+g+'</div>';
+}
+$("office").addEventListener("click",function(e){
+ var b=e.target.closest("[data-plan]");if(b){planning=jobs[+b.getAttribute("data-plan")];renderO();return}
+ if(e.target.closest("[data-cancel]")){planning=null;renderO();return}
+ var s=e.target.closest("[data-slot]");if(s&&planning){var a=s.getAttribute("data-slot").split(",").map(Number);board[a[0]][a[1]][a[2]]=planning;planning.slot=a;planning.st=1;
+  toast(planning.no+" · "+fmt(L("planned"),{t:TECH[a[0]].n,d:dShort(DAYS[a[1]])+" "+(a[2]?L("pm_t"):L("am_t"))}));planning=null;renderO()}
+});
+function toast(s){var t=$("toast");t.textContent=s;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("on")},2600)}
+
+function setView(v){document.body.classList.toggle("v-o",v==="o");document.querySelectorAll("[data-view]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-view")===v)});if(v==="o")renderO();else if($("trackOut").innerHTML)lookup();window.scrollTo(0,0)}
+document.querySelectorAll("[data-view]").forEach(function(b){b.onclick=function(){setView(b.getAttribute("data-view"))}});
+document.querySelectorAll("[data-lang]").forEach(function(b){b.onclick=function(){lang=b.getAttribute("data-lang");renderStatic();if(document.body.classList.contains("v-o"))renderO()}});
+if(/[?&]shot\b/.test(location.search))$("xc").style.display="none";
+renderStatic();
+})();
+</script>
+</body>
+</html>

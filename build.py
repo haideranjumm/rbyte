@@ -288,7 +288,8 @@ def page_home(lang):
     # Concept demos: cards start fanned out and slide into one straight row as the section scrolls in
     wh = WORK_HEAD[lang]
     cards = ""
-    for i, w in enumerate(WORK):
+    home_work = [w for w in WORK if w.get("home")]
+    for i, w in enumerate(home_work):
         t = w[lang]
         cards += (f'<li class="wk" style="--i:{i}"><a class="wk-card" href="{w["href"]}">'
                   f'<span class="wk-media"><img src="{w["poster"]}" alt="" loading="lazy" decoding="async" width="1920" height="1086">'
@@ -298,7 +299,7 @@ def page_home(lang):
     out += f'''
 <section id="work" class="work" data-scroll><div class="wrap">
 <div class="sec-head reveal"><span class="eyebrow">{wh["eyebrow"]}</span><h2>{wh["h2"]}</h2><p class="lead">{wh["lead"]}</p><p class="show-note">{wh["note"]}</p></div>
-<ul class="wk-row{" wk-one" if len(WORK) == 1 else ""}" style="--n:{len(WORK)}">{cards}</ul>
+<ul class="wk-row{" wk-one" if len(home_work) == 1 else ""}" style="--n:{len(home_work)}">{cards}</ul>
 <p class="wk-all reveal"><a class="btn ghost" href="{p["projects"]}">{PROJECTS_PAGE[lang]["eyebrow"]} {ARROW}</a></p>
 </div></section>
 '''

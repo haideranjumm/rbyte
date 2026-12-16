@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Nera · Konzept-Demo von xcode</title>
+<meta name="description" content="Konzept-Demo von xcode: Look-Konfigurator mit Live-Vorschau, Preis und Dauer, plus Terminanfrage, für ein erfundenes Nagelstudio.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#faf6f3">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/work/emberbun/fonts/castoro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/work/emberbun/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Castoro;src:url(/assets/work/emberbun/fonts/castoro.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Castoro;src:url(/assets/work/emberbun/fonts/castoro-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Jost;src:url(/assets/work/emberbun/fonts/jost.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+:root{--bg:#faf6f3;--card:#fff;--ink:#1a1517;--ink2:#5b4f53;--muted:#8f8287;--line:#eadfdd;--berry:#b4485a;--berry2:#963648;--blush:#f3e1e1;--r:16px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Jost,system-ui,sans-serif}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+h1,h2,h3{font-family:Castoro,Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+h2{font-size:clamp(32px,4.6vw,56px)}
+h2 i,h1 i{color:var(--berry)}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--berry);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:13px 22px;font-weight:500;text-decoration:none;transition:background .2s}
+.btn:hover{background:var(--berry2)}
+.btn.berry{background:var(--berry)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--berry);outline-offset:3px}
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:var(--blush);gap:2px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500;color:var(--ink2)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+.top{position:sticky;top:0;z-index:30;background:rgba(250,246,243,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:68px}
+.logo{font-family:Castoro,Georgia,serif;font-size:26px;text-decoration:none;letter-spacing:.14em;text-transform:uppercase}
+.logo i{font-style:normal;color:var(--berry)}
+.top nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.top nav a{text-decoration:none;color:var(--ink2)}
+
+.hero{padding:clamp(40px,6vw,84px) 0 clamp(36px,5vw,64px)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(46px,6.4vw,92px);letter-spacing:-.02em;margin-top:16px}
+.hero p{font-size:clamp(17px,1.6vw,20px);color:var(--ink2);max-width:36ch;margin:20px 0 28px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hand{background:radial-gradient(circle at 50% 40%,#fff 0,var(--blush) 70%);border-radius:28px;aspect-ratio:1/1;display:grid;place-items:center;position:relative;overflow:hidden}
+.hand svg{width:84%;height:84%}
+.hand .lbl{position:absolute;left:18px;bottom:18px;background:#fff;border-radius:12px;padding:9px 14px;font-size:13px;color:var(--ink2);box-shadow:0 12px 30px -16px rgba(0,0,0,.3)}
+.hand .lbl b{display:block;color:var(--ink);font-size:15px;font-weight:600}
+
+section{padding:clamp(56px,8vw,96px) 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.head p{color:var(--ink2);max-width:44ch;margin:0}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.look{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;text-align:left;display:flex;flex-direction:column;gap:8px;transition:transform .2s,border-color .2s}
+.look:hover{transform:translateY(-3px);border-color:var(--berry)}
+.look .pv{background:var(--blush);border-radius:12px;aspect-ratio:4/3;display:grid;place-items:center}
+.look .pv svg{width:80%;height:90%}
+.look b{font-family:Castoro,Georgia,serif;font-weight:400;font-size:20px}
+.look small{color:var(--muted);font-size:13px}
+
+/* builder */
+.bld{background:var(--ink);color:#f3e9e7}
+.bld .head p{color:#c9b8b9}
+.bld h2{color:#fff}
+.bg{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:start}
+.bg>*{min-width:0}
+.stage{background:radial-gradient(circle at 50% 40%,#3a2e31,#1f191b 70%);border-radius:22px;aspect-ratio:1/1;display:grid;place-items:center;position:sticky;top:84px}
+.stage svg{width:82%;height:82%}
+.ctl{display:flex;flex-direction:column;gap:18px}
+.grp h4{margin:0 0 8px;font:600 12px/1 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#c9b8b9}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid rgba(255,255,255,.2);background:transparent;color:#f3e9e7;border-radius:999px;padding:8px 14px;font-size:14px}
+.chips button[aria-pressed="true"]{background:#fff;color:var(--ink);border-color:#fff}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw button{width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,255,255,.2);padding:0}
+.sw button[aria-pressed="true"]{outline:2px solid #fff;outline-offset:3px}
+.price{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.14);padding-top:18px}
+.price b{font-family:Castoro,Georgia,serif;font-weight:400;font-size:40px;color:#fff;display:block;line-height:1}
+.price small{color:#c9b8b9}
+.price ul{margin:6px 0 0;padding:0;list-style:none;font-size:13px;color:#c9b8b9}
+
+/* request */
+.rq{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+.rq>*{min-width:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px)}
+.dsec{margin:0 0 10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.days button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:14px;padding:8px 12px;min-width:64px;text-align:center;font-size:13px;color:var(--ink2)}
+.days button b{display:block;font-size:20px;color:var(--ink);font-weight:500}
+.days button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.days button[aria-pressed="true"] b{color:#fff}
+.days button:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0 20px}
+.slots button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 4px;font-size:14px}
+.slots button[aria-pressed="true"]{background:var(--berry);border-color:var(--berry);color:#fff}
+.nos{color:var(--muted);font-size:14px;grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+input,textarea{border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 12px;font-size:15px;width:100%;color:var(--ink)}
+.ch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 18px}
+.ch button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px;font-size:14px}
+.ch button[aria-pressed="true"]{border-color:var(--berry);box-shadow:inset 0 0 0 1px var(--berry);color:var(--berry2);font-weight:600}
+.phone{background:#e9e1dd;border-radius:28px;padding:16px;position:sticky;top:84px}
+.phone .bar{display:flex;align-items:center;gap:10px;padding:4px 6px 12px;border-bottom:1px solid rgba(0,0,0,.08);font-size:14px}
+.phone .bar i{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal;font-family:Castoro,serif}
+.msgs{padding:14px 4px;min-height:260px;display:flex;flex-direction:column;gap:10px}
+.bub{max-width:88%;background:#fff;border-radius:16px 16px 16px 4px;padding:10px 13px;font-size:14px;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.05)}
+.bub.me{align-self:flex-end;background:#dcf3d6;border-radius:16px 16px 4px 16px}
+.bub.sms.me{background:#d7e6ff}
+.bub.mail.me{background:#fff;border:1px solid var(--line)}
+.bub small{display:block;text-align:right;color:var(--muted);font-size:11px;margin-top:4px}
+.pnote{font-size:12px;color:var(--ink2);text-align:center;margin:6px 0 0}
+
+/* studio view */
+#studio{display:none;padding:26px 0 80px;min-height:80vh}
+body.v-s #site{display:none}
+body.v-s #studio{display:block}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.sh h1{font-size:clamp(30px,4vw,44px)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi small{color:var(--muted);font-size:13px}
+.kpi b{display:block;font-size:26px;font-weight:500}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.sg>*{min-width:0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.box h3{font:600 12px/1 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin:4px 4px 12px}
+.req{display:grid;grid-template-columns:84px 1fr;gap:12px;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px;align-items:center}
+.req.mine{border-color:var(--berry);box-shadow:0 0 0 2px rgba(180,72,90,.15)}
+.req .pv{background:var(--blush);border-radius:10px;aspect-ratio:1;display:grid;place-items:center}
+.req .pv svg{width:90%;height:90%}
+.req b{font-weight:600}
+.req p{margin:2px 0 8px;font-size:13px;color:var(--ink2)}
+.req .acts{display:flex;gap:6px;flex-wrap:wrap}
+.req .acts button{border:0;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;background:var(--ink);color:#fff}
+.req .acts button.alt{background:var(--blush);color:var(--ink)}
+.tagok{font-size:12px;color:#2f7a4f;font-weight:600}
+.ag{list-style:none;margin:0;padding:0}
+.ag li{display:grid;grid-template-columns:64px 1fr auto;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
+.ag li.mine{color:var(--berry2);font-weight:600}
+.ag .dot{width:12px;height:12px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:-1px}
+.snote{color:var(--muted);font-size:14px;margin-top:16px}
+
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;z-index:70;transition:all .3s;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+footer.sf{border-top:1px solid var(--line);padding:26px 0;font-size:14px;color:var(--ink2)}
+footer.sf .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#xc{position:fixed;left:18px;bottom:18px;z-index:40;display:inline-flex;align-items:center;gap:.6em;height:34px;padding:0 14px;font:600 12px/1 Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:#faf6f3;border-radius:999px;background:rgba(26,21,23,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#xc b{color:#eaa6b1;font-weight:600}
+#credit{background:var(--blush);padding:clamp(60px,8vw,100px) 0}
+#credit h2{font-size:clamp(30px,4vw,44px);margin-top:14px}
+#credit p{max-width:60ch;color:var(--ink2)}
+
+@media (max-width:980px){
+ .gal{grid-template-columns:1fr 1fr}
+ .bg,.rq,.sg{grid-template-columns:1fr}
+ .stage,.phone{position:static}
+ .stage{max-width:460px;width:100%;justify-self:center}
+ .kpis{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+ .hero .wrap{grid-template-columns:1fr}
+ .hand{max-width:420px;width:100%;justify-self:center}
+}
+@media (max-width:640px){
+ .top nav{display:none}
+ .top .wrap{gap:10px}
+ .top .seg.v{margin-left:auto}
+ .seg button{padding:6px 9px;font-size:12px}
+ .logo{font-size:21px}
+ .slots{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #xc{left:12px;bottom:12px;height:30px;font-size:10px}
+ #xc .dm{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a id="xc" href="/" title="Zurück zu xcode / Back to xcode"><span aria-hidden="true">←</span> <span><b>xcode</b><span class="dm"> · Demo</span></span></a>
+
+<header class="top"><div class="wrap">
+ <a class="logo" href="#">Ner<i>a</i></a>
+ <nav><a href="#looks" data-t="nav1"></a><a href="#builder" data-t="nav2"></a><a href="#termin" data-t="nav3"></a></nav>
+ <div class="seg v" role="group" aria-label="View"><button type="button" data-view="site" aria-pressed="true" data-t="v_site"></button><button type="button" data-view="s" aria-pressed="false" data-t="v_s"></button></div>
+ <div class="seg" role="group" aria-label="Language"><button type="button" data-lang="de">DE</button><button type="button" data-lang="en">EN</button></div>
+</div></header>
+
+<div id="site">
+<section class="hero"><div class="wrap">
+ <div>
+  <span class="eyebrow" data-t="h_eye"></span>
+  <h1 data-th="h_h1"></h1>
+  <p data-t="h_p"></p>
+  <div class="row"><a class="btn" href="#builder" data-t="h_cta"></a><a class="btn ghost" href="#looks" data-t="h_cta2"></a></div>
+ </div>
+ <div class="hand" aria-hidden="true"><div id="heroHand" style="display:contents"></div><div class="lbl"><span data-t="h_lbl"></span><b id="heroLbl"></b></div></div>
+</div></section>
+
+<section id="looks" style="padding-top:10px"><div class="wrap">
+ <div class="head"><div><span class="eyebrow" data-t="g_eye"></span><h2 data-th="g_h2"></h2></div><p data-t="g_p"></p></div>
+ <div class="gal" id="gal"></div>
+</div></section>
+
+<section id="builder" class="bld"><div class="wrap">
+ <div class="head"><div><span class="eyebrow" style="color:#eaa6b1" data-t="b_eye"></span><h2 data-th="b_h2"></h2></div><p data-t="b_p"></p></div>
+ <div class="bg">
+  <div class="stage" id="stage" aria-label="Preview"></div>
+  <div class="ctl" id="ctl"></div>
+ </div>
+</div></section>
+
+<section id="termin"><div class="wrap">
+ <div class="head"><div><span class="eyebrow" data-t="t_eye"></span><h2 data-th="t_h2"></h2></div><p data-t="t_p"></p></div>
+ <div class="rq">
+  <div class="panel" id="rqp"></div>
+  <div class="phone"><div class="bar"><i>N</i><div><b>Studio Nera</b><br><small id="chName" style="color:var(--muted)"></small></div></div><div class="msgs" id="msgs" aria-live="polite"></div><p class="pnote" data-t="pnote"></p></div>
+ </div>
+</div></section>
+
+<footer class="sf"><div class="wrap"><span>Studio Nera · <span data-t="foot"></span></span><span data-t="foot_h"></span></div></footer>
+</div>
+
+<div id="studio"><div class="wrap">
+ <div class="sh"><h1 data-t="s_h1"></h1></div>
+ <div class="kpis" id="kpis"></div>
+ <div class="sg"><div class="box" id="inbox"></div><div class="box" id="agenda"></div></div>
+ <p class="snote" data-t="s_note"></p>
+</div></div>
+
+<section id="credit"><div class="wrap">
+ <span class="eyebrow" style="color:var(--ink2)">xcode · Konzept-Demo / Concept demo</span>
+ <h2 data-t="cr_h2"></h2>
+ <p data-t="cr_p1"></p>
+ <p data-t="cr_p2"></p>
+ <div class="row" style="margin-top:24px"><a class="btn" href="/#contact" data-t="cr_b1"></a><a class="btn ghost" href="/" data-t="cr_b2"></a></div>
+</div></section>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+var T={
+de:{nav1:"Looks",nav2:"Konfigurator",nav3:"Termin",v_site:"Website",v_s:"Studio",
+h_eye:"Nails & Beauty · Studio",h_h1:"Ihr Look, <i>vorher</i> gesehen.",h_p:"Form, Länge, Farbe und Finish wählen und live sehen, wie es aussieht. Preis und Dauer stehen gleich daneben, die Terminanfrage ist ein Tipp entfernt.",
+h_cta:"Look zusammenstellen",h_cta2:"Inspiration ansehen",h_lbl:"Look der Woche",
+g_eye:"Inspiration",g_h2:"Looks zum <i>Übernehmen</i>.",g_p:"Tippen Sie auf einen Look. Er landet im Konfigurator, und Sie können ihn anpassen.",
+b_eye:"Konfigurator",b_h2:"Bauen Sie <i>Ihren</i> Look.",b_p:"Jede Änderung sehen Sie sofort. Preis und Dauer rechnen mit.",
+g_svc:"Behandlung",g_shape:"Form",g_len:"Länge",g_col:"Farbe",g_fin:"Finish",g_art:"Nail Art",g_rem:"Altes Material entfernen",
+svc:[["Gel-Lack",55,60],["Gel Neumodellage",85,90],["Auffüllen",65,75]],
+shapes:["Oval","Mandel","Eckig","Ballerina"],lens:["Kurz","Mittel","Lang"],fins:["Glanz","Matt","Chrome","French"],arts:["Keine","Linien","Punkte","Glitzer"],rem:["Nein","Ja"],
+from_lbl:"Ihr Look",min:"Min.",to_req:"Termin anfragen",
+t_eye:"Terminanfrage",t_h2:"Anfragen statt <i>anrufen</i>.",t_p:"Tag und Zeit wählen, Kanal aussuchen. Die Nachricht mit Ihrem Look ist schon fertig geschrieben.",
+s_day:"Tag",s_time:"Freie Zeiten für {d} Min.",nos:"An diesem Tag ist nichts mehr frei.",name:"Ihr Name",chan:"Antwort per",chans:["WhatsApp","SMS","E-Mail"],note:"Wunsch (optional)",
+send:"Anfrage senden",sent:"Gesendet ✓",copy:"Text kopieren",copied:"Kopiert",
+msg:"Hallo Studio Nera, ich möchte gern einen Termin anfragen:\n• {svc}, {shape}, {len}\n• Farbe {col}, {fin}{art}\n• {day} um {t} ({dur} Min., ca. CHF {p}){note}\nDanke, {n}",
+reply:"Hallo {n}, danke für die Anfrage! Wir prüfen den Termin und melden uns gleich.",reply2:"Passt! Ihr Termin am {day} um {t} ist bestätigt. Bis bald 💅",
+pnote:"Demo: Es wird nichts gesendet. In echt öffnet sich WhatsApp, SMS oder E-Mail mit diesem Text.",
+foot:"erfundenes Studio für eine Demo",foot_h:"Di–Fr 9–18 · Sa 9–14",
+s_h1:"Studio · Anfragen & Termine",s_in:"Neue Anfragen",s_ag:"Termine {d}",accept:"Bestätigen",other:"Andere Zeit vorschlagen",ok:"Bestätigt",prop:"Vorschlag gesendet",
+k1:"Offene Anfragen",k2:"Termine diese Woche",k3:"Umsatz geplant",k4:"Beliebteste Farbe",
+s_note:"So sieht das Studio die Anfragen: mit Vorschau des gewünschten Looks, Dauer und Preis. Ein Tipp bestätigt den Termin, und die Kundin bekommt die Antwort im gleichen Kanal.",
+cr_h2:"Studio Nera gibt es nicht. Den Konfigurator schon.",
+cr_p1:"Studio Nera ist eine erfundene Marke. xcode hat diese Demo gebaut, um zu zeigen, wie ein Beauty-Studio Anfragen ohne Hin und Her bekommt: Die Kundschaft sieht den Look vorher, kennt Preis und Dauer und fragt mit einem Tipp an.",
+cr_p2:"Für ein echtes Studio verbinden wir das mit Ihrem Kalender und Ihrem WhatsApp-Business-Konto, auf Wunsch mit Anzahlung bei der Buchung.",
+cr_b1:"Projekt anfragen",cr_b2:"Zurück zu xcode",
+looks:["Milky Almond","Cherry Chrome","Soft French","Midnight Dots","Sage Matte","Coral Pop","Lavender Lines","Mocha Glitter"],
+wd:["So","Mo","Di","Mi","Do","Fr","Sa"],mo:["Jan.","Feb.","März","Apr.","Mai","Juni","Juli","Aug.","Sep.","Okt.","Nov.","Dez."]},
+en:{nav1:"Looks",nav2:"Designer",nav3:"Booking",v_site:"Website",v_s:"Studio",
+h_eye:"Nails & beauty · studio",h_h1:"See your look <i>before</i> you book.",h_p:"Pick the shape, length, colour and finish and see it live. Price and time are right next to it, and the booking request is one tap away.",
+h_cta:"Design your look",h_cta2:"Browse ideas",h_lbl:"Look of the week",
+g_eye:"Inspiration",g_h2:"Looks to <i>borrow</i>.",g_p:"Tap a look. It lands in the designer, where you can adjust it.",
+b_eye:"Designer",b_h2:"Build <i>your</i> look.",b_p:"Every change shows straight away. Price and time update as you go.",
+g_svc:"Treatment",g_shape:"Shape",g_len:"Length",g_col:"Colour",g_fin:"Finish",g_art:"Nail art",g_rem:"Remove old product",
+svc:[["Gel polish",55,60],["Gel full set",85,90],["Infill",65,75]],
+shapes:["Oval","Almond","Square","Coffin"],lens:["Short","Medium","Long"],fins:["Gloss","Matte","Chrome","French"],arts:["None","Lines","Dots","Glitter"],rem:["No","Yes"],
+from_lbl:"Your look",min:"min",to_req:"Request a slot",
+t_eye:"Booking request",t_h2:"Request it, don't <i>call</i>.",t_p:"Pick a day and time and choose a channel. The message with your look is already written.",
+s_day:"Day",s_time:"Free times for {d} min",nos:"Nothing free on this day any more.",name:"Your name",chan:"Reply via",chans:["WhatsApp","Text","Email"],note:"Wishes (optional)",
+send:"Send request",sent:"Sent ✓",copy:"Copy text",copied:"Copied",
+msg:"Hi Studio Nera, I'd like to request an appointment:\n• {svc}, {shape}, {len}\n• Colour {col}, {fin}{art}\n• {day} at {t} ({dur} min, about CHF {p}){note}\nThanks, {n}",
+reply:"Hi {n}, thanks for your request! We're checking the slot and will be right back.",reply2:"All set! Your appointment on {day} at {t} is confirmed. See you soon 💅",
+pnote:"Demo: nothing is sent. For real, WhatsApp, text or email opens with this message.",
+foot:"a made-up studio for a demo",foot_h:"Tue–Fri 9–18 · Sat 9–14",
+s_h1:"Studio · requests & appointments",s_in:"New requests",s_ag:"Appointments {d}",accept:"Confirm",other:"Suggest another time",ok:"Confirmed",prop:"Suggestion sent",
+k1:"Open requests",k2:"Appointments this week",k3:"Planned revenue",k4:"Most popular colour",
+s_note:"This is how the studio sees requests: with a preview of the look, the time and the price. One tap confirms the slot, and the client gets the reply in the same channel.",
+cr_h2:"Studio Nera doesn't exist. The designer does.",
+cr_p1:"Studio Nera is a made-up brand. xcode built this demo to show how a beauty studio can get requests without the back and forth: clients see the look first, know the price and time, and request with one tap.",
+cr_p2:"For a real studio we connect it to your calendar and your WhatsApp Business account, with a deposit at booking if you like.",
+cr_b1:"Start a project",cr_b2:"Back to xcode",
+looks:["Milky Almond","Cherry Chrome","Soft French","Midnight Dots","Sage Matte","Coral Pop","Lavender Lines","Mocha Glitter"],
+wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],mo:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]}
+};
+var COLS=[["#ead2c4",{de:"Nude",en:"Nude"}],["#f4efe9",{de:"Milch",en:"Milk"}],["#e7a2a8",{de:"Rosé",en:"Rosé"}],["#f2735f",{de:"Koralle",en:"Coral"}],["#8e1b2c",{de:"Kirsche",en:"Cherry"}],["#6b4a3a",{de:"Mokka",en:"Mocha"}],["#9caf94",{de:"Salbei",en:"Sage"}],["#b9a7d6",{de:"Lavendel",en:"Lavender"}],["#1f2b4d",{de:"Navy",en:"Navy"}],["#1b1b1f",{de:"Schwarz",en:"Black"}]];
+// look = [service, shape, length, colour, finish, art, removal]
+var LOOKS=[[1,1,1,1,0,0,0],[1,1,2,4,2,0,0],[0,0,0,0,3,0,0],[1,2,1,8,0,2,0],[0,0,0,6,1,0,1],[0,2,0,3,0,0,0],[1,3,2,7,0,1,0],[1,1,1,5,0,3,1]];
+var look=LOOKS[0].slice(),uid=0;
+var lang=(new URLSearchParams(location.search).get("lang")||(navigator.language||"de")).slice(0,2)==="en"?"en":"de";
+var L=function(k){return T[lang][k]};
+var fmt=function(s,o){return s.replace(/\{(\w+)\}/g,function(_,k){return o[k]})};
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function hm(h){var m=Math.round(h*60);return Math.floor(m/60)+":"+("0"+m%60).slice(-2)}
+function day0(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function rnd(seed){var s=seed%2147483647;if(s<=0)s+=2147483646;return function(){s=s*16807%2147483647;return(s-1)/2147483646}}
+function dShort(d){return L("wd")[d.getDay()]+" "+d.getDate()+(lang==="de"?". ":" ")+L("mo")[d.getMonth()]}
+
+function cost(l){var s=L("svc")[l[0]],p=s[1],d=s[2];if(l[2]===2){p+=10;d+=10}if(l[4]===2)p+=10;if(l[4]===3){p+=10;d+=15}if(l[5]===1||l[5]===2){p+=15;d+=20}if(l[5]===3){p+=10;d+=10}if(l[6]){p+=15;d+=20}return{p:p,d:Math.ceil(d/15)*15}}
+
+// ---- nail drawing: 5 fingertips with nails, shape/length/colour/finish/art from the look
+function nails(l,small){
+ var id="n"+(++uid),fx=[[52,150,30,1],[104,118,33,1.08],[160,108,34,1.12],[214,124,32,1.06],[262,168,27,.95]],lenF=[.5,.8,1.15][l[2]],col=COLS[l[3]][0],fin=l[4],art=l[5],skin="#e9c2a6";
+ var s='<svg viewBox="0 0 310 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="'+id+'c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="'+col+'"/><stop offset=".6" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="'+col+'"/></linearGradient></defs>';
+ var r=rnd(11);
+ s+='<path d="M20 330 C24 270 40 238 70 232 L250 232 C280 240 296 270 300 330 Z" fill="'+skin+'"/>';
+ fx.forEach(function(f,i){var cx=f[0],y0=f[1]+34,w=f[2]-8,len=(w*.9+12)*lenF*f[3],yt=y0-len,fw=f[2];
+  s+='<rect x="'+(cx-fw/2)+'" y="'+(f[1])+'" width="'+fw+'" height="'+(330-f[1])+'" rx="'+(fw/2)+'" fill="'+skin+'"/><path d="M'+(cx-fw/2+3)+','+(f[1]+70)+' q'+(fw/2-3)+',6 '+(fw-6)+',0" stroke="#d4a487" stroke-width="1.4" fill="none" opacity=".7"/><rect x="'+(cx+fw/2-6)+'" y="'+(f[1]+12)+'" width="4" height="'+(240-f[1])+'" rx="2" fill="#d9ae92" opacity=".5"/>';
+  var p,hw=w/2;
+  if(l[1]===0)p="M"+(cx-hw)+","+y0+" L"+(cx-hw)+","+(yt+hw)+" A"+hw+","+hw+" 0 0 1 "+(cx+hw)+","+(yt+hw)+" L"+(cx+hw)+","+y0;
+  else if(l[1]===1)p="M"+(cx-hw)+","+y0+" C"+(cx-hw)+","+(yt+len*.3)+" "+(cx-w*.12)+","+yt+" "+cx+","+yt+" C"+(cx+w*.12)+","+yt+" "+(cx+hw)+","+(yt+len*.3)+" "+(cx+hw)+","+y0;
+  else if(l[1]===2)p="M"+(cx-hw)+","+y0+" L"+(cx-hw)+","+(yt+4)+" Q"+(cx-hw)+","+yt+" "+(cx-hw+4)+","+yt+" L"+(cx+hw-4)+","+yt+" Q"+(cx+hw)+","+yt+" "+(cx+hw)+","+(yt+4)+" L"+(cx+hw)+","+y0;
+  else p="M"+(cx-hw)+","+y0+" L"+(cx-w*.3)+","+yt+" L"+(cx+w*.3)+","+yt+" L"+(cx+hw)+","+y0;
+  p+=" Q"+cx+","+(y0+9)+" "+(cx-hw)+","+y0+" Z";
+  var cid=id+"k"+i;
+  s+='<clipPath id="'+cid+'"><path d="'+p+'"/></clipPath>';
+  var base=fin===3?"#f1d3cc":fin===2?"url(#"+id+"c)":col;
+  s+='<path d="'+p+'" fill="'+base+'" stroke="rgba(0,0,0,.08)"/><g clip-path="url(#'+cid+')">';
+  if(fin===3)s+='<rect x="'+(cx-hw-2)+'" y="'+(yt-2)+'" width="'+(w+4)+'" height="'+(Math.max(8,len*.28)+2)+'" fill="'+(l[3]===0?"#fff":col)+'"/>';
+  if(art===1)s+='<path d="M'+(cx-hw)+','+(y0-len*.25)+' L'+(cx+hw)+','+(y0-len*.65)+' M'+(cx-hw)+','+(y0-len*.05)+' L'+(cx+hw)+','+(y0-len*.45)+'" stroke="#fff" stroke-width="1.6" opacity=".9"/>';
+  if(art===2)s+='<circle cx="'+cx+'" cy="'+(y0-len*.35)+'" r="3.2" fill="#fff"/><circle cx="'+(cx-hw*.5)+'" cy="'+(y0-len*.62)+'" r="2.2" fill="#fff"/><circle cx="'+(cx+hw*.5)+'" cy="'+(y0-len*.7)+'" r="2.2" fill="#fff"/>';
+  if(art===3)for(var g=0;g<14;g++)s+='<circle cx="'+(cx-hw+r()*w)+'" cy="'+(yt+r()*len)+'" r="'+(.6+r()*1.3)+'" fill="#f3d38a"/>';
+  if(fin===0||fin===3)s+='<ellipse cx="'+(cx-hw*.4)+'" cy="'+(y0-len*.55)+'" rx="'+(hw*.22)+'" ry="'+(len*.28)+'" fill="#fff" opacity=".45"/>';
+  s+='</g>';
+ });
+ return s+'</svg>';
+}
+
+function renderStatic(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-t]").forEach(function(el){el.textContent=L(el.getAttribute("data-t"))});
+ document.querySelectorAll("[data-th]").forEach(function(el){el.innerHTML=L(el.getAttribute("data-th"))});
+ document.querySelectorAll("[data-lang]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-lang")===lang)});
+ $("heroHand").innerHTML=nails(LOOKS[1]);$("heroLbl").textContent=L("looks")[1]+" · CHF "+cost(LOOKS[1]).p;
+ $("gal").innerHTML=LOOKS.map(function(l,i){var c=cost(l);return '<button type="button" class="look" data-look="'+i+'"><span class="pv">'+nails(l)+'</span><b>'+L("looks")[i]+'</b><small>'+L("svc")[l[0]][0]+' · '+COLS[l[3]][1][lang]+' · CHF '+c.p+' · '+c.d+' '+L("min")+'</small></button>'}).join("");
+ renderB();renderReq();
+}
+$("gal").onclick=function(e){var b=e.target.closest("[data-look]");if(!b)return;look=LOOKS[+b.getAttribute("data-look")].slice();renderB();renderReq();$("builder").scrollIntoView()};
+
+function chipRow(key,idx,opts){return '<div class="chips">'+opts.map(function(o,i){return '<button type="button" data-k="'+idx+'" data-v="'+i+'" aria-pressed="'+(look[idx]===i)+'">'+o+'</button>'}).join("")+'</div>'}
+function renderB(){
+ $("stage").innerHTML=nails(look);
+ var c=cost(look),svc=L("svc");
+ $("ctl").innerHTML='<div class="grp"><h4>'+L("g_svc")+'</h4>'+chipRow("svc",0,svc.map(function(s){return s[0]+" · "+s[1]}))+'</div>'+
+  '<div class="grp"><h4>'+L("g_shape")+'</h4>'+chipRow("",1,L("shapes"))+'</div>'+
+  '<div class="grp"><h4>'+L("g_len")+'</h4>'+chipRow("",2,L("lens"))+'</div>'+
+  '<div class="grp"><h4>'+L("g_col")+' · '+COLS[look[3]][1][lang]+'</h4><div class="sw">'+COLS.map(function(c,i){return '<button type="button" data-k="3" data-v="'+i+'" aria-pressed="'+(look[3]===i)+'" style="background:'+c[0]+'" aria-label="'+c[1][lang]+'" title="'+c[1][lang]+'"></button>'}).join("")+'</div></div>'+
+  '<div class="grp"><h4>'+L("g_fin")+'</h4>'+chipRow("",4,L("fins"))+'</div>'+
+  '<div class="grp"><h4>'+L("g_art")+'</h4>'+chipRow("",5,L("arts"))+'</div>'+
+  '<div class="grp"><h4>'+L("g_rem")+'</h4>'+chipRow("",6,L("rem"))+'</div>'+
+  '<div class="price"><div><small>'+L("from_lbl")+'</small><b>CHF '+c.p+'</b><ul><li>'+c.d+' '+L("min")+'</li></ul></div><a class="btn berry" href="#termin">'+L("to_req")+'</a></div>';
+}
+$("ctl").onclick=function(e){var b=e.target.closest("[data-k]");if(!b)return;look[+b.getAttribute("data-k")]=+b.getAttribute("data-v");renderB();renderReq()};
+
+// ---- availability: Tue–Fri 9–18, Sat 9–14, seeded bookings
+var HOURS=[null,null,[9,18],[9,18],[9,18],[9,18],[9,14]];
+var DAYS=(function(){var o=[],d=day0(new Date());for(var i=0;o.length<10;i++){var x=addDays(d,i);if(HOURS[x.getDay()])o.push(x)}return o})();
+var BOOK={};DAYS.forEach(function(d){var r=rnd(d.getTime()/6e4|0),h=HOURS[d.getDay()],t=h[0],b=[];while(t<h[1]-1){if(r()<.55){var len=[1,1.25,1.5][Math.floor(r()*3)];b.push([t,t+len]);t+=len}t+=.5*(1+Math.floor(r()*3))}BOOK[d.getTime()]=b});
+function free(d,dur){var h=HOURS[d.getDay()],b=BOOK[d.getTime()],out=[],now=new Date(),isT=day0(now).getTime()===d.getTime(),nh=now.getHours()+now.getMinutes()/60+1;
+ for(var t=h[0];t+dur/60<=h[1]+1e-9;t+=.5){if(isT&&t<nh)continue;var ok=b.every(function(x){return t+dur/60<=x[0]||t>=x[1]});if(ok)out.push(t)}return out}
+
+var rq={day:null,t:null,n:"",ch:0,note:"",sent:false},reqs=[],accepted=[];
+function msgText(){var c=cost(look),fins=L("fins"),art=look[5]?", "+L("arts")[look[5]]:"";
+ return fmt(L("msg"),{svc:L("svc")[look[0]][0],shape:L("shapes")[look[1]],len:L("lens")[look[2]],col:COLS[look[3]][1][lang],fin:fins[look[4]],art:art,day:rq.day!==null?dShort(DAYS[rq.day]):"…",t:rq.t!==null?hm(rq.t):"…",dur:c.d,p:c.p,note:rq.note.trim()?"\n• "+rq.note.trim():"",n:rq.n.trim()||"…"})}
+function renderReq(){
+ var c=cost(look);
+ if(rq.day===null){for(var i=0;i<DAYS.length;i++)if(free(DAYS[i],c.d).length){rq.day=i;break}}
+ var sl=rq.day!==null?free(DAYS[rq.day],c.d):[];if(sl.indexOf(rq.t)<0)rq.t=null;
+ var keepX=$("dStrip")?$("dStrip").scrollLeft:0;
+ $("rqp").innerHTML='<div class="dsec">'+L("s_day")+'</div><div class="days" id="dStrip">'+DAYS.map(function(d,i){var n=free(d,c.d).length;return '<button type="button" data-day="'+i+'" aria-pressed="'+(rq.day===i)+'"'+(n?"":" disabled")+'>'+L("wd")[d.getDay()]+'<b>'+d.getDate()+'</b>'+L("mo")[d.getMonth()]+'</button>'}).join("")+'</div>'+
+  '<div class="dsec" style="margin-top:16px">'+fmt(L("s_time"),{d:c.d})+'</div><div class="slots">'+(sl.length?sl.map(function(t){return '<button type="button" data-t2="'+t+'" aria-pressed="'+(rq.t===t)+'">'+hm(t)+'</button>'}).join(""):'<span class="nos">'+L("nos")+'</span>')+'</div>'+
+  '<label>'+L("name")+'<input id="rN" autocomplete="given-name" value="'+esc(rq.n)+'"></label>'+
+  '<div class="dsec" style="margin-top:16px">'+L("chan")+'</div><div class="ch" style="margin-top:0">'+L("chans").map(function(x,i){return '<button type="button" data-ch="'+i+'" aria-pressed="'+(rq.ch===i)+'">'+x+'</button>'}).join("")+'</div>'+
+  '<label>'+L("note")+'<input id="rT" value="'+esc(rq.note)+'"></label>'+
+  '<div class="row" style="margin-top:18px"><button type="button" class="btn berry" id="rS"'+(rq.t!==null&&rq.n.trim().length>1&&!rq.sent?"":" disabled")+'>'+(rq.sent?L("sent"):L("send"))+'</button><button type="button" class="btn ghost" id="rC">'+L("copy")+'</button></div>';
+ $("dStrip").scrollLeft=keepX;
+ renderMsgs();
+ $("rS").onclick=sendReq;
+ $("rC").onclick=function(){var b=this;if(navigator.clipboard)navigator.clipboard.writeText(msgText()).then(function(){b.textContent=L("copied")},function(){});else b.textContent=L("copied")};
+}
+function renderMsgs(){
+ var cls=["wa","sms","mail"][rq.ch],now=new Date(),ts=now.getHours()+":"+("0"+now.getMinutes()).slice(-2);
+ $("chName").textContent=L("chans")[rq.ch];
+ var h='<div class="bub me '+cls+'">'+esc(msgText())+'<small>'+ts+(rq.sent?" ✓✓":"")+'</small></div>';
+ if(rq.sent){h+='<div class="bub">'+esc(fmt(L("reply"),{n:rq.n.trim()}))+'<small>'+ts+'</small></div>';var m=reqs.filter(function(x){return x.mine})[0];if(m&&m.st===1)h+='<div class="bub">'+esc(fmt(L("reply2"),{day:dShort(DAYS[m.day]),t:hm(m.t)}))+'<small>'+ts+'</small></div>'}
+ $("msgs").innerHTML=h;
+}
+$("rqp").addEventListener("click",function(e){
+ var b=e.target.closest("[data-day],[data-t2],[data-ch]");if(!b||b.disabled)return;
+ if(b.hasAttribute("data-day")){rq.day=+b.getAttribute("data-day");rq.t=null}
+ if(b.hasAttribute("data-t2"))rq.t=+b.getAttribute("data-t2");
+ if(b.hasAttribute("data-ch"))rq.ch=+b.getAttribute("data-ch");
+ rq.sent=false;renderReq();
+});
+$("rqp").addEventListener("input",function(){rq.n=$("rN").value;rq.note=$("rT").value;rq.sent=false;$("rS").disabled=!(rq.t!==null&&rq.n.trim().length>1);$("rS").textContent=L("send");renderMsgs()});
+function sendReq(){
+ var c=cost(look);reqs=reqs.filter(function(x){return!x.mine||x.st!==0});
+ reqs.unshift({mine:1,name:rq.n.trim(),look:look.slice(),day:rq.day,t:rq.t,ch:rq.ch,p:c.p,d:c.d,st:0});
+ rq.sent=true;renderReq();
+ toast(lang==="de"?"Anfrage im Studio angekommen":"Request arrived at the studio");
+}
+
+// seeded requests for the studio view
+(function(){var names=["Lea","Sara","Nina","Jana"],r=rnd(321);for(var i=0;i<3;i++){var l=LOOKS[[2,5,6][i]],c=cost(l),di=1+i,sl=free(DAYS[di],c.d);reqs.push({name:names[i],look:l,day:di,t:sl[Math.floor(r()*sl.length)]||10,ch:i%3,p:c.p,d:c.d,st:0})}})();
+
+function renderS(){
+ var open=reqs.filter(function(x){return x.st===0}),adi=accepted.length?accepted[accepted.length-1].day:0,d0=DAYS[adi],mineSlots=accepted.filter(function(a){return a.day===adi}).map(function(a){return a.t});
+ var ag=(BOOK[d0.getTime()]||[]).filter(function(b){return mineSlots.indexOf(b[0])<0}).map(function(b,i){return{t:b[0],e:b[1],n:["Elena","Chiara","Laura","Sofia","Anna","Julia"][i%6],c:COLS[(i*3)%COLS.length][0]}});
+ accepted.forEach(function(a){if(a.day===adi)ag.push({t:a.t,e:a.t+a.d/60,n:a.name,c:COLS[a.look[3]][0],mine:a.mine})});ag.sort(function(a,b){return a.t-b.t});
+ var wk=DAYS.slice(0,5).reduce(function(a,d){return a+BOOK[d.getTime()].length},0)+accepted.length,rev=wk*72;
+ $("kpis").innerHTML=[[L("k1"),open.length],[L("k2"),wk],[L("k3"),"CHF "+rev.toLocaleString(lang==="de"?"de-CH":"en-GB")],[L("k4"),COLS[2][1][lang]]].map(function(k){return '<div class="kpi"><small>'+k[0]+'</small><b>'+k[1]+'</b></div>'}).join("");
+ $("inbox").innerHTML='<h3>'+L("s_in")+'</h3>'+reqs.map(function(x,i){var l=x.look;
+  return '<div class="req'+(x.mine?" mine":"")+'"><span class="pv">'+nails(l)+'</span><div><b>'+esc(x.name)+'</b> · <small>'+L("chans")[x.ch]+'</small><p>'+L("svc")[l[0]][0]+', '+L("shapes")[l[1]]+', '+COLS[l[3]][1][lang]+(l[5]?', '+L("arts")[l[5]]:'')+'<br>'+dShort(DAYS[x.day])+' · '+hm(x.t)+' · '+x.d+' '+L("min")+' · CHF '+x.p+'</p>'+
+   (x.st===0?'<div class="acts"><button type="button" data-acc="'+i+'">'+L("accept")+'</button><button type="button" class="alt" data-oth="'+i+'">'+L("other")+'</button></div>':'<span class="tagok">'+(x.st===1?L("ok"):L("prop"))+' ✓</span>')+'</div></div>'}).join("");
+ $("agenda").innerHTML='<h3>'+fmt(L("s_ag"),{d:dShort(d0)})+'</h3><ul class="ag">'+ag.map(function(a){return '<li class="'+(a.mine?"mine":"")+'"><span>'+hm(a.t)+'</span><span><i class="dot" style="background:'+a.c+'"></i>'+esc(a.n)+'</span><span style="color:var(--muted)">'+hm(a.e)+'</span></li>'}).join("")+'</ul>';
+}
+$("studio").addEventListener("click",function(e){
+ var a=e.target.closest("[data-acc]"),o=e.target.closest("[data-oth]");
+ if(a){var x=reqs[+a.getAttribute("data-acc")];x.st=1;accepted.push(x);BOOK[DAYS[x.day].getTime()].push([x.t,x.t+x.d/60]);toast(x.name+" · "+L("ok"));renderS();if(x.mine)renderMsgs()}
+ if(o){reqs[+o.getAttribute("data-oth")].st=2;renderS()}
+});
+function toast(s){var t=$("toast");t.textContent=s;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("on")},2200)}
+
+function setView(v){document.body.classList.toggle("v-s",v==="s");document.querySelectorAll("[data-view]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-view")===v)});if(v==="s")renderS();else renderReq();window.scrollTo(0,0)}
+document.querySelectorAll("[data-view]").forEach(function(b){b.onclick=function(){setView(b.getAttribute("data-view"))}});
+document.querySelectorAll("[data-lang]").forEach(function(b){b.onclick=function(){lang=b.getAttribute("data-lang");renderStatic();if(document.body.classList.contains("v-s"))renderS()}});
+if(/[?&]shot\b/.test(location.search))$("xc").style.display="none";
+renderStatic();
+})();
+</script>
+</body>
+</html>
