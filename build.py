@@ -272,19 +272,19 @@ def page_home(lang):
     out += f'''
 <div class="marquee" role="region" aria-label="{E(h["sv_eyebrow"])}"><div class="mq-track"><ul class="mq-list">{pills}</ul><ul class="mq-list" aria-hidden="true">{pills}</ul></div></div>
 '''
-    rows = ""
+    # Services: four photo cards. While the section scrolls in they move from a fanned stack into place
+    # (a 2x2 grid on phones and tablets, one row on desktop), the same idea as the demo cards further down.
+    tiles = ""
     for i, k in enumerate(SERVICE_ORDER):
-        s = SERVICES[k][lang]
-        tags = "".join(f'<span style="--i:{j}">{E(t.strip())}</span>' for j, t in enumerate(s["tags"].split("·")))
-        rows += (f'<li class="svc-row{" is-open" if i == 0 else ""}"><a class="svc-link" href="{p[k]}">'
-                 f'<span class="svc-num mono">0{i + 1}</span><span class="svc-name">{E(s["name"])}</span><span class="svc-arrow" aria-hidden="true">{ARROW}</span>'
-                 f'<span class="svc-more"><span class="svc-inner"><span class="svc-img">{photo(k, lang, "(max-width: 760px) 90vw, 260px")}</span>'
-                 f'<span class="svc-desc">{E(s["card"])}<span class="svc-go">{u["more"]}</span></span><span class="svc-tags">{tags}</span></span></span></a></li>')
+        s_ = SERVICES[k][lang]
+        name = E(s_["name"]).replace("Webentwicklung", "Web&shy;entwicklung").replace("Automatisierung", "Automati&shy;sierung")
+        tiles += (f'<li style="--i:{i}"><a href="{p[k]}"><span class="st-img">{photo(k, lang, "(max-width: 980px) 46vw, 300px")}</span>'
+                  f'<span class="st-num mono">0{i + 1}</span><span class="st-txt"><b>{name}</b><span class="st-tag">{E(s_["tags"].split("·")[0].strip())}</span>'
+                  f'<span class="st-p">{E(s_["card"])}</span></span><span class="st-go" aria-hidden="true">{ARROW}</span></a></li>')
     out += f'''
 <section id="services" class="svc"><div class="wrap"><div class="svc-panel">
 <div class="svc-head reveal"><span class="eyebrow">{h["sv_eyebrow"]}</span><h2>{h["sv_h2"]}</h2></div>
-<ol class="svc-list">{rows}</ol>
-<ul class="svc-tiles" data-scroll>{"".join(f'<li><a href="{p[k]}"><span class="st-img">{photo(k, lang, "(max-width: 760px) 90vw, 10px")}</span><span class="st-num mono">0{i + 1}</span><span class="st-txt"><b>{E(SERVICES[k][lang]["name"]).replace("Webentwicklung", "Web&shy;entwicklung").replace("Automatisierung", "Automati&shy;sierung")}</b><span>{E(SERVICES[k][lang]["tags"].split("·")[0].strip())}</span></span><span class="st-go" aria-hidden="true">{ARROW}</span></a></li>' for i, k in enumerate(SERVICE_ORDER))}</ul>
+<ul class="svc-tiles" data-scroll>{tiles}</ul>
 </div></div></section>
 <section class="statement" aria-label="{E(h["sv_eyebrow"])}"><div class="wrap"><p class="stmt" data-words>{E(h["sv_lead"])}</p></div></section>
 '''

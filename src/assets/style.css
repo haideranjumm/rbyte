@@ -653,7 +653,7 @@ section.dark+section.dark{margin-top:14px}
 @media (prefers-reduced-motion:reduce){.uc,.pj-media img{transition:none}}
 
 /* ---------- Phones: shorter homepage, swipe rows, jump links and a bottom contact bar ---------- */
-.m-jump,.svc-tiles,.cbar{display:none}
+.m-jump,.cbar{display:none}
 @media (max-width:760px){
   body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
   section{padding:46px 0}
@@ -665,24 +665,6 @@ section.dark+section.dark{margin-top:14px}
   .m-jump a{flex:none;padding:9px 16px;border:1px solid var(--line);border-radius:999px;font-size:.9rem;font-weight:600;text-decoration:none;color:var(--fg);background:var(--surface)}
   /* services: 2x2 tiles instead of the long list */
   .svc-panel{padding:22px 18px}
-  .svc-list{display:none}
-  /* services: four photo cards that start as a fanned stack and deal out into a 2x2 grid while scrolling in (like the demo cards) */
-  .svc-tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;list-style:none;margin:0;padding:0;--k:calc(1 - var(--in,1))}
-  .svc-tiles li{position:relative;z-index:calc(5 - var(--z));
-    transform:translate(calc(var(--k) * var(--dx) * 52%),calc(var(--k) * var(--dy) * 52%)) rotate(calc(var(--k) * var(--r))) scale(calc(1 - var(--k) * .06))}
-  .svc-tiles li:nth-child(1){--dx:1;--dy:1;--r:-9deg;--z:1}
-  .svc-tiles li:nth-child(2){--dx:-1;--dy:1;--r:7deg;--z:2}
-  .svc-tiles li:nth-child(3){--dx:1;--dy:-1;--r:5deg;--z:3}
-  .svc-tiles li:nth-child(4){--dx:-1;--dy:-1;--r:-6deg;--z:4}
-  .svc-tiles a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:1/1.08;padding:14px;border-radius:18px;overflow:hidden;isolation:isolate;color:#f3efe6;text-decoration:none;border:1px solid rgba(243,239,230,.14);box-shadow:0 18px 30px -18px rgba(0,0,0,.8)}
-  .svc-tiles a::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,15,19,.1) 25%,rgba(14,15,19,.9) 88%)}
-  .st-img{position:absolute;inset:0;z-index:-2}
-  .st-img img{display:block;width:100%;height:100% !important;object-fit:cover}
-  .st-num{position:absolute;top:12px;left:14px;font-size:.7rem;color:#9db5ff}
-  .st-txt b{display:block;font-family:var(--display);font-size:1rem;line-height:1.12;-webkit-hyphens:manual;hyphens:manual}
-  .st-txt span{display:block;margin-top:4px;font-size:.74rem;color:rgba(243,239,230,.7)}
-  .st-go{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:rgba(243,239,230,.92);color:#15171c;display:grid;place-items:center}
-  .st-go svg{width:14px;height:14px}
   /* blocks that repeat what is already said elsewhere */
   .statement,.why,#about .stats,.band{display:none}
   #about .about-grid>div>p+p{display:none}
@@ -708,4 +690,43 @@ section.dark+section.dark{margin-top:14px}
   .cbar .cbar-cta{background:var(--signal);color:var(--on-signal)}
   .cbar-off .cbar{transform:translateY(140%);opacity:0;pointer-events:none}
 }
-@media (max-width:760px) and (prefers-reduced-motion:reduce){.cbar{transition:none}.svc-tiles li{transform:none}}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){.cbar{transition:none}}
+
+/* ---------- Services: four photo cards that move from a fanned stack into place while scrolling in ---------- */
+.svc-tiles{list-style:none;margin:0;padding:0;display:grid;gap:clamp(10px,1.4vw,18px);--k:calc(1 - var(--in,1))}
+.svc-tiles li{position:relative}
+.svc-tiles a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:clamp(14px,1.8vw,24px);border-radius:clamp(16px,1.6vw,22px);overflow:hidden;isolation:isolate;color:#f3efe6;text-decoration:none;border:1px solid rgba(243,239,230,.14);box-shadow:0 24px 40px -24px rgba(0,0,0,.85)}
+.svc-tiles a::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,15,19,.08) 20%,rgba(14,15,19,.92) 86%);transition:background .4s}
+.svc-tiles a:hover,.svc-tiles a:focus-visible{color:#fff}
+.st-img{position:absolute;inset:0;z-index:-2}
+.st-img img{display:block;width:100%;height:100% !important;object-fit:cover;transition:transform .9s var(--ease)}
+.svc-tiles a:hover .st-img img{transform:scale(1.05)}
+.st-num{position:absolute;top:clamp(12px,1.4vw,20px);left:clamp(14px,1.8vw,24px);font-size:.72rem;color:#9db5ff}
+.st-txt b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(1rem,1.7vw,1.5rem);line-height:1.1;letter-spacing:-.02em;-webkit-hyphens:manual;hyphens:manual}
+.st-tag{display:block;margin-top:5px;font-size:.76rem;color:rgba(243,239,230,.7)}
+.st-p{display:none}
+.st-go{position:absolute;top:clamp(10px,1.2vw,16px);right:clamp(10px,1.2vw,16px);width:clamp(28px,2.6vw,38px);height:clamp(28px,2.6vw,38px);border-radius:50%;background:rgba(243,239,230,.92);color:#15171c;display:grid;place-items:center;transition:transform .35s var(--ease),background .3s}
+.st-go svg{width:45%;height:45%}
+.svc-tiles a:hover .st-go{transform:rotate(-45deg);background:var(--signal);color:var(--on-signal)}
+/* desktop: one row; cards start fanned out around the middle and slide into line (like the demo cards) */
+@media (min-width:981px){
+  .svc-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .svc-tiles li{--c:calc(1.5 - var(--i));z-index:calc(10 - var(--i));
+    transform:translate(calc(var(--k) * var(--c) * 100%),calc(var(--k) * 70px)) rotate(calc(var(--k) * (var(--c) * -6deg - 4deg)));
+    opacity:calc(.35 + var(--in,1) * .65)}
+  .svc-tiles a{aspect-ratio:3/4}
+  .st-p{display:block;margin-top:10px;font-size:.9rem;line-height:1.5;color:rgba(243,239,230,.78)}
+  .st-tag{display:none}
+}
+/* phones and tablets: a 2x2 grid; the cards start stacked in the middle and deal out to their corners */
+@media (max-width:980px){
+  .svc-tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .svc-tiles li{transform:translate(calc(var(--k) * var(--dx) * 52%),calc(var(--k) * var(--dy) * 52%)) rotate(calc(var(--k) * var(--r))) scale(calc(1 - var(--k) * .06))}
+  .svc-tiles li:nth-child(1){--dx:1;--dy:1;--r:-9deg;z-index:4}
+  .svc-tiles li:nth-child(2){--dx:-1;--dy:1;--r:7deg;z-index:3}
+  .svc-tiles li:nth-child(3){--dx:1;--dy:-1;--r:5deg;z-index:2}
+  .svc-tiles li:nth-child(4){--dx:-1;--dy:-1;--r:-6deg;z-index:1}
+  .svc-tiles a{aspect-ratio:1/1.08}
+}
+@media (min-width:761px) and (max-width:980px){.svc-tiles a{aspect-ratio:4/3}.st-p{display:block;margin-top:6px;font-size:.85rem;color:rgba(243,239,230,.78)}.st-tag{display:none}}
+@media (prefers-reduced-motion:reduce){.svc-tiles li{transform:none !important;opacity:1 !important}.st-img img,.st-go{transition:none}}
