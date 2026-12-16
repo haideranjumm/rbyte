@@ -692,41 +692,62 @@ section.dark+section.dark{margin-top:14px}
 }
 @media (max-width:760px) and (prefers-reduced-motion:reduce){.cbar{transition:none}}
 
-/* ---------- Services: four photo cards that move from a fanned stack into place while scrolling in ---------- */
-.svc-tiles{list-style:none;margin:0;padding:0;display:grid;gap:clamp(10px,1.4vw,18px);--k:calc(1 - var(--in,1))}
-.svc-tiles li{position:relative}
-.svc-tiles a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:clamp(14px,1.8vw,24px);border-radius:clamp(16px,1.6vw,22px);overflow:hidden;isolation:isolate;color:#f3efe6;text-decoration:none;border:1px solid rgba(243,239,230,.14);box-shadow:0 24px 40px -24px rgba(0,0,0,.85)}
-.svc-tiles a::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,15,19,.08) 20%,rgba(14,15,19,.92) 86%);transition:background .4s}
+/* ---------- Services: pinned while you scroll; one photo splits into the four service cards ----------
+   main.js sets on [data-pin]: --s (0 joined -> 1 split apart), --f (0 photo slices -> 1 service cards), --m (wobble, peaks mid-split).
+   Without JS or with reduced motion the defaults show the finished cards. */
+.svc-tiles{list-style:none;margin:0;padding:0;display:grid;gap:calc(clamp(10px,1.4vw,18px) * var(--s,1));--cols:4;--rows:1}
+.svc-tiles li{position:relative;transform:translate(calc(var(--m,0) * var(--wx,0) * 1px),calc(var(--m,0) * var(--wy,0) * 1px)) rotate(calc(var(--m,0) * var(--wr,0) * 1deg))}
+.svc-tiles a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:clamp(14px,1.8vw,24px);border-radius:calc(clamp(16px,1.6vw,22px) * var(--s,1));overflow:hidden;isolation:isolate;color:#f3efe6;text-decoration:none;border:1px solid rgba(243,239,230,calc(.14 * var(--s,1)));box-shadow:0 24px 40px -24px rgba(0,0,0,calc(.85 * var(--s,1)))}
+.svc-tiles a::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,15,19,.08) 20%,rgba(14,15,19,.92) 86%);opacity:var(--f,1)}
 .svc-tiles a:hover,.svc-tiles a:focus-visible{color:#fff}
 .st-img{position:absolute;inset:0;z-index:-2}
 .st-img img{display:block;width:100%;height:100% !important;object-fit:cover;transition:transform .9s var(--ease)}
 .svc-tiles a:hover .st-img img{transform:scale(1.05)}
+/* the shared photo: each card shows its own piece of it, so together they read as one picture */
+.st-hero{position:absolute;inset:0;z-index:0;overflow:hidden;opacity:calc(1 - var(--f,1));pointer-events:none}
+.st-hero img{position:absolute;max-width:none;width:calc(var(--cols) * 100%);height:calc(var(--rows) * 100%) !important;left:calc(var(--col) * -100%);top:calc(var(--row) * -100%);object-fit:cover}
+.st-hero::after{content:"";position:absolute;inset:0;background:rgba(14,15,19,.28)}
+.svc-tiles li:nth-child(1){--col:0;--row:0}.svc-tiles li:nth-child(2){--col:1;--row:0}.svc-tiles li:nth-child(3){--col:2;--row:0}.svc-tiles li:nth-child(4){--col:3;--row:0}
+.st-num,.st-txt,.st-go{opacity:var(--f,1);transform:translateY(calc((1 - var(--f,1)) * 14px))}
 .st-num{position:absolute;top:clamp(12px,1.4vw,20px);left:clamp(14px,1.8vw,24px);font-size:.72rem;color:#9db5ff}
 .st-txt b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(1rem,1.7vw,1.5rem);line-height:1.1;letter-spacing:-.02em;-webkit-hyphens:manual;hyphens:manual}
 .st-tag{display:block;margin-top:5px;font-size:.76rem;color:rgba(243,239,230,.7)}
 .st-p{display:none}
-.st-go{position:absolute;top:clamp(10px,1.2vw,16px);right:clamp(10px,1.2vw,16px);width:clamp(28px,2.6vw,38px);height:clamp(28px,2.6vw,38px);border-radius:50%;background:rgba(243,239,230,.92);color:#15171c;display:grid;place-items:center;transition:transform .35s var(--ease),background .3s}
-.st-go svg{width:45%;height:45%}
-.svc-tiles a:hover .st-go{transform:rotate(-45deg);background:var(--signal);color:var(--on-signal)}
-/* desktop: one row; cards start fanned out around the middle and slide into line (like the demo cards) */
+.st-go{position:absolute;top:clamp(10px,1.2vw,16px);right:clamp(10px,1.2vw,16px);width:clamp(28px,2.6vw,38px);height:clamp(28px,2.6vw,38px);border-radius:50%;background:rgba(243,239,230,.92);color:#15171c;display:grid;place-items:center;transition:background .3s}
+.st-go svg{width:45%;height:45%;transition:transform .35s var(--ease)}
+.svc-tiles a:hover .st-go{background:var(--signal);color:var(--on-signal)}
+.svc-tiles a:hover .st-go svg{transform:rotate(-45deg)}
+.split{position:relative}
+.split-title{position:absolute;inset:0;margin:0;display:grid;place-items:center;text-align:center;padding:0 6%;pointer-events:none;font-family:var(--display);font-weight:700;font-size:clamp(2rem,5.4vw,4.6rem);line-height:1;letter-spacing:-.04em;color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.45);opacity:calc(1 - var(--s,1) * 2.2);transform:scale(calc(1 + var(--s,1) * .08))}
+/* pinned stage: the section holds still while the split plays, then the page moves on */
+.js .svc-pin{height:230vh;padding:0}
+.js .svc-pin .svc-stage{position:sticky;top:72px;height:calc(100vh - 72px);display:flex;align-items:center}
+.svc-stage>.wrap{width:100%}
 @media (min-width:981px){
   .svc-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .svc-tiles li{--c:calc(1.5 - var(--i));z-index:calc(10 - var(--i));
-    transform:translate(calc(var(--k) * var(--c) * 100%),calc(var(--k) * 70px)) rotate(calc(var(--k) * (var(--c) * -6deg - 4deg)));
-    opacity:calc(.35 + var(--in,1) * .65)}
+  .svc-tiles li:nth-child(1){--wy:-22;--wr:-3}.svc-tiles li:nth-child(2){--wy:14;--wr:2}.svc-tiles li:nth-child(3){--wy:-12;--wr:-2}.svc-tiles li:nth-child(4){--wy:20;--wr:3}
   .svc-tiles a{aspect-ratio:3/4}
+  .js .svc-pin .svc-tiles a{aspect-ratio:auto;height:min(50vh,400px)}
   .st-p{display:block;margin-top:10px;font-size:.9rem;line-height:1.5;color:rgba(243,239,230,.78)}
   .st-tag{display:none}
 }
-/* phones and tablets: a 2x2 grid; the cards start stacked in the middle and deal out to their corners */
 @media (max-width:980px){
-  .svc-tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .svc-tiles li{transform:translate(calc(var(--k) * var(--dx) * 52%),calc(var(--k) * var(--dy) * 52%)) rotate(calc(var(--k) * var(--r))) scale(calc(1 - var(--k) * .06))}
-  .svc-tiles li:nth-child(1){--dx:1;--dy:1;--r:-9deg;z-index:4}
-  .svc-tiles li:nth-child(2){--dx:-1;--dy:1;--r:7deg;z-index:3}
-  .svc-tiles li:nth-child(3){--dx:1;--dy:-1;--r:5deg;z-index:2}
-  .svc-tiles li:nth-child(4){--dx:-1;--dy:-1;--r:-6deg;z-index:1}
+  .svc-tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr);--cols:2;--rows:2}
+  .svc-tiles li:nth-child(1){--col:0;--row:0;--wx:-10;--wy:-10;--wr:-3}
+  .svc-tiles li:nth-child(2){--col:1;--row:0;--wx:10;--wy:-10;--wr:3}
+  .svc-tiles li:nth-child(3){--col:0;--row:1;--wx:-10;--wy:10;--wr:2}
+  .svc-tiles li:nth-child(4){--col:1;--row:1;--wx:10;--wy:10;--wr:-2}
   .svc-tiles a{aspect-ratio:1/1.08}
+  .js .svc-pin{height:200vh}
 }
-@media (min-width:761px) and (max-width:980px){.svc-tiles a{aspect-ratio:4/3}.st-p{display:block;margin-top:6px;font-size:.85rem;color:rgba(243,239,230,.78)}.st-tag{display:none}}
-@media (prefers-reduced-motion:reduce){.svc-tiles li{transform:none !important;opacity:1 !important}.st-img img,.st-go{transition:none}}
+@media (min-width:761px) and (max-width:980px){.svc-tiles a{aspect-ratio:4/3}.js .svc-pin .svc-tiles a{aspect-ratio:auto;height:min(27vh,240px)}.st-p{display:block;margin-top:6px;font-size:.85rem;color:rgba(243,239,230,.78)}.st-tag{display:none}}
+@media (max-width:760px){
+  .js .svc-pin .svc-stage{align-items:flex-start;padding-top:14px;height:calc(100vh - 72px)}
+  .js .svc-pin .svc-tiles a{aspect-ratio:auto;height:min(25vh,200px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .svc-pin{height:auto;padding:clamp(20px,3vw,40px) 0 clamp(56px,8vw,112px)}
+  .js .svc-pin .svc-stage{position:static;height:auto;display:block;padding:0}
+  .js .svc-pin .svc-tiles a{height:auto;aspect-ratio:3/4}
+  .st-img img,.st-go svg{transition:none}
+}

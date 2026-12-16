@@ -275,17 +275,18 @@ def page_home(lang):
     # Services: four photo cards. While the section scrolls in they move from a fanned stack into place
     # (a 2x2 grid on phones and tablets, one row on desktop), the same idea as the demo cards further down.
     tiles = ""
+    split_img = re.sub(r'alt="[^"]*"', 'alt=""', photo("band", lang, "100vw"))  # one photo, cut into the four cards
     for i, k in enumerate(SERVICE_ORDER):
         s_ = SERVICES[k][lang]
         name = E(s_["name"]).replace("Webentwicklung", "Web&shy;entwicklung").replace("Automatisierung", "Automati&shy;sierung")
-        tiles += (f'<li style="--i:{i}"><a href="{p[k]}"><span class="st-img">{photo(k, lang, "(max-width: 980px) 46vw, 300px")}</span>'
+        tiles += (f'<li style="--i:{i}"><a href="{p[k]}"><span class="st-img">{photo(k, lang, "(max-width: 980px) 46vw, 300px")}</span><span class="st-hero" aria-hidden="true">{split_img}</span>'
                   f'<span class="st-num mono">0{i + 1}</span><span class="st-txt"><b>{name}</b><span class="st-tag">{E(s_["tags"].split("·")[0].strip())}</span>'
                   f'<span class="st-p">{E(s_["card"])}</span></span><span class="st-go" aria-hidden="true">{ARROW}</span></a></li>')
     out += f'''
-<section id="services" class="svc"><div class="wrap"><div class="svc-panel">
+<section id="services" class="svc svc-pin" data-pin><div class="svc-stage"><div class="wrap"><div class="svc-panel">
 <div class="svc-head reveal"><span class="eyebrow">{h["sv_eyebrow"]}</span><h2>{h["sv_h2"]}</h2></div>
-<ul class="svc-tiles" data-scroll>{tiles}</ul>
-</div></div></section>
+<div class="split"><ul class="svc-tiles">{tiles}</ul><p class="split-title" aria-hidden="true">{ {"de": "Alles aus einer Hand.", "en": "All from one place."}[lang] }</p></div>
+</div></div></div></section>
 <section class="statement" aria-label="{E(h["sv_eyebrow"])}"><div class="wrap"><p class="stmt" data-words>{E(h["sv_lead"])}</p></div></section>
 '''
     # Concept demos: cards start fanned out and slide into one straight row as the section scrolls in

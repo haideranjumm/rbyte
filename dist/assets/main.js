@@ -145,6 +145,29 @@
     }, { passive: true });
   }
 
+  // Pinned services: while the section holds still, one photo splits into the four service cards
+  var pins = d.querySelectorAll('[data-pin]');
+  if (pins.length && !reduceMotion) {
+    var cl = function (v) { return Math.min(1, Math.max(0, v)); };
+    var pinTick = false;
+    var pinUpdate = function () {
+      pinTick = false;
+      var vh = window.innerHeight;
+      pins.forEach(function (el) {
+        var r = el.getBoundingClientRect(), room = r.height - vh;
+        if (room <= 0) return;
+        var p = cl(-r.top / room), s = cl(p / 0.5), f = cl((p - 0.32) / 0.38);
+        el.style.setProperty('--s', s.toFixed(3));
+        el.style.setProperty('--f', f.toFixed(3));
+        el.style.setProperty('--m', Math.sin(Math.PI * s).toFixed(3));
+      });
+    };
+    var pinReq = function () { if (!pinTick) { pinTick = true; window.requestAnimationFrame(pinUpdate); } };
+    window.addEventListener('scroll', pinReq, { passive: true });
+    window.addEventListener('resize', pinReq);
+    pinUpdate();
+  }
+
   // Phones: hide the bottom contact bar while the contact form or the footer is on screen, or the menu is open
   var mbar = d.querySelector('.cbar');
   if (mbar && 'IntersectionObserver' in window) {
