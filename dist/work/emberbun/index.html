@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ember &amp; Bun – scroll story concept · xcode</title>
+<meta name="description" content="Concept demo by xcode: a scroll-driven video story for a fictional smash-burger kitchen. Ember &amp; Bun is not a real business.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#110E09">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/work/emberbun/fonts/castoro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/work/emberbun/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/work/emberbun/start.webp" as="image">
+<script>document.documentElement.className="js"</script>
+<style>
+@font-face{font-family:Castoro;src:url(/assets/work/emberbun/fonts/castoro.woff2) format("woff2");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:Castoro;src:url(/assets/work/emberbun/fonts/castoro-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:block}
+@font-face{font-family:Jost;src:url(/assets/work/emberbun/fonts/jost.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:block}
+:root{--bg:#110E09;--ink:#F6EEDC;--mus:#E3B23C;--dk:#17130F;--u:min(calc(100vw / 1440),calc(100svh / 810))}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{font-family:Castoro,Georgia,serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{display:block}
+:focus-visible{outline:2px solid var(--mus);outline-offset:3px}
+
+/* nav */
+#nav{position:fixed;top:0;left:0;right:0;height:calc(64*var(--u));padding:0 calc(28*var(--u));display:flex;align-items:center;z-index:20}
+.menu{width:calc(30*var(--u));height:calc(20*var(--u));display:flex;flex-direction:column;justify-content:space-between}
+.menu i{display:block;height:2px;border-radius:1px;background:var(--ink)}
+.wm{margin-left:calc(30*var(--u));font-size:calc(25*var(--u));letter-spacing:.01em;line-height:1;white-space:nowrap}
+.logo{position:absolute;left:50%;top:calc(37*var(--u));transform:translate(-50%,-50%);font-size:calc(42.5*var(--u));letter-spacing:.02em;line-height:1;-webkit-text-stroke:.2px currentColor;white-space:nowrap}
+.fw{position:relative;display:inline-block}
+.flame{position:absolute;top:-.36em;width:.32em;height:.42em;fill:var(--mus);-webkit-text-stroke:0}
+.links{margin-left:auto;display:flex;gap:calc(35*var(--u));font:600 calc(13.5*var(--u))/1 Jost,sans-serif;letter-spacing:.14em}
+.order{margin-left:calc(28*var(--u));height:calc(40*var(--u));padding:0 calc(20*var(--u));display:inline-flex;align-items:center;font:600 calc(13*var(--u))/1 Jost,sans-serif;letter-spacing:.14em;border:1.5px solid var(--mus);color:var(--mus);border-radius:999px;white-space:nowrap}
+.search{margin-left:calc(24*var(--u));width:calc(26*var(--u));height:calc(26*var(--u))}
+.search svg{width:100%;height:100%}
+#chat{position:fixed;right:calc(26*var(--u));bottom:calc(50vh - 392*var(--u));width:calc(72*var(--u));height:calc(72*var(--u));border-radius:50%;background:var(--mus);display:grid;place-items:center;z-index:21}
+#chat svg{width:44%;height:44%}
+#xc{position:fixed;left:calc(26*var(--u));bottom:calc(50vh - 392*var(--u) + 21*var(--u));z-index:21;display:inline-flex;align-items:center;gap:.6em;height:calc(32*var(--u));padding:0 calc(14*var(--u));font:600 calc(12*var(--u))/1 Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(246,238,220,.3);border-radius:999px;background:rgba(17,14,9,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#xc b{color:var(--mus);font-weight:600}
+
+/* stage */
+#story{position:relative;height:700svh}
+#stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--bg)}
+#plate{position:absolute;left:0;top:0;opacity:0;visibility:hidden;z-index:1;display:block;max-width:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;z-index:2;display:block}
+.ui{position:absolute;inset:0;pointer-events:none;z-index:3}
+.ui a,.ui button{pointer-events:auto}
+.at{position:absolute;left:calc(50% + (var(--x) - 720) * var(--u));top:calc(50% + (var(--y) - 405) * var(--u))}
+
+/* type */
+.eb{display:block;font:600 calc(17.5*var(--u))/1 Jost,sans-serif;letter-spacing:.16em;color:var(--mus);text-transform:uppercase}
+.h{font-weight:400;font-size:calc(55*var(--u));line-height:1.02;letter-spacing:-.008em;text-transform:uppercase;-webkit-text-stroke:.2px currentColor}
+.p{font-size:calc(25.5*var(--u));line-height:1.36;color:rgba(246,238,220,.86)}
+.btn{display:inline-flex;align-items:center;gap:calc(14*var(--u));height:calc(54*var(--u));padding:0 calc(26*var(--u));font:600 calc(15.5*var(--u))/1 Jost,sans-serif;letter-spacing:.14em;border:1.5px solid var(--mus);border-radius:999px;color:var(--mus);text-transform:uppercase;white-space:nowrap}
+.btn svg{width:calc(22*var(--u));height:calc(12*var(--u));flex:none}
+.btn.fill{background:var(--mus);color:var(--dk)}
+.mob{display:none!important}
+html.js .reveal{opacity:0}
+
+/* section 1 */
+#s1a{--x:74;--y:218}
+#s1a h1{margin-top:calc(26*var(--u));font-size:calc(52.5*var(--u));line-height:1.067}
+#s1a .btn{margin-top:calc(22*var(--u));padding:0 calc(30*var(--u)) 0 calc(29*var(--u));gap:calc(22*var(--u))}
+#s1b{--x:988;--y:255}
+#s1b h2{font-size:calc(52.5*var(--u));line-height:1.067;letter-spacing:.088em}
+#s1b .p{margin-top:calc(20*var(--u));width:calc(380*var(--u))}
+
+/* section 2 */
+#s2t{position:absolute;left:50%;top:calc(50% + (74 - 405) * var(--u));transform:translateX(-50%);text-align:center;white-space:nowrap}
+#s2t .h{margin-top:calc(29*var(--u));letter-spacing:.04em}
+.lab{position:absolute;display:flex;align-items:center;gap:calc(12*var(--u));left:calc(50% + (var(--x) - 720) * var(--u));top:calc(50% + (var(--y) - 405) * var(--u));transform:translateY(-50%);white-space:nowrap}
+.lab i{display:block;height:1.5px;background:var(--ink);width:calc((960 - var(--x)) * var(--u));transform-origin:100% 50%}
+.lab span{font:600 calc(18.5*var(--u))/1 Jost,sans-serif;letter-spacing:.15em}
+.arr{position:absolute;top:calc(50% + 47*var(--u));transform:translateY(-50%);width:calc(20*var(--u));height:calc(40*var(--u))}
+.arr svg{width:100%;height:100%}
+.arr.l{left:calc(28*var(--u))}.arr.r{right:calc(28*var(--u))}
+#dash{position:absolute;z-index:4;left:50%;top:calc(50% + (793 - 405) * var(--u));transform:translateX(-50%);display:flex;gap:calc(16*var(--u))}
+#dash i{display:block;width:calc(44*var(--u));height:2.5px;background:rgba(246,238,220,.85);transition:background .4s}
+#dash i.on{background:var(--mus)}
+
+/* section 3 */
+#s3t{--x:76;--y:84}
+#s3t .h{letter-spacing:.045em}
+#s3t .it{font-style:italic;font-size:calc(31*var(--u));line-height:1.2;margin-top:calc(-4*var(--u))}
+#s3t .btn{margin-top:calc(24*var(--u));height:calc(55*var(--u));padding:0 calc(34*var(--u))}
+#tags{position:absolute;left:0;top:0}
+.tag{position:absolute;display:flex;flex-direction:column;align-items:center;gap:calc(8*var(--u));transform:translate(-50%,-.5em);font:600 calc(17*var(--u))/1 Jost,sans-serif;letter-spacing:.15em}
+.tag span{padding-left:.15em}
+.tag i{display:block;width:1.5px;height:calc(20*var(--u));background:var(--ink)}
+
+/* note after the story */
+#credit{position:relative;z-index:5;padding:calc(120*var(--u)) calc(74*var(--u)) calc(140*var(--u));max-width:calc(1000*var(--u) + 148*var(--u));margin:0 auto}
+#credit .h{margin-top:calc(22*var(--u));font-size:calc(46*var(--u))}
+#credit .p{margin-top:calc(22*var(--u));max-width:calc(760*var(--u))}
+#credit .p+.p{margin-top:calc(12*var(--u));font-size:calc(19*var(--u))}
+#credit .row{margin-top:calc(34*var(--u));display:flex;flex-wrap:wrap;gap:calc(14*var(--u))}
+
+@media (max-width:820px){
+  :root{--u:1px}
+  #nav{height:64px;padding:0 18px}
+  .menu{width:24px;height:16px}
+  .wm,.links,.search{display:none}
+  .logo{left:47%;top:32px;font-size:clamp(19px,5.2vw,26px)}
+  .order{margin-left:auto;height:30px;padding:0 11px;font-size:9.5px;letter-spacing:.12em}
+  .h,#s1a h1,#s1b h2,#s2t .h,#s3t .h,#credit .h{font-size:clamp(29px,6.4vw,50px);line-height:1.06;letter-spacing:normal}
+  .eb{font-size:11px}
+  .p,#credit .p{font-size:clamp(15px,2.3vw,19px);line-height:1.4}
+  .btn,#s1a .btn,#s3t .btn{height:40px;padding:0 18px;font-size:11.5px;gap:10px}
+  .btn svg{width:18px;height:10px}
+  .mob{display:inline-flex!important}
+  #s1a{left:22px;top:84px}
+  #s1a h1{margin-top:14px}
+  #s1a .btn{display:none}
+  #s1b{left:22px;right:22px;top:auto;bottom:70px}
+  #s1b h2{display:none}
+  #s1b .p{margin-top:0;width:auto;max-width:330px}
+  #s1b .btn{margin-top:16px}
+  #s2t{top:84px}
+  #s2t .h{margin-top:14px;font-size:clamp(22px,5.6vw,42px)}
+  .arr{display:none}
+  .lab{gap:7px;left:0;top:0}
+  .lab i{width:30px}
+  .lab span{font-size:10.5px;letter-spacing:.1em}
+  #s3t{left:22px;top:84px}
+  #s3t .it{font-size:19px;margin-top:2px}
+  #s3t .btn{margin-top:14px}
+  .tag{font-size:9.5px;gap:5px}
+  .tag i{height:8px}
+  #dash{top:auto;bottom:22px;gap:10px}
+  #dash i{width:28px}
+  #chat{width:52px;height:52px;right:16px;bottom:16px}
+  #xc{left:16px;bottom:16px;height:28px;padding:0 11px;font-size:9.5px}
+  #xc .dm{display:none}
+  #credit{padding:80px 22px 100px}
+  #credit .p+.p{font-size:14px}
+  #credit .row{gap:10px}
+}
+</style>
+</head>
+<body>
+<nav id="nav" aria-label="Ember &amp; Bun">
+  <button class="menu" type="button" aria-label="Menu"><i></i><i></i><i></i></button>
+  <a class="wm" href="/" data-dead>EMBER <span class="fw">&amp;<svg class="flame" style="left:.05em" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0c1 3 5 5 5 9.5A5 5 0 0 1 1 9.5C1 7 3 6 3 3.5 4.5 5 4.8 6 5 7 6 5 6.5 3 6 0z"/></svg></span> BUN</a>
+  <a class="logo" href="/" data-dead aria-label="Ember &amp; Bun">EMB<span class="fw">E<svg class="flame" style="left:.12em" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0c1 3 5 5 5 9.5A5 5 0 0 1 1 9.5C1 7 3 6 3 3.5 4.5 5 4.8 6 5 7 6 5 6.5 3 6 0z"/></svg></span>R <span class="fw">&amp;<svg class="flame" style="left:.05em" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0c1 3 5 5 5 9.5A5 5 0 0 1 1 9.5C1 7 3 6 3 3.5 4.5 5 4.8 6 5 7 6 5 6.5 3 6 0z"/></svg></span> BUN</a>
+  <div class="links"><a href="/" data-dead>BURGERS</a><a href="/" data-dead>SIDES</a><a href="/" data-dead>DRINKS</a></div>
+  <a class="order" href="/" data-dead>ORDER NOW</a>
+  <button class="search" type="button" aria-label="Search"><svg viewBox="0 0 26 26" fill="none" stroke="#F6EEDC" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l6 6"/></svg></button>
+</nav>
+<button id="chat" type="button" aria-label="Chat"><svg viewBox="0 0 24 24" fill="none" stroke="#17130F" stroke-width="1.9" stroke-linejoin="round"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"/></svg></button>
+<a id="xc" href="/" title="Zurück zu xcode / Back to xcode"><span aria-hidden="true">←</span> <span><b>xcode</b><span class="dm"> · Demo</span></span></a>
+
+<main>
+<section id="story" aria-label="Ember &amp; Bun scroll story">
+<div id="stage">
+  <img id="plate" alt="Six burgers on stone plinths" width="1920" height="1086" decoding="async">
+  <canvas id="cv" aria-hidden="true"></canvas>
+
+  <div class="ui" id="u1">
+    <div class="at" id="s1a">
+      <span class="eb reveal">Section 1 — The burger</span>
+      <h1 class="h reveal">Burgers,<br>stacked one<br>layer at a time.</h1>
+      <a class="btn reveal" href="/" data-dead>Order now <svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 6h20M15 1l5 5-5 5"/></svg></a>
+    </div>
+    <div class="at" id="s1b">
+      <h2 class="h reveal">Smashed<br>to order.</h2>
+      <p class="p reveal">Fresh beef, real ingredients,<br>thoughtfully layered and<br>smash-seared for maximum<br>flavour in every bite.</p>
+      <a class="btn mob" href="/" data-dead>Order now <svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 6h20M15 1l5 5-5 5"/></svg></a>
+    </div>
+  </div>
+
+  <div class="ui" id="u2">
+    <div id="s2t"><span class="eb">Section 2 — The build</span><h2 class="h">Flavour in every layer.</h2></div>
+    <div class="lab" style="--x:874;--y:239"><i></i><span>BRIOCHE</span></div>
+    <div class="lab" style="--x:866;--y:335"><i></i><span>HOUSE SAUCE</span></div>
+    <div class="lab" style="--x:898;--y:531"><i></i><span>DOUBLE SMASH</span></div>
+    <div class="lab" style="--x:866;--y:623"><i></i><span>PICKLES</span></div>
+    <button class="arr l" type="button" aria-label="Previous"><svg viewBox="0 0 26 44" fill="none" stroke="#F6EEDC" stroke-width="2"><path d="M24 2L3 22l21 20"/></svg></button>
+    <button class="arr r" type="button" aria-label="Next"><svg viewBox="0 0 26 44" fill="none" stroke="#F6EEDC" stroke-width="2"><path d="M2 2l21 20L2 42"/></svg></button>
+  </div>
+
+  <div class="ui" id="u3">
+    <div class="at" id="s3t">
+      <h2 class="h">A burger for<br>every craving.</h2>
+      <p class="it">The house menu.</p>
+      <a class="btn fill" href="/" data-dead>See the menu <svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 6h20M15 1l5 5-5 5"/></svg></a>
+    </div>
+    <div id="tags">
+      <div class="tag" style="left:9.93%;top:47.9%"><span>CLASSIC</span><i></i></div>
+      <div class="tag" style="left:26.8%;top:42.1%"><span>BACON</span><i></i></div>
+      <div class="tag" style="left:41.74%;top:49.5%"><span>TRUFFLE</span><i></i></div>
+      <div class="tag" style="left:56.8%;top:32.1%"><span>CHICKEN</span><i></i></div>
+      <div class="tag" style="left:72%;top:50.9%"><span>FIRE</span><i></i></div>
+      <div class="tag" style="left:89.17%;top:39.6%"><span>GARDEN</span><i></i></div>
+    </div>
+  </div>
+
+  <div id="dash" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+</div>
+</section>
+
+<section id="credit">
+  <span class="eb">xcode · Konzept-Demo</span>
+  <h2 class="h">Ember &amp; Bun ist eine erfundene Marke.</h2>
+  <p class="p">Diese Seite zeigt, was xcode im Browser baut: ein Film, der beim Scrollen Bild für Bild vor- und zurückläuft, mit Texten, die genau im richtigen Moment erscheinen. Keine Plugins, kein Baukasten.</p>
+  <p class="p" lang="en">A concept demo by xcode. Ember &amp; Bun is a fictional brand, not a real restaurant.</p>
+  <div class="row">
+    <a class="btn fill" href="/#contact">Projekt anfragen <svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 6h20M15 1l5 5-5 5"/></svg></a>
+    <a class="btn" href="/">Zurück zu xcode</a>
+  </div>
+</section>
+</main>
+
+<script src="/assets/work/emberbun/lib/lenis.min.js"></script>
+<script>
+(function () {
+"use strict";
+var A = "/assets/work/emberbun/";
+var FPS = 25, BG = "#110E09", BG0 = "rgba(17,14,9,0)";
+var CLIPS = {
+  a: { url: A + "clips/a.mp4", frames: [], total: 0, done: false },
+  b: { url: A + "clips/b.mp4", frames: [], total: 0, done: false },
+  c: { url: A + "clips/c.mp4", frames: [], total: 0, done: false }
+};
+var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+var $ = function (s) { return document.querySelector(s); };
+var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+var story = $("#story"), stage = $("#stage"), cv = $("#cv"), ctx = cv.getContext("2d");
+var plate = $("#plate"), tagsBox = $("#tags");
+var s1a = $("#s1a"), s1b = $("#s1b"), s2t = $("#s2t"), s3t = $("#s3t");
+var labs = $$(".lab"), arrows = $$(".arr"), tags = $$(".tag");
+var dashRow = $("#dash"), dashes = $$("#dash i");
+var mc = document.createElement("canvas"), mctx = mc.getContext("2d");
+
+/* links in the demo are decoration */
+$$("[data-dead]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); }); });
+
+/* ---------- maths ---------- */
+function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+function seg(v, a, b) { return clamp((v - a) / (b - a), 0, 1); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function ss(t) { return t * t * (3 - 2 * t); }
+function eio(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+function eoc(t) { return 1 - Math.pow(1 - t, 3); }
+
+/* ---------- layout ---------- */
+var W = 0, H = 0, u = 1, mob = false, dpr = 1, L = 6, P = { x: 0, y: 0, w: 0, h: 0 };
+var PLATE_R = 1086 / 1920;
+function layout() {
+  W = stage.clientWidth; H = stage.clientHeight;
+  mob = innerWidth <= 820;
+  u = mob ? 1 : Math.min(innerWidth / 1440, H / 810);
+  L = mob ? 5.2 : 6;
+  story.style.height = (H + L * H) + "px";
+  dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = mc.width = Math.round(W * dpr); cv.height = mc.height = Math.round(H * dpr);
+  if (mob) {
+    var pw = 1.04 * W, ph = pw * PLATE_R;
+    var top = s3t.offsetTop + s3t.offsetHeight + 24, bot = H - 70;
+    P = { x: (W - pw) / 2, y: top + Math.max(0, (bot - top - ph) / 2), w: pw, h: ph };
+  } else {
+    var w = 1440 * u;
+    P = { x: (W - w) / 2, y: H / 2 - 405 * u, w: w, h: w * PLATE_R };
+  }
+  plate.style.width = P.w + "px"; plate.style.height = P.h + "px";
+  plate.style.transform = "translate(" + P.x + "px," + P.y + "px)";
+  tagsBox.style.cssText = "left:" + P.x + "px;top:" + P.y + "px;width:" + P.w + "px;height:" + P.h + "px";
+  labs.forEach(function (l) { l.style.left = l.style.top = ""; l.firstChild.style.width = ""; l._w = l.lastChild.offsetWidth; });
+  dirty = true;
+}
+
+/* where the 16:9 film sits, k2: 0 = section 1 framing, 1 = section 2 framing */
+function place(k2) {
+  if (mob) {
+    var fw = 2.2 * W, fh = fw * 9 / 16;
+    var cx = lerp(.5 * W, .385 * W, k2), cy = lerp(.5 * H, .53 * H, k2);
+    return { x: cx - .485 * fw, y: cy - fh / 2, w: fw, h: fh };
+  }
+  var w = lerp(1394, 1477, k2) * u;
+  return { x: W / 2 + lerp(4, -16, k2) * u - lerp(.492, .48, k2) * w, y: H / 2 + lerp(-431, -374, k2) * u, w: w, h: w * 9 / 16 };
+}
+
+/* ---------- decoded frames: JPEG blobs per clip, a small cache of bitmaps for drawing ---------- */
+var cache = new Map(), MAXC = 48, ver = 0, dirty = true;
+function bmp(c, i) {
+  var k = c + i, v = cache.get(k);
+  if (v && v !== 1) { cache.delete(k); cache.set(k, v); return v; }
+  return null;
+}
+function want(c, i) {
+  var C = CLIPS[c];
+  if (i < 0 || !C.frames[i]) return;
+  var k = c + i;
+  if (cache.has(k)) return;
+  cache.set(k, 1);
+  createImageBitmap(C.frames[i]).then(function (b) {
+    if (cache.get(k) !== 1) { b.close && b.close(); return; }
+    cache.set(k, b); ver++;
+    while (cache.size > MAXC) {
+      var first = cache.entries().next().value;
+      cache.delete(first[0]);
+      if (first[1] && first[1].close) first[1].close();
+    }
+  }, function () { cache.delete(k); });
+}
+function last(c) { var C = CLIPS[c]; return Math.max(0, (C.total || C.frames.length) - 1); }
+/* the frame to draw for clip c at index i: exact if ready, else the nearest decoded one (never blank) */
+function pick(c, i) {
+  i = clamp(i, 0, last(c));
+  want(c, i);
+  var b = bmp(c, i);
+  if (b) return { b: b, exact: true, i: i };
+  for (var d = 1; d < 20; d++) {
+    want(c, i - d);
+    if ((b = bmp(c, i - d))) return { b: b, exact: false, i: i - d };
+  }
+  for (d = 1; d < 20; d++) { if ((b = bmp(c, i + d))) return { b: b, exact: false, i: i + d }; }
+  return null;
+}
+function prefetch(c, i, dir) {
+  for (var j = 1; j <= 8; j++) want(c, i + dir * j);
+  for (j = 1; j <= 3; j++) want(c, i - dir * j);
+}
+
+/* ---------- decoding: worker with mp4box.js + WebCodecs; <video> seeking as a fallback ---------- */
+function workerMain(lib) {
+  importScripts(lib);
+  onmessage = function (e) {
+    var key = e.data.key, url = e.data.url;
+    fetch(url).then(function (r) { return r.arrayBuffer(); }).then(function (buf) {
+      var file = MP4Box.createFile(), track = null, samples = [];
+      file.onError = function (err) { postMessage({ key: key, error: String(err) }); };
+      file.onReady = function (info) {
+        track = info.videoTracks[0];
+        file.setExtractionOptions(track.id, null, { nbSamples: track.nb_samples });
+        file.start();
+      };
+      file.onSamples = function (id, user, s) { for (var i = 0; i < s.length; i++) samples.push(s[i]); };
+      buf.fileStart = 0;
+      file.appendBuffer(buf);
+      file.flush();
+      if (!track) throw new Error("no video track");
+      var entry = file.getTrackById(track.id).mdia.minf.stbl.stsd.entries[0];
+      var box = entry.avcC || entry.hvcC || entry.vpcC || entry.av1C;
+      var ds = new DataStream(undefined, 0, DataStream.BIG_ENDIAN);
+      box.write(ds);
+      var description = new Uint8Array(ds.buffer, 8);
+      var n = 0, jobs = [];
+      postMessage({ key: key, total: samples.length });
+      var dec = new VideoDecoder({
+        output: function (frame) {
+          var i = n++, oc = new OffscreenCanvas(1600, 900);
+          oc.getContext("2d").drawImage(frame, 0, 0, 1600, 900);
+          frame.close();
+          jobs.push(oc.convertToBlob({ type: "image/jpeg", quality: .9 }).then(function (blob) {
+            postMessage({ key: key, i: i, blob: blob });
+          }));
+        },
+        error: function (err) { postMessage({ key: key, error: String(err) }); }
+      });
+      dec.configure({ codec: track.codec, codedWidth: track.video.width, codedHeight: track.video.height, description: description });
+      samples.forEach(function (s) {
+        dec.decode(new EncodedVideoChunk({ type: s.is_sync ? "key" : "delta", timestamp: 1e6 * s.cts / s.timescale, duration: 1e6 * s.duration / s.timescale, data: s.data }));
+      });
+      return dec.flush().then(function () { return Promise.all(jobs); }).then(function () {
+        dec.close(); postMessage({ key: key, done: true });
+      });
+    }).catch(function (err) { postMessage({ key: key, error: String(err && err.message || err) }); });
+  };
+}
+var worker = null, waiting = {};
+function startWorker() {
+  if (!("VideoDecoder" in window) || !("OffscreenCanvas" in window) || !window.Worker) return null;
+  try {
+    var lib = new URL(A + "lib/mp4box.all.min.js", location.href).href;
+    var src = "(" + workerMain.toString() + ")(" + JSON.stringify(lib) + ")";
+    var w = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })));
+    w.onmessage = function (e) {
+      var d = e.data, C = CLIPS[d.key];
+      if (d.total) C.total = d.total;
+      if (d.blob) { C.frames[d.i] = d.blob; ver++; }
+      if (d.done) { C.done = true; finish(d.key, true); }
+      if (d.error) { finish(d.key, false); }
+    };
+    return w;
+  } catch (e) { return null; }
+}
+function finish(key, ok) { var f = waiting[key]; if (f) { delete waiting[key]; f(ok); } }
+function decodeVideo(key) {
+  var C = CLIPS[key];
+  return new Promise(function (resolve) {
+    var v = document.createElement("video"), c = document.createElement("canvas"), x = c.getContext("2d"), i = 0, n = 0;
+    c.width = 1600; c.height = 900;
+    v.muted = true; v.playsInline = true; v.preload = "auto"; v.crossOrigin = "anonymous";
+    v.addEventListener("error", function () { resolve(false); });
+    v.addEventListener("loadeddata", function () { n = Math.round(v.duration * FPS); C.total = n; next(); });
+    v.addEventListener("seeked", function () {
+      x.drawImage(v, 0, 0, 1600, 900);
+      var idx = i;
+      c.toBlob(function (b) { C.frames[idx] = b; ver++; i++; next(); }, "image/jpeg", .9);
+    });
+    function next() {
+      if (i >= n) { C.done = true; resolve(true); return; }
+      v.currentTime = Math.min(v.duration - .001, (i + .5) / FPS);
+    }
+    v.src = C.url; v.load();
+  });
+}
+function decode(key) {
+  if (worker) {
+    return new Promise(function (res) {
+      waiting[key] = res;
+      worker.postMessage({ key: key, url: new URL(CLIPS[key].url, location.href).href });
+    }).then(function (ok) { return ok ? true : decodeVideo(key); });
+  }
+  return decodeVideo(key);
+}
+
+/* ---------- film timeline ---------- */
+var introStart = 0, introDone = reduce;
+function film(s, now) {
+  if (s <= 0) {
+    if (introDone || !introStart) return { c: "a", t: introDone ? 4.24 : 0, still: !introDone && !introStart };
+    var el = (now - introStart) / 1000;
+    return { c: "a", t: el >= 4.2 ? 4.24 : el, intro: el < 4.3 };
+  }
+  if (s < .30) return { c: "b", t: 2.0 * s / .30 };
+  if (s < .40) return { c: "b", t: 2.0 + 2.2 * eoc(seg(s, .30, .40)) };
+  if (s < .55) return { c: "b", t: 4.2 };
+  if (s < .75) return { c: "c", t: 3.3 * seg(s, .55, .75) };
+  return { c: "c", t: 3.3 };
+}
+
+/* ---------- drawing ---------- */
+var still = new Image(), stillOk = false;
+still.onload = function () { stillOk = true; dirty = true; };
+function blit(g, img, R, alpha, stretch, sy, sh) {
+  var iw = img.width, ih = img.height;
+  if (sh === undefined) { sy = 0; sh = ih; }
+  g.globalAlpha = alpha;
+  g.drawImage(img, 0, sy, iw, sh, R.x, R.y, R.w, R.h);
+  if (stretch && R.y > 0) g.drawImage(img, 0, sy, iw, sh * 2 / 900, R.x, 0, R.w, R.y);
+  g.globalAlpha = 1;
+}
+/* draws clip c at time t into rect R; frame i plus frame i+1 on top by the fraction */
+function drawClip(g, c, t, R, alpha, stretch) {
+  var fi = t * FPS, i0 = Math.floor(fi), fr = fi - i0;
+  var a = pick(c, i0);
+  if (!a) return false;
+  blit(g, a.b, R, alpha, stretch);
+  if (a.exact && fr > .002 && i0 + 1 <= last(c)) {
+    want(c, i0 + 1);
+    var b = bmp(c, i0 + 1);
+    if (b) blit(g, b, R, alpha * fr, stretch);
+  }
+  return true;
+}
+function drawFilm(g, f, R, stretch) {
+  var ok = drawClip(g, f.c, f.t, R, 1, stretch);
+  if (!ok && f.c === "c") ok = drawClip(g, "b", 4.2, R, 1, stretch);
+  if (!ok && f.c !== "a") ok = drawClip(g, "a", 4.24, R, 1, stretch);
+  if (!ok && f.c === "a") ok = drawClip(g, "a", f.t, R, 1, stretch);
+  if (!ok && stillOk) blit(g, still, R, 1, stretch, (still.naturalHeight - still.naturalWidth * 9 / 16) / 2, still.naturalWidth * 9 / 16);
+  /* seam dissolve: hide the small jump between one clip's last frame and the next clip's first */
+  if (ok && f.c === "b" && f.t < .5) drawClip(g, "a", 4.24, R, 1 - ss(f.t / .5), stretch);
+  if (ok && f.c === "c" && f.t < .5) drawClip(g, "b", 4.2, R, 1 - ss(f.t / .5), stretch);
+}
+function feather(R) {
+  var f = Math.max(40, .04 * R.w), bot = R.y + R.h, gr;
+  ctx.fillStyle = BG;
+  if (R.x > 0) ctx.fillRect(0, 0, R.x, H);
+  if (R.x + R.w < W) ctx.fillRect(R.x + R.w, 0, W - R.x - R.w, H);
+  if (bot < H) ctx.fillRect(0, bot, W, H - bot);
+  gr = ctx.createLinearGradient(R.x, 0, R.x + f, 0); gr.addColorStop(0, BG); gr.addColorStop(1, BG0);
+  ctx.fillStyle = gr; ctx.fillRect(R.x, 0, f, bot);
+  gr = ctx.createLinearGradient(R.x + R.w - f, 0, R.x + R.w, 0); gr.addColorStop(0, BG0); gr.addColorStop(1, BG);
+  ctx.fillStyle = gr; ctx.fillRect(R.x + R.w - f, 0, f, bot);
+  gr = ctx.createLinearGradient(0, bot - f, 0, bot); gr.addColorStop(0, BG0); gr.addColorStop(1, BG);
+  ctx.fillStyle = gr; ctx.fillRect(R.x, bot - f, R.w, f);
+}
+
+var lastS = 0, lastKey = "";
+function render(s, now) {
+  var f = film(s, now);
+  var key = s.toFixed(5) + "|" + ver + "|" + W + "x" + H + "|" + (f.intro ? now : f.still);
+  if (key === lastKey && !dirty) return;
+  lastKey = key; dirty = false;
+
+  var R = place(eio(seg(s, .02, .14)));
+  var dir = f.intro ? 1 : (s >= lastS ? 1 : -1);
+  prefetch(f.c, Math.floor(f.t * FPS), dir);
+  lastS = s;
+
+  var land = eio(seg(s, .75, .85));
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (land <= 0) {
+    ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
+    drawFilm(ctx, f, R, true);
+    feather(R);
+  } else {
+    /* the finished burger shrinks onto the TRUFFLE plinth, cut out of its stage with a soft mask */
+    var k = (.151 * P.w) / (.346 * R.w), sc = lerp(1, k, land);
+    var cx = lerp(R.x + .493 * R.w, P.x + .4155 * P.w, land);
+    var cy = lerp(R.y + .53 * R.h, P.y + .808 * P.h - (.833 - .53) * R.h * k, land);
+    var w = R.w * sc, h = R.h * sc, Q = { x: cx - .493 * w, y: cy - .53 * h, w: w, h: h };
+    mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    mctx.globalCompositeOperation = "source-over";
+    mctx.clearRect(0, 0, W, H);
+    drawFilm(mctx, f, Q, false);
+    var m = clamp(land * 3, 0, 1), rr = lerp(3, 1, m);
+    mctx.globalCompositeOperation = "destination-in";
+    mctx.save();
+    mctx.translate(cx, cy); mctx.scale(.2 * w * rr, .36 * h * rr);
+    var g = mctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+    g.addColorStop(0, "#000"); g.addColorStop(.8, "#000"); g.addColorStop(1, "rgba(0,0,0,0)");
+    mctx.fillStyle = g; mctx.fillRect(-60, -60, 120, 120);
+    mctx.restore();
+    mctx.globalCompositeOperation = "source-over";
+    ctx.clearRect(0, 0, W, H);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(mc, 0, 0);
+  }
+  if (mob) mobileLabels(place(1));
+}
+
+/* ---------- UI over the film ---------- */
+function vis(el, o) {
+  o = o < .001 ? 0 : o > .999 ? 1 : o;
+  if (el._o === o) return;
+  el._o = o;
+  el.style.opacity = o;
+  el.style.visibility = o === 0 ? "hidden" : "visible";
+}
+var LPTS = [[.612, .232], [.595, .357], [.617, .598], [.598, .710]];
+function mobileLabels(R) {
+  labs.forEach(function (l, i) {
+    var x = R.x + LPTS[i][0] * R.w + 7, y = R.y + LPTS[i][1] * R.h;
+    x = Math.min(x, W - 10 - l._w - 7 - 18);
+    var room = W - 10 - l._w - 7 - x;
+    l.style.left = x + "px"; l.style.top = y + "px";
+    l.firstChild.style.width = clamp(room, 14, 44) + "px";
+  });
+}
+var lastDash = -1;
+function ui(s) {
+  var o1 = 1 - ss(seg(s, .02, .085)), y1 = -seg(s, 0, .1) * 60 * u;
+  vis(s1a, o1); vis(s1b, o1);
+  s1a.style.translate = s1b.style.translate = "0 " + y1 + "px";
+
+  var o2 = ss(seg(s, .06, .12)) * (1 - ss(seg(s, .60, .72)));
+  var y2 = 26 * u * (1 - eoc(seg(s, .06, .13))) - eio(seg(s, .60, .72)) * .28 * H;
+  vis(s2t, o2); s2t.style.translate = "0 " + y2 + "px";
+
+  var out = 1 - ss(seg(s, .555, .585));
+  labs.forEach(function (l, i) {
+    var a = .36 + .012 * i, t = seg(s, a, a + .04);
+    vis(l, ss(t) * out);
+    l.firstChild.style.transform = "scaleX(" + (.2 + .8 * eoc(t)) + ")";
+  });
+  var oa = ss(seg(s, .10, .14)) * (1 - ss(seg(s, .58, .66)));
+  arrows.forEach(function (a) { vis(a, oa); });
+
+  var d = s < .08 ? 0 : 1;
+  if (d !== lastDash) { dashes.forEach(function (e, i) { e.classList.toggle("on", i === d); }); lastDash = d; }
+  vis(dashRow, 1 - ss(seg(s, .68, .76)));
+
+  var t3 = seg(s, .80, .88);
+  vis(s3t, ss(t3)); s3t.style.translate = "0 " + 30 * u * (1 - eoc(t3)) + "px";
+  tags.forEach(function (tg, i) {
+    var t = seg(s, .83 + .01 * i, .89 + .01 * i);
+    vis(tg, ss(t)); tg.style.translate = "0 " + 10 * (1 - eoc(t)) + "px";
+  });
+  vis(plate, ss(seg(s, .765, .845)));
+}
+
+/* ---------- scrolling ---------- */
+var lenis = null;
+if (!reduce && window.Lenis) {
+  try { lenis = new Lenis({ duration: 1.35, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true }); } catch (e) { lenis = null; }
+}
+function progress() { return clamp((window.scrollY - story.offsetTop) / (L * H), 0, 1); }
+function goTo(s) {
+  var y = story.offsetTop + s * L * H;
+  if (lenis) lenis.scrollTo(y, { duration: 1.2 }); else window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+}
+arrows[0].addEventListener("click", function () { goTo(.30); });
+arrows[1].addEventListener("click", function () { goTo(.40); });
+
+function loop(now) {
+  if (lenis) lenis.raf(now);
+  var s = progress();
+  if (s > 0) introDone = true;
+  render(s, now);
+  ui(s);
+  requestAnimationFrame(loop);
+}
+
+/* ---------- start ---------- */
+layout();
+addEventListener("resize", layout);
+plate.src = A + "plate.webp";
+still.src = A + "start.webp";
+requestAnimationFrame(loop);
+
+var reveals = $$(".reveal");
+function showCopy() {
+  if (reduce || !reveals[0].animate) { reveals.forEach(function (el) { el.style.opacity = 1; }); return; }
+  reveals.forEach(function (el, i) {
+    el.animate([{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }],
+      { duration: 1000, delay: 150 + 80 * i, easing: "cubic-bezier(.2,.7,.2,1)", fill: "forwards" });
+  });
+}
+setTimeout(function () { reveals.forEach(function (el) { el.style.opacity = 1; }); }, 2600);
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { layout(); showCopy(); });
+
+worker = startWorker();
+var aDone = decode("a");
+Promise.race([aDone, new Promise(function (r) { setTimeout(r, 15000); })]).then(function () {
+  if (!introDone) introStart = performance.now();
+  return aDone;
+}).then(function () { return decode("b"); }).then(function () { return decode("c"); });
+})();
+</script>
+</body>
+</html>

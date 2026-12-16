@@ -518,3 +518,21 @@ STATS = {
     "de": [("4", "Leistungen aus einer Hand"), ("1", "fester Ansprechpartner"), ("3", "Länder: FL, CH, AT"), ("2", "Sprachen: Deutsch, Englisch")],
     "en": [("4", "services from one place"), ("1", "single point of contact"), ("3", "countries: FL, CH, AT"), ("2", "languages: German, English")],
 }
+
+# Concept demos (fictional brands) shown in the "Konzepte" row on the homepage
+WORK_HEAD = {
+    "de": {"eyebrow": "Konzepte", "h2": "Websites, die sich bewegen.",
+           "lead": "Konzept-Demos für erfundene Marken: Sie zeigen, was mit Video und Scroll-Animation im Browser möglich ist. Öffnen und durchscrollen.",
+           "note": "Erfundene Marken, keine Kundenprojekte.", "open": "Demo öffnen"},
+    "en": {"eyebrow": "Concepts", "h2": "Websites that move.",
+           "lead": "Concept demos for made-up brands, showing what video and scroll animation can do in the browser. Open one and scroll through.",
+           "note": "Fictional brands, not client projects.", "open": "Open demo"},
+}
+WORK = [
+    {"href": "/work/emberbun/", "name": "Ember & Bun",
+     "poster": "/assets/work/emberbun/start.webp", "video": "/assets/work/emberbun/clips/a.mp4",
+     "de": {"tag": "Konzept · Gastronomie", "t": "Scroll-Story mit Video",
+            "p": "Die Zutaten fallen aufs Brötchen, der Burger öffnet sich beim Scrollen in seine Schichten und landet am Ende in der Auswahl."},
+     "en": {"tag": "Concept · Restaurant", "t": "Video scroll story",
+            "p": "The ingredients drop onto the bun, the burger opens into its layers as you scroll and finally lands in the line-up."}},
+]

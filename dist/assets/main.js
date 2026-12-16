@@ -231,4 +231,19 @@
 
   var y = d.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
+
+  // Concept demo cards: play the preview clip only while the card is on screen (loads nothing until then)
+  var clips = d.querySelectorAll('.wk-media video[data-src]');
+  if (clips.length && 'IntersectionObserver' in window && !reduceMotion) {
+    var vo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) {
+          if (!v.src) { v.src = v.getAttribute('data-src'); v.addEventListener('playing', function () { v.classList.add('on'); }); }
+          var p = v.play(); if (p && p.catch) p.catch(function () {});
+        } else { v.pause(); }
+      });
+    }, { threshold: 0.35 });
+    clips.forEach(function (v) { vo.observe(v); });
+  }
 })();

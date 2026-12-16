@@ -284,6 +284,22 @@ def page_home(lang):
 </div></div></section>
 <section class="statement" aria-label="{E(h["sv_eyebrow"])}"><div class="wrap"><p class="stmt" data-words>{E(h["sv_lead"])}</p></div></section>
 '''
+    # Concept demos: cards start fanned out and slide into one straight row as the section scrolls in
+    wh = WORK_HEAD[lang]
+    cards = ""
+    for i, w in enumerate(WORK):
+        t = w[lang]
+        cards += (f'<li class="wk" style="--i:{i}"><a class="wk-card" href="{w["href"]}">'
+                  f'<span class="wk-media"><img src="{w["poster"]}" alt="" loading="lazy" decoding="async" width="1920" height="1086">'
+                  f'<video muted loop playsinline preload="none" data-src="{w["video"]}" aria-hidden="true"></video></span>'
+                  f'<span class="wk-meta"><span class="wk-tag mono">{E(t["tag"])}</span><b>{E(w["name"])}</b><span class="wk-t">{E(t["t"])}</span>'
+                  f'<span class="wk-p">{E(t["p"])}</span><span class="wk-go">{wh["open"]} {ARROW}</span></span></a></li>')
+    out += f'''
+<section id="work" class="work" data-scroll><div class="wrap">
+<div class="sec-head reveal"><span class="eyebrow">{wh["eyebrow"]}</span><h2>{wh["h2"]}</h2><p class="lead">{wh["lead"]}</p><p class="show-note">{wh["note"]}</p></div>
+<ul class="wk-row{" wk-one" if len(WORK) == 1 else ""}" style="--n:{len(WORK)}">{cards}</ul>
+</div></section>
+'''
     # "In practice": text steps on the left, a sticky stage with one example screen per service on the right.
     # Each step also carries its own copy of the screen, shown on small screens and without JavaScript.
     items, figs = "", ""
@@ -550,6 +566,8 @@ def main():
         shutil.rmtree(DIST)
     os.makedirs(os.path.join(DIST, "assets"))
     shutil.copytree(os.path.join(SRC, "assets"), os.path.join(DIST, "assets"), dirs_exist_ok=True)
+    # Hand-written demo pages (concept work), copied as they are
+    shutil.copytree(os.path.join(SRC, "work"), os.path.join(DIST, "work"), dirs_exist_ok=True)
     # Hosting config (headers, caching) must ship inside dist, which is what gets deployed.
     # Without outputDirectory, so deploying the dist folder on its own still works.
     with open(os.path.join(ROOT, "vercel.json"), encoding="utf-8") as f:
