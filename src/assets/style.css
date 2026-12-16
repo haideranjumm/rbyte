@@ -666,12 +666,23 @@ section.dark+section.dark{margin-top:14px}
   /* services: 2x2 tiles instead of the long list */
   .svc-panel{padding:22px 18px}
   .svc-list{display:none}
-  .svc-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;list-style:none;margin:0;padding:0}
-  .svc-tiles a{display:flex;flex-direction:column;gap:6px;height:100%;padding:16px 14px;border:1px solid rgba(243,239,230,.16);border-radius:16px;color:#f3efe6;text-decoration:none;background:rgba(255,255,255,.03)}
-  .svc-tiles a:active{background:rgba(255,255,255,.08)}
-  .svc-tiles .ico{width:26px;height:26px;color:#9db5ff}
-  .svc-tiles b{font-family:var(--display);font-size:1.05rem;line-height:1.15}
-  .svc-tiles span{font-size:.8rem;color:rgba(243,239,230,.6)}
+  /* services: four photo cards that start as a fanned stack and deal out into a 2x2 grid while scrolling in (like the demo cards) */
+  .svc-tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;list-style:none;margin:0;padding:0;--k:calc(1 - var(--in,1))}
+  .svc-tiles li{position:relative;z-index:calc(5 - var(--z));
+    transform:translate(calc(var(--k) * var(--dx) * 52%),calc(var(--k) * var(--dy) * 52%)) rotate(calc(var(--k) * var(--r))) scale(calc(1 - var(--k) * .06))}
+  .svc-tiles li:nth-child(1){--dx:1;--dy:1;--r:-9deg;--z:1}
+  .svc-tiles li:nth-child(2){--dx:-1;--dy:1;--r:7deg;--z:2}
+  .svc-tiles li:nth-child(3){--dx:1;--dy:-1;--r:5deg;--z:3}
+  .svc-tiles li:nth-child(4){--dx:-1;--dy:-1;--r:-6deg;--z:4}
+  .svc-tiles a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:1/1.08;padding:14px;border-radius:18px;overflow:hidden;isolation:isolate;color:#f3efe6;text-decoration:none;border:1px solid rgba(243,239,230,.14);box-shadow:0 18px 30px -18px rgba(0,0,0,.8)}
+  .svc-tiles a::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,15,19,.1) 25%,rgba(14,15,19,.9) 88%)}
+  .st-img{position:absolute;inset:0;z-index:-2}
+  .st-img img{display:block;width:100%;height:100% !important;object-fit:cover}
+  .st-num{position:absolute;top:12px;left:14px;font-size:.7rem;color:#9db5ff}
+  .st-txt b{display:block;font-family:var(--display);font-size:1rem;line-height:1.12;-webkit-hyphens:manual;hyphens:manual}
+  .st-txt span{display:block;margin-top:4px;font-size:.74rem;color:rgba(243,239,230,.7)}
+  .st-go{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:rgba(243,239,230,.92);color:#15171c;display:grid;place-items:center}
+  .st-go svg{width:14px;height:14px}
   /* blocks that repeat what is already said elsewhere */
   .statement,.why,#about .stats,.band{display:none}
   #about .about-grid>div>p+p{display:none}
@@ -697,4 +708,4 @@ section.dark+section.dark{margin-top:14px}
   .cbar .cbar-cta{background:var(--signal);color:var(--on-signal)}
   .cbar-off .cbar{transform:translateY(140%);opacity:0;pointer-events:none}
 }
-@media (max-width:760px) and (prefers-reduced-motion:reduce){.cbar{transition:none}}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){.cbar{transition:none}.svc-tiles li{transform:none}}

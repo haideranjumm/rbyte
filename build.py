@@ -284,7 +284,7 @@ def page_home(lang):
 <section id="services" class="svc"><div class="wrap"><div class="svc-panel">
 <div class="svc-head reveal"><span class="eyebrow">{h["sv_eyebrow"]}</span><h2>{h["sv_h2"]}</h2></div>
 <ol class="svc-list">{rows}</ol>
-<ul class="svc-tiles">{"".join(f'<li><a href="{p[k]}">{icon(SERVICES[k]["icon"], "ico")}<b>{E(SERVICES[k][lang]["name"])}</b><span>{E(SERVICES[k][lang]["tags"].split("·")[0].strip())}</span></a></li>' for k in SERVICE_ORDER)}</ul>
+<ul class="svc-tiles" data-scroll>{"".join(f'<li><a href="{p[k]}"><span class="st-img">{photo(k, lang, "(max-width: 760px) 90vw, 10px")}</span><span class="st-num mono">0{i + 1}</span><span class="st-txt"><b>{E(SERVICES[k][lang]["name"]).replace("Webentwicklung", "Web&shy;entwicklung").replace("Automatisierung", "Automati&shy;sierung")}</b><span>{E(SERVICES[k][lang]["tags"].split("·")[0].strip())}</span></span><span class="st-go" aria-hidden="true">{ARROW}</span></a></li>' for i, k in enumerate(SERVICE_ORDER))}</ul>
 </div></div></section>
 <section class="statement" aria-label="{E(h["sv_eyebrow"])}"><div class="wrap"><p class="stmt" data-words>{E(h["sv_lead"])}</p></div></section>
 '''
