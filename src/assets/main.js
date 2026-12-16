@@ -145,6 +145,21 @@
     }, { passive: true });
   }
 
+  // Phones: hide the bottom contact bar while the contact form or the footer is on screen, or the menu is open
+  var mbar = d.querySelector('.cbar');
+  if (mbar && 'IntersectionObserver' in window) {
+    var inView = [];
+    var bo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var i = inView.indexOf(e.target);
+        if (e.isIntersecting && i < 0) inView.push(e.target);
+        if (!e.isIntersecting && i > -1) inView.splice(i, 1);
+      });
+      d.body.classList.toggle('cbar-off', inView.length > 0);
+    });
+    d.querySelectorAll('#contact, .site-footer').forEach(function (el) { bo.observe(el); });
+  }
+
   // Stats: numbers count up once when they come into view
   var counts = d.querySelectorAll('[data-count]');
   if (counts.length && 'IntersectionObserver' in window && !reduceMotion) {

@@ -4,6 +4,8 @@ Text in [[double square brackets]] is rendered as a highlighted placeholder."""
 
 BASE = "https://xcode.li"
 EMAIL = "info@xcode.li"
+PHONE = "+41772597140"        # tel: and WhatsApp links
+PHONE_SHOW = "+41 77 259 71 40"
 LASTMOD = "2026-12-16"
 
 PATHS = {
@@ -21,6 +23,8 @@ UI = {
         "skip": "Zum Inhalt springen", "menu": "Menü", "nav_label": "Hauptmenü", "theme": "Dunkles Design",
         "nav": [("services", "Leistungen"), ("projects", "Projekte"), ("process", "Arbeitsweise"), ("about", "Über mich"), ("faq", "FAQ")],
         "cta": "Erstgespräch", "cta_long": "Kostenloses Erstgespräch", "see_services": "Leistungen ansehen",
+        "call": "Anrufen", "wa": "WhatsApp", "phone_lbl": "Telefon", "jump_label": "Springen zu",
+        "jump": [("services", "Leistungen"), ("work", "Demos"), ("process", "Ablauf"), ("faq", "FAQ"), ("contact", "Kontakt")],
         "more": "Mehr erfahren", "home_crumb": "Start", "services_crumb": "Leistungen",
         "foot_tag": "IT, Websites und Software aus dem Rheintal. Persönlich, verständlich, zum Festpreis.",
         "foot_services": "Leistungen", "foot_company": "xcode", "foot_all": "Alle Leistungen", "foot_projects": "Projekte & Demos", "foot_contact": "Kontakt",
@@ -36,6 +40,8 @@ UI = {
         "skip": "Skip to content", "menu": "Menu", "nav_label": "Main menu", "theme": "Dark mode",
         "nav": [("services", "Services"), ("projects", "Projects"), ("process", "How I work"), ("about", "About"), ("faq", "FAQ")],
         "cta": "Free intro call", "cta_long": "Book a free intro call", "see_services": "See services",
+        "call": "Call", "wa": "WhatsApp", "phone_lbl": "Phone", "jump_label": "Jump to",
+        "jump": [("services", "Services"), ("work", "Demos"), ("process", "Process"), ("faq", "FAQ"), ("contact", "Contact")],
         "more": "Learn more", "home_crumb": "Home", "services_crumb": "Services",
         "foot_tag": "IT, websites and software from the Rhine valley. Personal, clear, fixed price.",
         "foot_services": "Services", "foot_company": "xcode", "foot_all": "All services", "foot_projects": "Projects & demos", "foot_contact": "Contact",
@@ -259,8 +265,8 @@ SERVICE_ORDER = ["it", "web", "app", "auto"]
 HOME = {
     "de": {
         "title": "xcode | IT-Support, Websites & Software in Liechtenstein",
-        "desc": "Freelance IT aus Eschen, Liechtenstein: IT-Support, Webentwicklung, Apps und Automatisierung für Unternehmen im Rheintal. Festpreis, Deutsch und Englisch.",
-        "eyebrow": "Freelance IT · Eschen, Liechtenstein",
+        "desc": "Freelance IT aus Liechtenstein: IT-Support, Webentwicklung, Apps und Automatisierung für Unternehmen im Rheintal. Festpreis, Deutsch und Englisch.",
+        "eyebrow": "Freelance IT · Liechtenstein",
         "h1": "IT, Websites und Software <em>aus dem Rheintal.</em>",
         "lead": "xcode ist Ihr persönlicher IT-Partner in Liechtenstein: von der Büro-IT über die neue Website bis zur Software nach Mass. Ein Ansprechpartner, klare Preise, Website und Dokumentation in Deutsch und Englisch.",
         "chips": ["Festpreis statt Stundenzähler", "Ein Ansprechpartner", "Datenschutz von Anfang an"],
@@ -312,7 +318,7 @@ HOME = {
             "Ich bin Informatiker mit einem Bachelor in Computer Science und studiere aktuell Information Systems an der Universität Liechtenstein. Im Berufsalltag arbeite ich in der Kundenbetreuung und weiss, wie wichtig verständliche Antworten und verlässliche Technik sind.",
             "Mit xcode baue ich genau das für Unternehmen in der Region auf: IT, die einfach funktioniert, und digitale Lösungen, die zum Betrieb passen.",
         ],
-        "facts": [("Standort", "Eschen, Liechtenstein"), ("Region", "FL · Ostschweiz · Vorarlberg"), ("Sprachen", "Englisch, Deutsch, Urdu, Punjabi"), ("Fokus", "IT-Support, Web, Software")],
+        "facts": [("Standort", "Liechtenstein"), ("Region", "FL · Ostschweiz · Vorarlberg"), ("Sprachen", "Englisch, Deutsch, Urdu, Punjabi"), ("Fokus", "IT-Support, Web, Software")],
         "faq_eyebrow": "FAQ", "faq_h2": "Häufige Fragen",
         "faq": [
             ("Was kostet eine Website oder IT-Betreuung?", "Das hängt vom Umfang ab. Nach einem kostenlosen Erstgespräch erhalten Sie ein Angebot zum Festpreis. IT-Support gibt es als planbaren Monatsbetrag oder nach Aufwand."),
@@ -323,17 +329,17 @@ HOME = {
         ],
         "ct_eyebrow": "Kontakt", "ct_h2": "Erzählen Sie mir, was Sie vorhaben.",
         "ct_lead": "Kostenloses Erstgespräch, unverbindlich, vor Ort im Rheintal oder per Video. Ich melde mich in der Regel am nächsten Werktag.",
-        "ct_rows": [("E-Mail", "mail"), ("Standort", "Eschen, Liechtenstein"), ("Sprachen", "Deutsch · English")],
+        "ct_rows": [("E-Mail", "mail"), ("Telefon", "phone"), ("Standort", "Liechtenstein"), ("Sprachen", "Deutsch · English")],
         "f_name": "Name", "f_company": "Unternehmen (optional)", "f_email": "E-Mail", "f_topic": "Worum geht es?",
         "f_topics": ["IT-Support", "Website", "App / Software", "Automatisierung", "Etwas anderes"],
         "f_msg": "Ihre Nachricht", "f_send": "Nachricht vorbereiten",
         "f_note": "Beim Absenden öffnet sich Ihr E-Mail-Programm mit der vorbereiteten Nachricht. Es werden keine Daten auf dieser Website gespeichert.",
-        "biz_desc": "xcode ist ein Freelance-IT-Unternehmen in Eschen, Liechtenstein: IT-Support, Webentwicklung, App- und Softwareentwicklung sowie Automatisierung für Unternehmen im Rheintal.",
+        "biz_desc": "xcode ist ein Freelance-IT-Unternehmen in Liechtenstein: IT-Support, Webentwicklung, App- und Softwareentwicklung sowie Automatisierung für Unternehmen im Rheintal.",
     },
     "en": {
         "title": "xcode | IT Support, Websites & Software in Liechtenstein",
-        "desc": "Freelance IT from Eschen, Liechtenstein: IT support, web development, apps and automation for Rhine valley businesses. Fixed price, German and English.",
-        "eyebrow": "Freelance IT · Eschen, Liechtenstein",
+        "desc": "Freelance IT from Liechtenstein: IT support, web development, apps and automation for Rhine valley businesses. Fixed price, German and English.",
+        "eyebrow": "Freelance IT · Liechtenstein",
         "h1": "IT, websites and software <em>from the Rhine valley.</em>",
         "lead": "xcode is your personal IT partner in Liechtenstein: from office IT and a new website to custom software. One point of contact, clear prices, website and documentation in German and English.",
         "chips": ["Fixed price, no ticking clock", "One point of contact", "Privacy by design"],
@@ -385,7 +391,7 @@ HOME = {
             "I'm a computer scientist with a Bachelor's degree in Computer Science, currently studying Information Systems at the University of Liechtenstein. In my day job I work in customer support, so I know how much clear answers and reliable technology matter.",
             "With xcode I build exactly that for businesses in the region: IT that simply works, and digital solutions that fit the way you operate.",
         ],
-        "facts": [("Based in", "Eschen, Liechtenstein"), ("Region", "FL · Eastern Switzerland · Vorarlberg"), ("Languages", "English, German, Urdu, Punjabi"), ("Focus", "IT support, web, software")],
+        "facts": [("Based in", "Liechtenstein"), ("Region", "FL · Eastern Switzerland · Vorarlberg"), ("Languages", "English, German, Urdu, Punjabi"), ("Focus", "IT support, web, software")],
         "faq_eyebrow": "FAQ", "faq_h2": "Frequently asked questions",
         "faq": [
             ("What does a website or IT support cost?", "It depends on the scope. After a free intro call you receive a fixed-price quote. IT support is available as a predictable monthly fee or by time spent."),
@@ -396,19 +402,19 @@ HOME = {
         ],
         "ct_eyebrow": "Contact", "ct_h2": "Tell me what you have in mind.",
         "ct_lead": "Free intro call, no obligation, on site in the Rhine valley or by video. I usually reply on the next working day.",
-        "ct_rows": [("Email", "mail"), ("Location", "Eschen, Liechtenstein"), ("Languages", "English · Deutsch")],
+        "ct_rows": [("Email", "mail"), ("Phone", "phone"), ("Location", "Liechtenstein"), ("Languages", "English · Deutsch")],
         "f_name": "Name", "f_company": "Company (optional)", "f_email": "Email", "f_topic": "What is it about?",
         "f_topics": ["IT support", "Website", "App / software", "Automation", "Something else"],
         "f_msg": "Your message", "f_send": "Prepare message",
         "f_note": "On sending, your email program opens with the prepared message. No data is stored on this website.",
-        "biz_desc": "xcode is a freelance IT business in Eschen, Liechtenstein, offering IT support, web development, app and software development and automation for businesses in the Rhine valley.",
+        "biz_desc": "xcode is a freelance IT business in Liechtenstein, offering IT support, web development, app and software development and automation for businesses in the Rhine valley.",
     },
 }
 
 LEGAL = {
     "de": {
         "imprint": {
-            "title": "Impressum | xcode", "desc": "Impressum und Anbieterkennzeichnung von xcode, Eschen, Liechtenstein.", "h1": "Impressum",
+            "title": "Impressum | xcode", "desc": "Impressum und Anbieterkennzeichnung von xcode, Liechtenstein.", "h1": "Impressum",
             "html": """
 <h2>Anbieter</h2>
 <p>xcode<br>Inhaber: Haider Anjum<br>Haldengasse 41<br>9492 Eschen<br>Fürstentum Liechtenstein</p>
@@ -428,7 +434,7 @@ LEGAL = {
             "title": "Datenschutzerklärung | xcode", "desc": "Datenschutzerklärung von xcode: welche Daten bei Besuch und Kontaktaufnahme verarbeitet werden und welche Rechte Sie haben.", "h1": "Datenschutzerklärung",
             "html": """
 <h2>1. Verantwortlicher</h2>
-<p>xcode, Haider Anjum, 9492 Eschen, Liechtenstein. E-Mail: <a href="mailto:{email}">{email}</a></p>
+<p>xcode, Haider Anjum, 9492 Liechtenstein. E-Mail: <a href="mailto:{email}">{email}</a></p>
 <h2>2. Besuch dieser Website</h2>
 <p>Diese Website verwendet keine Cookies, keine Analyse- oder Tracking-Dienste und keine extern geladenen Schriften oder Skripte. Beim Aufruf verarbeitet der Hosting-Anbieter technisch notwendige Daten (z. B. IP-Adresse, Datum und Uhrzeit, aufgerufene Seite) in Server-Logfiles, um die Seite auszuliefern und den Betrieb zu sichern.</p>
 <p>Wenn Sie das helle oder dunkle Design selbst wählen, wird diese Einstellung nur lokal in Ihrem Browser gespeichert (Local Storage) und nicht an mich oder Dritte übertragen. Sie können sie jederzeit über die Browser-Einstellungen löschen.</p>
@@ -443,7 +449,7 @@ LEGAL = {
     },
     "en": {
         "imprint": {
-            "title": "Legal Notice | xcode", "desc": "Legal notice and provider details of xcode, Eschen, Liechtenstein.", "h1": "Legal notice",
+            "title": "Legal Notice | xcode", "desc": "Legal notice and provider details of xcode, Liechtenstein.", "h1": "Legal notice",
             "html": """
 <h2>Provider</h2>
 <p>xcode<br>Owner: Haider Anjum<br>Haldengasse 41<br>9492 Eschen<br>Principality of Liechtenstein</p>
@@ -463,7 +469,7 @@ LEGAL = {
             "title": "Privacy Policy | xcode", "desc": "Privacy policy of xcode: which data is processed when you visit or contact us, and which rights you have.", "h1": "Privacy policy",
             "html": """
 <h2>1. Controller</h2>
-<p>xcode, Haider Anjum, 9492 Eschen, Liechtenstein. Email: <a href="mailto:{email}">{email}</a></p>
+<p>xcode, Haider Anjum, 9492 Liechtenstein. Email: <a href="mailto:{email}">{email}</a></p>
 <h2>2. Visiting this website</h2>
 <p>This website uses no cookies, no analytics or tracking services and no externally loaded fonts or scripts. When you visit, the hosting provider processes technically necessary data (e.g. IP address, date and time, requested page) in server log files to deliver the page and keep it secure.</p>
 <p>If you choose the light or dark design yourself, that setting is stored only locally in your browser (local storage) and is never sent to me or anyone else. You can delete it at any time in your browser settings.</p>
@@ -503,9 +509,9 @@ PHOTOS = {
 
 # Full-width Vaduz band on the homepage
 BAND = {
-    "de": {"eyebrow": "Vaduz, Liechtenstein", "h2": "Aus Liechtenstein.<br>Für das Rheintal und darüber hinaus.",
+    "de": {"eyebrow": "Liechtenstein", "h2": "Aus Liechtenstein.<br>Für das Rheintal und darüber hinaus.",
            "p": "Kurze Wege, persönliche Betreuung und Termine vor Ort, wenn es nötig ist."},
-    "en": {"eyebrow": "Vaduz, Liechtenstein", "h2": "Based in Liechtenstein.<br>Working across the Rhine valley and beyond.",
+    "en": {"eyebrow": "Liechtenstein", "h2": "Based in Liechtenstein.<br>Working across the Rhine valley and beyond.",
            "p": "Short distances, personal support and on-site visits when you need them."},
 }
 

@@ -129,7 +129,7 @@ def business(lang):
     names = [SERVICES[k][lang]["name"] for k in SERVICE_ORDER]
     return {
         "@type": "ProfessionalService", "@id": BASE + "/#business", "name": "xcode", "url": BASE + "/",
-        "description": h["biz_desc"], "email": EMAIL, "image": BASE + "/assets/og-image.png",
+        "description": h["biz_desc"], "email": EMAIL, "telephone": PHONE, "image": BASE + "/assets/og-image.png",
         "address": {"@type": "PostalAddress", "addressLocality": "Eschen", "postalCode": "9492", "addressCountry": "LI"},
         "areaServed": [{"@type": "Country", "name": n} for n in ("Liechtenstein", "Switzerland", "Austria", "Germany")],
         "founder": {"@type": "Person", "name": "Haider Anjum"},
@@ -212,11 +212,12 @@ def footer(lang):
 <div class="foot">
 <div>{BRAND.format(href=p["home"])}<p style="margin-top:16px;max-width:36ch">{u["foot_tag"]}</p></div>
 <div><h4>{u["foot_services"]}</h4><ul>{links}<li><a href="{p["services"]}">{u["foot_all"]}</a></li><li><a href="{p["projects"]}">{u["foot_projects"]}</a></li></ul></div>
-<div><h4>{u["foot_contact"]}</h4><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Eschen, Liechtenstein</li><li><a href="{PATHS[u["other"]]["home"]}" hreflang="{u["other"]}">{ "English" if lang == "de" else "Deutsch" }</a></li></ul></div>
+<div><h4>{u["foot_contact"]}</h4><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:{PHONE}">{PHONE_SHOW}</a></li><li>Liechtenstein</li><li><a href="{PATHS[u["other"]]["home"]}" hreflang="{u["other"]}">{ "English" if lang == "de" else "Deutsch" }</a></li></ul></div>
 </div>
 <div class="legalbar"><span>© <span id="year">2026</span> xcode. {u["rights"]}</span><span><a href="{p["imprint"]}">{u["imprint"]}</a> · <a href="{p["privacy"]}">{u["privacy"]}</a> · {u["made"]}</span></div>
 </div>
 </footer>
+<nav class="cbar" aria-label="{u["cta"]}"><a href="tel:{PHONE}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>{u["call"]}</a><a href="https://wa.me/{PHONE.lstrip("+")}" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-4.6A9 9 0 1 1 8 19.6L3 21z"/></svg>{u["wa"]}</a><a class="cbar-cta" href="{p["home"]}#contact">{u["cta"]} {ARROW}</a></nav>
 <script src="/assets/main.js?v={VER["main.js"]}" defer></script>
 </body>
 </html>
@@ -263,6 +264,7 @@ def page_home(lang):
 <a class="hero-note" href="#contact"><span class="hn-dot" aria-hidden="true"></span><span><b>{u["cta_long"]}</b><small>{E(HERO_NOTE[lang])}</small></span>{ARROW}</a>
 <a class="scroll-cue" href="#services" aria-label="{u["see_services"]}"><span></span></a>
 </section>
+<nav class="m-jump" aria-label="{u["jump_label"]}"><div class="wrap">{"".join(f'<a href="#{i}">{E(t)}</a>' for i, t in u["jump"])}</div></nav>
 '''
     # One line of service keywords that keeps moving sideways (second copy makes the loop seamless)
     words = [t.strip() for k in SERVICE_ORDER for t in SERVICES[k][lang]["tags"].split("·")]
@@ -282,6 +284,7 @@ def page_home(lang):
 <section id="services" class="svc"><div class="wrap"><div class="svc-panel">
 <div class="svc-head reveal"><span class="eyebrow">{h["sv_eyebrow"]}</span><h2>{h["sv_h2"]}</h2></div>
 <ol class="svc-list">{rows}</ol>
+<ul class="svc-tiles">{"".join(f'<li><a href="{p[k]}">{icon(SERVICES[k]["icon"], "ico")}<b>{E(SERVICES[k][lang]["name"])}</b><span>{E(SERVICES[k][lang]["tags"].split("·")[0].strip())}</span></a></li>' for k in SERVICE_ORDER)}</ul>
 </div></div></section>
 <section class="statement" aria-label="{E(h["sv_eyebrow"])}"><div class="wrap"><p class="stmt" data-words>{E(h["sv_lead"])}</p></div></section>
 '''
@@ -361,7 +364,8 @@ def page_home(lang):
 '''
     rows = ""
     for a, b in h["ct_rows"]:
-        val = f'<a href="mailto:{EMAIL}">{EMAIL}</a>' if b == "mail" else html.escape(b)
+        val = (f'<a href="mailto:{EMAIL}">{EMAIL}</a>' if b == "mail" else
+               f'<a href="tel:{PHONE}">{PHONE_SHOW}</a> · <a href="https://wa.me/{PHONE.lstrip("+")}" rel="noopener">WhatsApp</a>' if b == "phone" else html.escape(b))
         rows += f"<li><span>{a}</span><span>{val}</span></li>"
     opts = "".join(f'<option>{html.escape(t)}</option>' for t in h["f_topics"])
     out += f'''

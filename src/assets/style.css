@@ -651,3 +651,50 @@ section.dark+section.dark{margin-top:14px}
 }
 @media (max-width:560px){.uc-grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.uc,.pj-media img{transition:none}}
+
+/* ---------- Phones: shorter homepage, swipe rows, jump links and a bottom contact bar ---------- */
+.m-jump,.svc-tiles,.cbar{display:none}
+@media (max-width:760px){
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  section{padding:46px 0}
+  .sec-head{margin-bottom:22px}
+  /* jump links under the hero */
+  .m-jump{display:block;padding:16px 0 0}
+  .m-jump .wrap{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+  .m-jump .wrap::-webkit-scrollbar{display:none}
+  .m-jump a{flex:none;padding:9px 16px;border:1px solid var(--line);border-radius:999px;font-size:.9rem;font-weight:600;text-decoration:none;color:var(--fg);background:var(--surface)}
+  /* services: 2x2 tiles instead of the long list */
+  .svc-panel{padding:22px 18px}
+  .svc-list{display:none}
+  .svc-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;list-style:none;margin:0;padding:0}
+  .svc-tiles a{display:flex;flex-direction:column;gap:6px;height:100%;padding:16px 14px;border:1px solid rgba(243,239,230,.16);border-radius:16px;color:#f3efe6;text-decoration:none;background:rgba(255,255,255,.03)}
+  .svc-tiles a:active{background:rgba(255,255,255,.08)}
+  .svc-tiles .ico{width:26px;height:26px;color:#9db5ff}
+  .svc-tiles b{font-family:var(--display);font-size:1.05rem;line-height:1.15}
+  .svc-tiles span{font-size:.8rem;color:rgba(243,239,230,.6)}
+  /* blocks that repeat what is already said elsewhere */
+  .statement,.why,#about .stats,.band{display:none}
+  #about .about-grid>div>p+p{display:none}
+  /* swipe rows: one card per screen, the next one peeking in */
+  .wk-row,.uc-grid,.show-list{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--gut));padding:4px var(--gut) 14px;scroll-padding:0 var(--gut);scrollbar-width:none}
+  .wk-row::-webkit-scrollbar,.uc-grid::-webkit-scrollbar,.show-list::-webkit-scrollbar{display:none}
+  .wk{flex:0 0 86%;transform:none !important;opacity:1 !important;scroll-snap-align:start}
+  .uc-grid>li{flex:0 0 72%;scroll-snap-align:start}
+  .uc-grid .reveal{opacity:1;transform:none}
+  .show-item,.show-item:last-child{flex:0 0 88%;scroll-snap-align:start;padding:20px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+  .show-item h3{font-size:1.3rem}
+  .show-fig{margin-top:16px}
+  /* process: four short numbered lines */
+  .steps{grid-template-columns:1fr;row-gap:18px}
+  .step{padding:0 0 0 56px;min-height:40px}
+  .step h3{font-size:1.1rem}
+  .step p{margin:4px 0 0;font-size:.95rem}
+  .step .res{display:none}
+  /* bottom contact bar */
+  .cbar{display:grid;grid-template-columns:auto auto 1fr;gap:6px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;padding:6px;border-radius:18px;background:rgba(14,15,19,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid #2a2e38;box-shadow:0 14px 34px -14px rgba(0,0,0,.6);transition:transform .35s var(--ease),opacity .35s}
+  .cbar a{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px;border-radius:13px;color:#f3efe6;text-decoration:none;font-weight:600;font-size:.88rem;background:rgba(255,255,255,.07)}
+  .cbar svg{width:17px;height:17px;flex:none}
+  .cbar .cbar-cta{background:var(--signal);color:var(--on-signal)}
+  .cbar-off .cbar{transform:translateY(140%);opacity:0;pointer-events:none}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){.cbar{transition:none}}
