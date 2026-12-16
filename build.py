@@ -181,8 +181,9 @@ def head(lang, key, title, desc, schema, noindex=False):
 def header(lang, key):
     u = UI[lang]
     home = PATHS[lang]["home"]
-    ids = {"services": "services", "process": "process", "about": "about", "faq": "faq"}
-    nav = "".join(f'<a href="{home}#{ids[i]}">{html.escape(t)}</a>' for i, t in u["nav"])
+    p = PATHS[lang]
+    nav = "".join(f'<a href="{p[i] if i in p else home + "#" + i}"{" aria-current=" + chr(34) + "page" + chr(34) if i == key else ""}>{html.escape(t)}</a>'
+                  for i, t in u["nav"])
     other = PATHS[u["other"]][key]
     return f'''<a class="skip" href="#main">{u["skip"]}</a>
 <header class="site-header" id="top">
@@ -210,7 +211,7 @@ def footer(lang):
 <div class="wrap">
 <div class="foot">
 <div>{BRAND.format(href=p["home"])}<p style="margin-top:16px;max-width:36ch">{u["foot_tag"]}</p></div>
-<div><h4>{u["foot_services"]}</h4><ul>{links}</ul></div>
+<div><h4>{u["foot_services"]}</h4><ul>{links}<li><a href="{p["services"]}">{u["foot_all"]}</a></li><li><a href="{p["projects"]}">{u["foot_projects"]}</a></li></ul></div>
 <div><h4>{u["foot_contact"]}</h4><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Eschen, Liechtenstein</li><li><a href="{PATHS[u["other"]]["home"]}" hreflang="{u["other"]}">{ "English" if lang == "de" else "Deutsch" }</a></li></ul></div>
 </div>
 <div class="legalbar"><span>© <span id="year">2026</span> xcode. {u["rights"]}</span><span><a href="{p["imprint"]}">{u["imprint"]}</a> · <a href="{p["privacy"]}">{u["privacy"]}</a> · {u["made"]}</span></div>
@@ -291,15 +292,17 @@ def page_home(lang):
         t = w[lang]
         cards += (f'<li class="wk" style="--i:{i}"><a class="wk-card" href="{w["href"]}">'
                   f'<span class="wk-media"><img src="{w["poster"]}" alt="" loading="lazy" decoding="async" width="1920" height="1086">'
-                  f'<video muted loop playsinline preload="none" data-src="{w["video"]}" aria-hidden="true"></video></span>'
+                  + (f'<video muted loop playsinline preload="none" data-src="{w["video"]}" aria-hidden="true"></video>' if w["video"] else "") + '</span>'
                   f'<span class="wk-meta"><span class="wk-tag mono">{E(t["tag"])}</span><b>{E(w["name"])}</b><span class="wk-t">{E(t["t"])}</span>'
                   f'<span class="wk-p">{E(t["p"])}</span><span class="wk-go">{wh["open"]} {ARROW}</span></span></a></li>')
     out += f'''
 <section id="work" class="work" data-scroll><div class="wrap">
 <div class="sec-head reveal"><span class="eyebrow">{wh["eyebrow"]}</span><h2>{wh["h2"]}</h2><p class="lead">{wh["lead"]}</p><p class="show-note">{wh["note"]}</p></div>
 <ul class="wk-row{" wk-one" if len(WORK) == 1 else ""}" style="--n:{len(WORK)}">{cards}</ul>
+<p class="wk-all reveal"><a class="btn ghost" href="{p["projects"]}">{PROJECTS_PAGE[lang]["eyebrow"]} {ARROW}</a></p>
 </div></section>
 '''
+    out += usecases(lang)
     # "In practice": text steps on the left, a sticky stage with one example screen per service on the right.
     # Each step also carries its own copy of the screen, shown on small screens and without JavaScript.
     items, figs = "", ""
@@ -398,7 +401,7 @@ def page_service(lang, k):
 <div class="page-hero hero-photo">
 <div class="hero-bg" aria-hidden="true">{photo(k, lang, "100vw", eager=True)}</div><div class="hero-shade" aria-hidden="true"></div>
 <div class="wrap"><div class="hero-copy">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="{p["home"]}">{u["home_crumb"]}</a><span>/</span><a href="{p["home"]}#services">{u["services_crumb"]}</a><span>/</span>{html.escape(s["name"])}</nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{p["home"]}">{u["home_crumb"]}</a><span>/</span><a href="{p["services"]}">{u["services_crumb"]}</a><span>/</span>{html.escape(s["name"])}</nav>
 {icon(SERVICES[k]["icon"], "ico-big")}
 <h1>{html.escape(s["h1"])}</h1>
 <p class="lead">{html.escape(s["lead"])}</p>
@@ -419,6 +422,103 @@ def page_service(lang, k):
 '''
     out += footer(lang)
     write(p[k], out)
+
+
+def usecases(lang, head=True):
+    """Grid of things xcode can build, each linking to its service page (homepage and services page)."""
+    v, p = SVC_PAGE[lang], PATHS[lang]
+    tiles = "".join(f'<li class="reveal" style="--d:{(i % 4) * 0.06:.2f}s"><a class="uc" href="{p[k]}">{icon(SERVICES[k]["icon"], "ico")}'
+                    f'<b>{E(t)}</b><span>{E(d)}</span></a></li>' for i, (k, t, d) in enumerate(v["uc"]))
+    tiles += (f'<li class="reveal" style="--d:.18s"><a class="uc uc-ask" href="{p["home"]}#contact"><b>{E(v["uc_other"])}</b>'
+              f'<span>{E(v["uc_other_p"])}</span><span class="uc-go">{UI[lang]["cta_long"]} {ARROW}</span></a></li>')
+    return f'''
+<section id="build" class="uc-sec"><div class="wrap">
+<div class="sec-head reveal"><span class="eyebrow">{v["uc_eyebrow"]}</span><h2>{v["uc_h2"]}</h2><p class="lead">{v["uc_lead"]}</p></div>
+<ul class="uc-grid">{tiles}</ul>
+</div></section>
+'''
+
+
+def cta_band(lang, h2, p_=""):
+    u, p = UI[lang], PATHS[lang]
+    sub = f'<p>{E(p_)}</p>' if p_ else ""
+    return (f'<section style="padding-top:0"><div class="wrap"><div class="cta-band"><div><h2>{E(h2)}</h2>{sub}</div>'
+            f'<a class="btn" href="{p["home"]}#contact">{u["cta_long"]} {ARROW}</a></div></div></section>')
+
+
+def page_services(lang):
+    v, u, p, h = SVC_PAGE[lang], UI[lang], PATHS[lang], HOME[lang]
+    crumbs = [(u["home_crumb"], p["home"]), (v["eyebrow"], p["services"])]
+    lst = {"@type": "ItemList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "url": url(lang, k), "name": SERVICES[k][lang]["name"]} for i, k in enumerate(SERVICE_ORDER)]}
+    schema = {"@context": "https://schema.org", "@graph": [business(lang), lst, crumb_schema(lang, crumbs)]}
+    out = head(lang, "services", v["title"], v["desc"], schema) + header(lang, "services")
+    blocks = ""
+    for i, k in enumerate(SERVICE_ORDER):
+        s = SERVICES[k][lang]
+        inc = "".join(f"<li>{E(t)}</li>" for t in s["includes"][:4])
+        blocks += (f'<article class="sv-block reveal{" flip" if i % 2 else ""}"><div class="sv-img">{photo(k, lang, "(max-width: 860px) 92vw, 540px")}</div>'
+                   f'<div class="sv-txt"><span class="eyebrow">0{i + 1} · {E(s["tags"])}</span><h2>{E(s["name"])}</h2><p class="lead">{E(s["card"])}</p>'
+                   f'<ul class="checks">{inc}</ul><a class="btn ghost" href="{p[k]}">{v["see"]} {ARROW}</a></div></article>')
+    duo = "".join(f'<div class="duo-card reveal" style="--d:{i * 0.08:.2f}s"><span class="mono">0{i + 1}</span><h3>{E(t)}</h3><p>{E(d)}</p></div>'
+                  for i, (t, d) in enumerate(v["duo"]))
+    steps = "".join(f'<li class="step reveal" style="--d:{i*0.1:.2f}s"><h3>{E(t)}</h3><p>{E(d)}</p><div class="res"><b>{h["res"]}</b>{E(r)}</div></li>'
+                    for i, (t, d, r) in enumerate(h["steps"]))
+    out += f'''
+<div class="page-hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{p["home"]}">{u["home_crumb"]}</a><span>/</span>{E(v["eyebrow"])}</nav>
+<span class="eyebrow">{v["eyebrow"]}</span><h1>{v["h1"]}</h1><p class="lead">{v["lead"]}</p>
+</div></div>
+<section style="padding-top:10px"><div class="wrap sv-list">{blocks}</div></section>
+{usecases(lang)}
+<section class="duo-sec" style="padding-top:0"><div class="wrap">
+<div class="sec-head reveal"><span class="eyebrow">{v["duo_eyebrow"]}</span><h2>{v["duo_h2"]}</h2></div>
+<div class="duo">{duo}</div>
+</div></section>
+<section class="dark"><div class="wrap">
+<div class="sec-head reveal"><span class="eyebrow">{h["pr_eyebrow"]}</span><h2>{h["pr_h2"]}</h2><p class="lead">{h["pr_lead"]}</p></div>
+<ol class="steps">{steps}</ol>
+</div></section>
+<section></section>
+{cta_band(lang, u["cta_band"])}
+'''
+    out += footer(lang)
+    write(p["services"], out)
+
+
+def page_projects(lang):
+    v, u, p = PROJECTS_PAGE[lang], UI[lang], PATHS[lang]
+    crumbs = [(u["home_crumb"], p["home"]), (v["eyebrow"], p["projects"])]
+    lst = {"@type": "ItemList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "url": BASE + w["href"], "name": w["name"]} for i, w in enumerate(WORK)]}
+    schema = {"@context": "https://schema.org", "@graph": [business(lang), lst, crumb_schema(lang, crumbs)]}
+    out = head(lang, "projects", v["title"], v["desc"], schema) + header(lang, "projects")
+    index = "".join(f'<li><a href="#{w["id"]}">{E(w["name"])}</a></li>' for w in WORK)
+    arts = ""
+    for i, w in enumerate(WORK):
+        t = w[lang]
+        built = "".join(f"<li>{E(x)}</li>" for x in t["built"])
+        chips = "".join(f"<span>{E(c)}</span>" for c in t["chips"])
+        host = w["href"].strip("/").replace("work/", "")
+        arts += (f'<article class="pj reveal" id="{w["id"]}"><a class="pj-media" href="{w["href"]}" tabindex="-1" aria-hidden="true">'
+                 f'<span class="pj-bar"><i></i><i></i><i></i><span>xcode.li/work/{E(host)}</span></span>'
+                 f'<img src="{w["poster"]}" alt="" loading="{"eager" if i == 0 else "lazy"}" decoding="async" width="1920" height="1086"></a>'
+                 f'<div class="pj-txt"><span class="eyebrow">{E(t["tag"])}</span><h2>{E(w["name"])}</h2><p class="lead">{E(t["p"])}</p>'
+                 f'<h3>{v["built_h"]}</h3><ul class="checks">{built}</ul><div class="pj-chips">{chips}</div>'
+                 f'<div class="pj-foot"><span class="pj-status"><span class="dot"></span>{v["status"]}</span>'
+                 f'<a class="btn" href="{w["href"]}">{v["open"]} {ARROW}</a></div></div></article>')
+    out += f'''
+<div class="page-hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{p["home"]}">{u["home_crumb"]}</a><span>/</span>{E(v["eyebrow"])}</nav>
+<span class="eyebrow">{v["eyebrow"]}</span><h1>{v["h1"]}</h1><p class="lead">{v["lead"]}</p>
+<p class="show-note">{v["note"]}</p>
+<ul class="pj-index">{index}</ul>
+</div></div>
+<section style="padding-top:10px"><div class="wrap pj-list">{arts}</div></section>
+{cta_band(lang, v["cta_h2"], v["cta_p"])}
+'''
+    out += footer(lang)
+    write(p["projects"], out)
 
 
 def page_legal(lang, key):
@@ -455,13 +555,13 @@ def page_404():
 
 
 def sitemap():
-    keys = ["home"] + SERVICE_ORDER + ["imprint", "privacy"]
+    keys = ["home", "services", "projects"] + SERVICE_ORDER + ["imprint", "privacy"]
     rows = []
     for key in keys:
         for lang in ("de", "en"):
             alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{url(l, key)}"/>' for l in ("de", "en"))
             alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{url("de", key)}"/>'
-            prio = "1.0" if key == "home" and lang == "de" else ("0.9" if key == "home" else ("0.8" if key in SERVICE_ORDER else "0.3"))
+            prio = "1.0" if key == "home" and lang == "de" else ("0.9" if key == "home" else ("0.8" if key in SERVICE_ORDER + ["services", "projects"] else "0.3"))
             rows.append(f"<url><loc>{url(lang, key)}</loc><lastmod>{LASTMOD}</lastmod><priority>{prio}</priority>{alts}</url>")
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n"
     write("/sitemap.xml", xml)
@@ -578,6 +678,8 @@ def main():
         page_home(lang)
         for k in SERVICE_ORDER:
             page_service(lang, k)
+        page_services(lang)
+        page_projects(lang)
         page_legal(lang, "imprint")
         page_legal(lang, "privacy")
     page_404()
