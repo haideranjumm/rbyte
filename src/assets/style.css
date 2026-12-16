@@ -697,16 +697,16 @@ section.dark+section.dark{margin-top:14px}
    Without JS or with reduced motion the defaults show the finished cards. */
 .svc-tiles{list-style:none;margin:0;padding:0;display:grid;gap:calc(clamp(10px,1.4vw,18px) * var(--s,1));--cols:4;--rows:1}
 .svc-tiles li{position:relative;transform:translate(calc(var(--m,0) * var(--wx,0) * 1px),calc(var(--m,0) * var(--wy,0) * 1px)) rotate(calc(var(--m,0) * var(--wr,0) * 1deg))}
-.svc-tiles a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:clamp(14px,1.8vw,24px);border-radius:calc(clamp(16px,1.6vw,22px) * var(--s,1));overflow:hidden;isolation:isolate;color:#f3efe6;text-decoration:none;border:1px solid rgba(243,239,230,calc(.14 * var(--s,1)));box-shadow:0 24px 40px -24px rgba(0,0,0,calc(.85 * var(--s,1)))}
+.svc-tiles a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:clamp(14px,1.8vw,24px);border-radius:calc(clamp(16px,1.6vw,22px) * var(--s,1));overflow:hidden;isolation:isolate;color:#f3efe6;text-decoration:none;box-shadow:0 24px 40px -24px rgba(0,0,0,calc(.85 * var(--s,1)))}
 .svc-tiles a::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,15,19,.08) 20%,rgba(14,15,19,.92) 86%);opacity:var(--f,1)}
+.svc-tiles a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;border:1px solid rgba(243,239,230,calc(.14 * var(--s,1)));pointer-events:none}
 .svc-tiles a:hover,.svc-tiles a:focus-visible{color:#fff}
 .st-img{position:absolute;inset:0;z-index:-2}
 .st-img img{display:block;width:100%;height:100% !important;object-fit:cover;transition:transform .9s var(--ease)}
 .svc-tiles a:hover .st-img img{transform:scale(1.05)}
-/* the shared photo: each card shows its own piece of it, so together they read as one picture */
-.st-hero{position:absolute;inset:0;z-index:0;overflow:hidden;opacity:calc(1 - var(--f,1));pointer-events:none}
-.st-hero img{position:absolute;max-width:none;width:calc(var(--cols) * 100%);height:calc(var(--rows) * 100%) !important;left:calc(var(--col) * -100%);top:calc(var(--row) * -100%);object-fit:cover}
-.st-hero::after{content:"";position:absolute;inset:0;background:rgba(14,15,19,.28)}
+/* the opening panel: one blue surface with a line of text, cut across the four cards so it splits with them */
+.st-hero{position:absolute;inset:0;z-index:0;overflow:hidden;opacity:calc(1 - var(--f,1));pointer-events:none;background:#2149c4}
+.st-hero::before{content:attr(data-t);position:absolute;box-sizing:border-box;width:calc(var(--cols) * 100%);height:calc(var(--rows) * 100%);left:calc(var(--col) * -100%);top:calc(var(--row) * -100%);display:grid;place-items:center;padding:0 7%;text-align:center;font-family:var(--display);font-weight:700;font-size:clamp(2.3rem,6.2vw,5.6rem);line-height:.98;letter-spacing:-.045em;color:#fff;color:rgb(255 255 255 / calc(1 - var(--f,1) * 2.6));background:radial-gradient(120% 140% at 18% 0%,#3d68e6 0%,#2a56d6 38%,#16338f 100%)}
 .svc-tiles li:nth-child(1){--col:0;--row:0}.svc-tiles li:nth-child(2){--col:1;--row:0}.svc-tiles li:nth-child(3){--col:2;--row:0}.svc-tiles li:nth-child(4){--col:3;--row:0}
 .st-num,.st-txt,.st-go{opacity:var(--f,1);transform:translateY(calc((1 - var(--f,1)) * 14px))}
 .st-num{position:absolute;top:clamp(12px,1.4vw,20px);left:clamp(14px,1.8vw,24px);font-size:.72rem;color:#9db5ff}
@@ -718,10 +718,9 @@ section.dark+section.dark{margin-top:14px}
 .svc-tiles a:hover .st-go{background:var(--signal);color:var(--on-signal)}
 .svc-tiles a:hover .st-go svg{transform:rotate(-45deg)}
 .split{position:relative}
-.split-title{position:absolute;inset:0;margin:0;display:grid;place-items:center;text-align:center;padding:0 6%;pointer-events:none;font-family:var(--display);font-weight:700;font-size:clamp(2rem,5.4vw,4.6rem);line-height:1;letter-spacing:-.04em;color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.45);opacity:calc(1 - var(--s,1) * 2.2);transform:scale(calc(1 + var(--s,1) * .08))}
 /* pinned stage: the section holds still while the split plays, then the page moves on */
 .js .svc-pin{height:230vh;padding:0}
-.js .svc-pin .svc-stage{position:sticky;top:72px;height:calc(100vh - 72px);display:flex;align-items:center}
+.js .svc-pin .svc-stage{position:sticky;top:72px;height:calc(100vh - 72px);height:calc(100svh - 72px);display:flex;align-items:center}
 .svc-stage>.wrap{width:100%}
 @media (min-width:981px){
   .svc-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -742,8 +741,8 @@ section.dark+section.dark{margin-top:14px}
 }
 @media (min-width:761px) and (max-width:980px){.svc-tiles a{aspect-ratio:4/3}.js .svc-pin .svc-tiles a{aspect-ratio:auto;height:min(27vh,240px)}.st-p{display:block;margin-top:6px;font-size:.85rem;color:rgba(243,239,230,.78)}.st-tag{display:none}}
 @media (max-width:760px){
-  .js .svc-pin .svc-stage{align-items:flex-start;padding-top:14px;height:calc(100vh - 72px)}
-  .js .svc-pin .svc-tiles a{aspect-ratio:auto;height:min(25vh,200px)}
+  .js .svc-pin .svc-stage{align-items:flex-start;padding-top:12px}
+  .js .svc-pin .svc-tiles a{aspect-ratio:auto;height:min(25vh,200px);height:min(calc((100svh - 330px) / 2),200px)}
 }
 @media (prefers-reduced-motion:reduce){
   .js .svc-pin{height:auto;padding:clamp(20px,3vw,40px) 0 clamp(56px,8vw,112px)}

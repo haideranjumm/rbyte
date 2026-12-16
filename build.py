@@ -131,7 +131,9 @@ def business(lang):
         "@type": "ProfessionalService", "@id": BASE + "/#business", "name": "xcode", "url": BASE + "/",
         "description": h["biz_desc"], "email": EMAIL, "telephone": PHONE, "image": BASE + "/assets/og-image.png",
         "address": {"@type": "PostalAddress", "addressLocality": "Eschen", "postalCode": "9492", "addressCountry": "LI"},
-        "areaServed": [{"@type": "Country", "name": n} for n in ("Liechtenstein", "Switzerland", "Austria", "Germany")],
+        "logo": BASE + "/assets/apple-touch-icon.png",
+        "areaServed": [{"@type": "Country", "name": n} for n in ("Liechtenstein", "Switzerland", "Austria", "Germany")]
+                      + [{"@type": "Continent", "name": "Europe"}],
         "founder": {"@type": "Person", "name": "Haider Anjum"},
         "knowsLanguage": ["de", "en"],
         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "xcode", "itemListElement": [
@@ -143,7 +145,7 @@ def head(lang, key, title, desc, schema, noindex=False):
     u = UI[lang]
     canon = url(lang, key)
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{url(l, key)}">' for l in ("de", "en"))
-    alts += f'<link rel="alternate" hreflang="x-default" href="{url("de", key)}">'
+    alts += f'<link rel="alternate" hreflang="x-default" href="{url("en", key)}">'
     robots = "noindex,follow" if noindex else "index,follow,max-image-preview:large"
     return f'''<!doctype html>
 <html lang="{u["lang_attr"]}">
@@ -275,17 +277,16 @@ def page_home(lang):
     # Services: four photo cards. While the section scrolls in they move from a fanned stack into place
     # (a 2x2 grid on phones and tablets, one row on desktop), the same idea as the demo cards further down.
     tiles = ""
-    split_img = re.sub(r'alt="[^"]*"', 'alt=""', photo("band", lang, "100vw"))  # one photo, cut into the four cards
     for i, k in enumerate(SERVICE_ORDER):
         s_ = SERVICES[k][lang]
         name = E(s_["name"]).replace("Webentwicklung", "Web&shy;entwicklung").replace("Automatisierung", "Automati&shy;sierung")
-        tiles += (f'<li style="--i:{i}"><a href="{p[k]}"><span class="st-img">{photo(k, lang, "(max-width: 980px) 46vw, 300px")}</span><span class="st-hero" aria-hidden="true">{split_img}</span>'
+        tiles += (f'<li style="--i:{i}"><a href="{p[k]}"><span class="st-img">{photo(k, lang, "(max-width: 980px) 46vw, 300px")}</span><span class="st-hero" aria-hidden="true" data-t="{E(h["sv_split"])}"></span>'
                   f'<span class="st-num mono">0{i + 1}</span><span class="st-txt"><b>{name}</b><span class="st-tag">{E(s_["tags"].split("·")[0].strip())}</span>'
                   f'<span class="st-p">{E(s_["card"])}</span></span><span class="st-go" aria-hidden="true">{ARROW}</span></a></li>')
     out += f'''
 <section id="services" class="svc svc-pin" data-pin><div class="svc-stage"><div class="wrap"><div class="svc-panel">
 <div class="svc-head reveal"><span class="eyebrow">{h["sv_eyebrow"]}</span><h2>{h["sv_h2"]}</h2></div>
-<div class="split"><ul class="svc-tiles">{tiles}</ul><p class="split-title" aria-hidden="true">{ {"de": "Alles aus einer Hand.", "en": "All from one place."}[lang] }</p></div>
+<div class="split"><ul class="svc-tiles">{tiles}</ul></div>
 </div></div></div></section>
 <section class="statement" aria-label="{E(h["sv_eyebrow"])}"><div class="wrap"><p class="stmt" data-words>{E(h["sv_lead"])}</p></div></section>
 '''
@@ -566,7 +567,7 @@ def sitemap():
     for key in keys:
         for lang in ("de", "en"):
             alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{url(l, key)}"/>' for l in ("de", "en"))
-            alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{url("de", key)}"/>'
+            alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{url("en", key)}"/>'
             prio = "1.0" if key == "home" and lang == "de" else ("0.9" if key == "home" else ("0.8" if key in SERVICE_ORDER + ["services", "projects"] else "0.3"))
             rows.append(f"<url><loc>{url(lang, key)}</loc><lastmod>{LASTMOD}</lastmod><priority>{prio}</priority>{alts}</url>")
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n"
@@ -660,6 +661,17 @@ def images():
     ic.resize((32, 32), Image.LANCZOS).save(os.path.join(DIST, "favicon.ico"), format="ICO", sizes=[(32, 32)])
 
 
+def minify_css(path):
+    """Smaller stylesheet for the browser: drops comments and line breaks; the readable source stays in src."""
+    with open(path, encoding="utf-8") as f:
+        css = f.read()
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s*\n\s*", " ", css)
+    css = re.sub(r"\s*([{};])\s*", r"\1", css).strip()
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(css + "\n")
+
+
 def main():
     # Keep the previous images so a failed images() step never leaves dist without them.
     previous = {}
@@ -672,6 +684,7 @@ def main():
         shutil.rmtree(DIST)
     os.makedirs(os.path.join(DIST, "assets"))
     shutil.copytree(os.path.join(SRC, "assets"), os.path.join(DIST, "assets"), dirs_exist_ok=True)
+    minify_css(os.path.join(DIST, "assets", "style.css"))
     # Hand-written demo pages (concept work), copied as they are
     shutil.copytree(os.path.join(SRC, "work"), os.path.join(DIST, "work"), dirs_exist_ok=True)
     # Hosting config (headers, caching) must ship inside dist, which is what gets deployed.

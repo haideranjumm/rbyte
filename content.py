@@ -6,7 +6,7 @@ BASE = "https://xcode.li"
 EMAIL = "info@xcode.li"
 PHONE = "+41772597140"        # tel: and WhatsApp links
 PHONE_SHOW = "+41 77 259 71 40"
-LASTMOD = "2026-12-16"
+LASTMOD = "2026-12-17"
 
 PATHS = {
     "de": {"home": "/", "it": "/it-support/", "web": "/webentwicklung/", "app": "/app-entwicklung/",
@@ -265,12 +265,12 @@ SERVICE_ORDER = ["it", "web", "app", "auto"]
 HOME = {
     "de": {
         "title": "xcode | IT-Support, Websites & Software in Liechtenstein",
-        "desc": "Freelance IT aus Liechtenstein: IT-Support, Webentwicklung, Apps und Automatisierung für Unternehmen im Rheintal. Festpreis, Deutsch und Englisch.",
+        "desc": "IT aus Liechtenstein: IT-Support, Webentwicklung, Apps und Automatisierung für Unternehmen in Liechtenstein, der Schweiz und ganz Europa. Festpreis, DE/EN.",
         "eyebrow": "Freelance IT · Liechtenstein",
         "h1": "IT, Websites und Software <em>aus dem Rheintal.</em>",
         "lead": "xcode ist Ihr persönlicher IT-Partner in Liechtenstein: von der Büro-IT über die neue Website bis zur Software nach Mass. Ein Ansprechpartner, klare Preise, Website und Dokumentation in Deutsch und Englisch.",
         "chips": ["Festpreis statt Stundenzähler", "Ein Ansprechpartner", "Datenschutz von Anfang an"],
-        "sv_eyebrow": "Leistungen", "sv_h2": "Vier Leistungen. Ein Ansprechpartner.",
+        "sv_eyebrow": "Leistungen", "sv_h2": "Vier Leistungen. Ein Ansprechpartner.", "sv_split": "Alles aus einer Hand.",
         "sv_lead": "Sie müssen nicht vier Dienstleister koordinieren. Ich übernehme IT-Betreuung, Website, Software und Automatisierung aus einer Hand.",
         "show_eyebrow": "In der Praxis", "show_h2": "So sieht das im Alltag aus.",
         "show_lead": "Vier typische Beispiele dafür, was Sie am Ende in der Hand haben.",
@@ -318,11 +318,11 @@ HOME = {
             "Ich bin Informatiker mit einem Bachelor in Computer Science und studiere aktuell Information Systems an der Universität Liechtenstein. Im Berufsalltag arbeite ich in der Kundenbetreuung und weiss, wie wichtig verständliche Antworten und verlässliche Technik sind.",
             "Mit xcode baue ich genau das für Unternehmen in der Region auf: IT, die einfach funktioniert, und digitale Lösungen, die zum Betrieb passen.",
         ],
-        "facts": [("Standort", "Liechtenstein"), ("Region", "FL · Ostschweiz · Vorarlberg"), ("Sprachen", "Englisch, Deutsch, Urdu, Punjabi"), ("Fokus", "IT-Support, Web, Software")],
+        "facts": [("Standort", "Liechtenstein"), ("Region", "FL · Schweiz · Österreich · Europa"), ("Sprachen", "Englisch, Deutsch, Urdu, Punjabi"), ("Fokus", "IT-Support, Web, Software")],
         "faq_eyebrow": "FAQ", "faq_h2": "Häufige Fragen",
         "faq": [
             ("Was kostet eine Website oder IT-Betreuung?", "Das hängt vom Umfang ab. Nach einem kostenlosen Erstgespräch erhalten Sie ein Angebot zum Festpreis. IT-Support gibt es als planbaren Monatsbetrag oder nach Aufwand."),
-            ("Arbeiten Sie nur in Liechtenstein?", "Mein Schwerpunkt sind Unternehmen in Liechtenstein, der Ostschweiz und Vorarlberg. Viele Projekte lassen sich aber problemlos aus der Ferne umsetzen, auch für Kundinnen und Kunden im Ausland."),
+            ("Arbeiten Sie nur in Liechtenstein?", "Nein. Vor Ort betreue ich Unternehmen in Liechtenstein, der Ostschweiz und Vorarlberg. Websites, Apps und Automatisierung setze ich remote für Kundinnen und Kunden in ganz Europa um, auf Deutsch oder Englisch."),
             ("Wie lange dauert ein Projekt?", "Eine typische Unternehmenswebsite ist in wenigen Wochen online. Grössere Software-Projekte liefere ich in Etappen. Den Zeitplan erhalten Sie mit dem Angebot."),
             ("Wem gehören Website und Code am Ende?", "Ihnen. Inhalte, Zugänge und der für Sie erstellte Code gehören Ihnen. Die Details halten wir im Vertrag fest."),
             ("Ist eine zweisprachige Website möglich?", "Ja. Websites auf Deutsch und Englisch sind der Normalfall, inklusive sauberer Suchmaschinen-Einstellungen für beide Sprachen."),
@@ -334,16 +334,16 @@ HOME = {
         "f_topics": ["IT-Support", "Website", "App / Software", "Automatisierung", "Etwas anderes"],
         "f_msg": "Ihre Nachricht", "f_send": "Nachricht vorbereiten",
         "f_note": "Beim Absenden öffnet sich Ihr E-Mail-Programm mit der vorbereiteten Nachricht. Es werden keine Daten auf dieser Website gespeichert.",
-        "biz_desc": "xcode ist ein Freelance-IT-Unternehmen in Liechtenstein: IT-Support, Webentwicklung, App- und Softwareentwicklung sowie Automatisierung für Unternehmen im Rheintal.",
+        "biz_desc": "xcode ist ein Freelance-IT-Unternehmen in Liechtenstein: IT-Support, Webentwicklung, App- und Softwareentwicklung sowie Automatisierung für Unternehmen in Liechtenstein, der Schweiz, Österreich, Deutschland und europaweit.",
     },
     "en": {
         "title": "xcode | IT Support, Websites & Software in Liechtenstein",
-        "desc": "Freelance IT from Liechtenstein: IT support, web development, apps and automation for Rhine valley businesses. Fixed price, German and English.",
+        "desc": "IT from Liechtenstein: IT support, web development, apps and automation for businesses in Liechtenstein, Switzerland and across Europe. Fixed price.",
         "eyebrow": "Freelance IT · Liechtenstein",
         "h1": "IT, websites and software <em>from the Rhine valley.</em>",
         "lead": "xcode is your personal IT partner in Liechtenstein: from office IT and a new website to custom software. One point of contact, clear prices, website and documentation in German and English.",
         "chips": ["Fixed price, no ticking clock", "One point of contact", "Privacy by design"],
-        "sv_eyebrow": "Services", "sv_h2": "Four services. One point of contact.",
+        "sv_eyebrow": "Services", "sv_h2": "Four services. One point of contact.", "sv_split": "All from one place.",
         "sv_lead": "You do not have to coordinate four providers. I take care of IT support, your website, software and automation in one place.",
         "show_eyebrow": "In practice", "show_h2": "What this looks like day to day.",
         "show_lead": "Four typical examples of what you end up with.",
@@ -391,11 +391,11 @@ HOME = {
             "I'm a computer scientist with a Bachelor's degree in Computer Science, currently studying Information Systems at the University of Liechtenstein. In my day job I work in customer support, so I know how much clear answers and reliable technology matter.",
             "With xcode I build exactly that for businesses in the region: IT that simply works, and digital solutions that fit the way you operate.",
         ],
-        "facts": [("Based in", "Liechtenstein"), ("Region", "FL · Eastern Switzerland · Vorarlberg"), ("Languages", "English, German, Urdu, Punjabi"), ("Focus", "IT support, web, software")],
+        "facts": [("Based in", "Liechtenstein"), ("Region", "FL · Switzerland · Austria · Europe"), ("Languages", "English, German, Urdu, Punjabi"), ("Focus", "IT support, web, software")],
         "faq_eyebrow": "FAQ", "faq_h2": "Frequently asked questions",
         "faq": [
             ("What does a website or IT support cost?", "It depends on the scope. After a free intro call you receive a fixed-price quote. IT support is available as a predictable monthly fee or by time spent."),
-            ("Do you only work in Liechtenstein?", "My focus is businesses in Liechtenstein, Eastern Switzerland and Vorarlberg. Many projects work well remotely, including for clients abroad."),
+            ("Do you only work in Liechtenstein?", "No. On-site support covers Liechtenstein, Eastern Switzerland and Vorarlberg. Websites, apps and automation I deliver remotely for clients across Europe, in English or German."),
             ("How long does a project take?", "A typical company website is online within a few weeks. Larger software projects are delivered in milestones. You get the schedule with the quote."),
             ("Who owns the website and code in the end?", "You do. Content, access and the code created for you belong to you. We put the details in the contract."),
             ("Can the website be bilingual?", "Yes. Websites in German and English are the norm, including correct search-engine settings for both languages."),
@@ -407,7 +407,7 @@ HOME = {
         "f_topics": ["IT support", "Website", "App / software", "Automation", "Something else"],
         "f_msg": "Your message", "f_send": "Prepare message",
         "f_note": "On sending, your email program opens with the prepared message. No data is stored on this website.",
-        "biz_desc": "xcode is a freelance IT business in Liechtenstein, offering IT support, web development, app and software development and automation for businesses in the Rhine valley.",
+        "biz_desc": "xcode is a freelance IT business in Liechtenstein, offering IT support, web development, app and software development and automation for businesses in Liechtenstein, Switzerland, Austria, Germany and across Europe.",
     },
 }
 
