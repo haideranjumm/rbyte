@@ -509,7 +509,14 @@ form.contact .form-note{font-size:.84rem;color:var(--muted);margin:0}
 /* ---------- Calmer photos, aligned text, clear contrast in both themes ---------- */
 /* Photos sit behind a dark veil so they set the mood without taking over */
 .hero-bg{background:#0e0f13}
-.hero-card .hero-bg img{opacity:.5}
+.hero-card .hero-bg img{opacity:.13;filter:grayscale(.35)}
+/* Homepage hero: the photo sits at a whisper; a soft light follows the pointer (drifts by itself on touch screens)
+   and shows that part of the picture in full colour. main.js sets --mx/--my in px, relative to the photo. */
+.hero-card .hero-bg .hero-lit{position:absolute;top:0;left:0;opacity:1;filter:saturate(1.1);
+  -webkit-mask-image:radial-gradient(circle clamp(160px,22vw,320px) at var(--mx,70%) var(--my,40%),#000 0,rgba(0,0,0,.5) 45%,transparent 100%);
+  mask-image:radial-gradient(circle clamp(160px,22vw,320px) at var(--mx,70%) var(--my,40%),#000 0,rgba(0,0,0,.5) 45%,transparent 100%)}
+.hero-geo{position:absolute;left:clamp(24px,4vw,60px);bottom:clamp(28px,5vw,60px);font-size:.72rem;letter-spacing:.08em;color:rgba(243,239,230,.5);pointer-events:none}
+@media (max-width:980px){.hero-geo{display:none}}
 .hero-card .hero-shade{background:linear-gradient(180deg,rgba(14,15,19,.35) 0,rgba(14,15,19,0) 35%,rgba(14,15,19,.55) 100%)}
 .hero-card h1{text-shadow:none}
 .band-media{background:#0e0f13}

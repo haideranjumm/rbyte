@@ -119,6 +119,38 @@
     update();
   }
 
+  // Homepage hero light: follows the pointer on desktop, drifts slowly on touch screens, only while the hero is on screen
+  var spot = d.querySelector('[data-spot]');
+  var lit = spot && spot.querySelector('.hero-lit');
+  if (lit && !reduceMotion) {
+    var place = function (x, y) {
+      var r = lit.getBoundingClientRect();
+      lit.style.setProperty('--mx', (x - r.left).toFixed(0) + 'px');
+      lit.style.setProperty('--my', (y - r.top).toFixed(0) + 'px');
+    };
+    var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (fine) {
+      var pend = null;
+      spot.addEventListener('pointermove', function (e) {
+        if (!pend) window.requestAnimationFrame(function () { place(pend.x, pend.y); pend = null; });
+        pend = { x: e.clientX, y: e.clientY };
+      });
+    } else {
+      var t0 = performance.now(), on = false, raf = 0;
+      var drift = function (now) {
+        var r = spot.getBoundingClientRect(), t = (now - t0) / 1000;
+        place(r.left + r.width * (0.5 + 0.28 * Math.sin(t * 0.35)), r.top + r.height * (0.42 + 0.16 * Math.sin(t * 0.53 + 1)));
+        raf = on ? window.requestAnimationFrame(drift) : 0;
+      };
+      var setOn = function (v) { on = v; if (on && !raf) raf = window.requestAnimationFrame(drift); };
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { setOn(es[0].isIntersecting); }).observe(spot);
+      } else {
+        setOn(true);
+      }
+    }
+  }
+
   // Services panel: the row under the pointer or keyboard focus opens; one row is always open
   var rows = d.querySelectorAll('.svc-row');
   var openRow = function (row) {

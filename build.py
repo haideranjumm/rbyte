@@ -252,8 +252,9 @@ def page_home(lang):
 
     chips = "".join(f"<li>{html.escape(c)}</li>" for c in h["chips"])
     out += f'''
-<section class="hero hero-photo hero-card">
-<div class="hero-bg" aria-hidden="true">{photo("hero", lang, "100vw", eager=True)}</div><div class="hero-shade" aria-hidden="true"></div>
+<section class="hero hero-photo hero-card" data-spot>
+<div class="hero-bg" aria-hidden="true">{photo("hero", lang, "100vw", eager=True)}{re.sub(r'alt="[^"]*"', 'alt=""', photo("hero", lang, "100vw", cls="hero-lit", eager=True))}</div><div class="hero-shade" aria-hidden="true"></div>
+<span class="hero-geo mono" aria-hidden="true">47.14° N · 9.52° E · Vaduz</span>
 <div class="wrap">
 <div class="hero-copy">
 <span class="eyebrow">{h["eyebrow"]}</span>
