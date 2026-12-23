@@ -9,7 +9,6 @@ on:
 
 permissions:
   contents: read
-  statuses: read
 
 concurrency:
   group: indexnow
@@ -23,21 +22,6 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-
-      - name: Wait for the Vercel deployment
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          for i in $(seq 1 60); do
-            state=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/status" --jq .state || echo unknown)
-            echo "Vercel: $state"
-            case "$state" in
-              success) exit 0 ;;
-              failure|error) echo "Deployment failed, nothing submitted"; exit 1 ;;
-            esac
-            sleep 10
-          done
-          echo "Deployment did not finish in time"; exit 1
 
       - name: Submit pages to IndexNow
         env:

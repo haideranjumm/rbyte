@@ -56,18 +56,38 @@ def changed_urls(since, key):
     return urls
 
 
-def wait_for_key(key):
-    """The engines fetch the key file, so it has to be live first."""
-    url = f"{BASE}/{key}.txt"
-    for _ in range(20):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=15) as r:
-                if r.read().decode().strip() == key:
-                    return
-        except (urllib.error.URLError, TimeoutError):
-            pass
-        time.sleep(15)
-    sys.exit(f"key file is not live: {url}")
+def fetch(url):
+    """Body of the live page, None if it does not exist."""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=15) as r:
+            return r.read()
+    except urllib.error.HTTPError as e:
+        return None if e.code == 404 else b""
+    except (urllib.error.URLError, TimeoutError):
+        return b""
+
+
+def is_live(url):
+    path = url[len(BASE) + 1:]
+    f = DIST / (path + "index.html" if url.endswith("/") else path)
+    body = fetch(url)
+    if not f.exists():
+        return body is None
+    return body is not None and body.replace(b"\r\n", b"\n") == f.read_bytes().replace(b"\r\n", b"\n")
+
+
+def wait_until_live(urls):
+    """Vercel may still be deploying: wait until the live site serves exactly these files."""
+    end = time.monotonic() + 600
+    waiting = list(urls)
+    while True:
+        waiting = [u for u in waiting if not is_live(u)]
+        if not waiting:
+            print("live site is up to date")
+            return
+        if time.monotonic() > end:
+            sys.exit("not live after 10 minutes, nothing submitted:\n  " + "\n  ".join(waiting))
+        time.sleep(10)
 
 
 def main():
@@ -80,7 +100,7 @@ def main():
     print(f"{len(urls)} page(s)", *urls, sep="\n  ")
     if a.dry_run or not urls:
         return
-    wait_for_key(key)
+    wait_until_live([f"{BASE}/{key}.txt", *urls])
     body = json.dumps({"host": HOST, "key": key, "keyLocation": f"{BASE}/{key}.txt", "urlList": urls}).encode()
     req = urllib.request.Request(ENDPOINT, data=body, headers={**UA, "Content-Type": "application/json; charset=utf-8"})
     try:
