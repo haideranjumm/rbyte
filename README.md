@@ -35,6 +35,10 @@ Colours are roles in `style.css` (`--bg`, `--fg`, `--surface`, ...); the dark va
 - JSON-LD: ProfessionalService (Eschen, area served LI/CH/AT/DE), WebSite, Service per page, FAQ, breadcrumbs
 - Fast by design: no external requests, tiny CSS/JS, inline SVG illustration
 
+## Bing and IndexNow
+
+Every push to `main` runs `.github/workflows/indexnow.yml`: it waits until Vercel is live, then sends the changed pages to IndexNow (Bing and other engines; not Google). To resend all pages: GitHub → Actions → IndexNow → Run workflow. The key is public by design and set in `build.py`.
+
 ## What gets you ranked (the part code cannot do)
 1. Submit `sitemap.xml` in **Google Search Console** and **Bing Webmaster Tools**.
 2. Create a **Google Business Profile** (service-area business, Eschen) with the same name/address/phone as the Impressum.

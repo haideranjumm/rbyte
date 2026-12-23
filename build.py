@@ -13,6 +13,10 @@ SRC = os.path.join(ROOT, "src")
 GENERATED = ["assets/og-image.png", "assets/apple-touch-icon.png", "favicon.ico"]
 
 
+# Public by design (served at /<key>.txt), not a secret
+INDEXNOW_KEY = "bce2c56a90cc7e417a107fc798aaa5c0"
+
+
 def asset_version(name):
     """Short content hash, appended as ?v= so long-cached assets refresh when they change."""
     with open(os.path.join(SRC, "assets", name), "rb") as f:
@@ -574,6 +578,8 @@ def sitemap():
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n"
     write("/sitemap.xml", xml)
     write("/robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
+    # IndexNow (Bing and others): public file that proves the domain is ours. See tools/indexnow.py
+    write(f"/{INDEXNOW_KEY}.txt", INDEXNOW_KEY)
 
 
 FONTS = {
