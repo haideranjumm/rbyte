@@ -257,7 +257,7 @@ def page_home(lang):
     chips = "".join(f"<li>{html.escape(c)}</li>" for c in h["chips"])
     out += f'''
 <section class="hero hero-photo hero-card" data-spot>
-<div class="hero-bg" aria-hidden="true">{photo("hero", lang, "100vw", eager=True)}{re.sub(r'alt="[^"]*"', 'alt=""', photo("hero", lang, "100vw", cls="hero-lit", eager=True))}</div><div class="hero-shade" aria-hidden="true"></div>
+<div class="hero-bg" aria-hidden="true">{photo("hero", lang, "100vw", eager=True)}{photo("hero", lang, "100vw", cls="hero-lit", eager=True)}</div><div class="hero-shade" aria-hidden="true"></div>
 <span class="hero-geo mono" aria-hidden="true">47.14° N · 9.52° E · Vaduz</span>
 <div class="wrap">
 <div class="hero-copy">
@@ -302,7 +302,7 @@ def page_home(lang):
     for i, w in enumerate(home_work):
         t = w[lang]
         cards += (f'<li class="wk" style="--i:{i}"><a class="wk-card" href="{w["href"]}">'
-                  f'<span class="wk-media"><img src="{w["poster"]}" alt="" loading="lazy" decoding="async" width="1920" height="1086">'
+                  f'<span class="wk-media"><img src="{w["poster"]}" alt="{E(t["alt"])}" loading="lazy" decoding="async" width="1920" height="1086">'
                   + (f'<video muted loop playsinline preload="none" data-src="{w["video"]}" aria-hidden="true"></video>' if w["video"] else "") + '</span>'
                   f'<span class="wk-meta"><span class="wk-tag mono">{E(t["tag"])}</span><b>{E(w["name"])}</b><span class="wk-t">{E(t["t"])}</span>'
                   f'<span class="wk-p">{E(t["p"])}</span><span class="wk-go">{wh["open"]} {ARROW}</span></span></a></li>')
@@ -514,7 +514,7 @@ def page_projects(lang):
         host = w["href"].strip("/").replace("work/", "")
         arts += (f'<article class="pj reveal" id="{w["id"]}"><a class="pj-media" href="{w["href"]}" tabindex="-1" aria-hidden="true">'
                  f'<span class="pj-bar"><i></i><i></i><i></i><span>xcode.li/work/{E(host)}</span></span>'
-                 f'<img src="{w["poster"]}" alt="" loading="{"eager" if i == 0 else "lazy"}" decoding="async" width="1920" height="1086"></a>'
+                 f'<img src="{w["poster"]}" alt="{E(t["alt"])}" loading="{"eager" if i == 0 else "lazy"}" decoding="async" width="1920" height="1086"></a>'
                  f'<div class="pj-txt"><span class="eyebrow">{E(t["tag"])}</span><h2>{E(w["name"])}</h2><p class="lead">{E(t["p"])}</p>'
                  f'<h3>{v["built_h"]}</h3><ul class="checks">{built}</ul><div class="pj-chips">{chips}</div>'
                  f'<div class="pj-foot"><span class="pj-status"><span class="dot"></span>{v["status"]}</span>'
